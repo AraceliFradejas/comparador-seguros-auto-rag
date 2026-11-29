@@ -1,0 +1,37 @@
+{
+  "estado": "Fijo mi primera comparación léxica antes de calcular sus métricas.",
+  "seleccion_tecnica_provisional": [
+    "mutua_todo_riesgo",
+    "allianz_auto",
+    "linea_directa_generales",
+    "linea_directa_complementarias",
+    "mapfre_corporativo_0900ab44c391e066",
+    "axa_direct_mi_coche",
+    "generali_genesis_auto_enero2026"
+  ],
+  "seleccion_no_ranking": true,
+  "extraccion": "pdftotext en orden de lectura predeterminado con separación de páginas; sin OCR",
+  "fragmentacion": {
+    "palabras": 220,
+    "solapamiento": 40,
+    "cruza_paginas": false
+  },
+  "recuperacion": {
+    "metodo": "BM25 léxico con normalización de acentos y minúsculas, sin stemming ni eliminación de palabras",
+    "k1": 1.5,
+    "b": 0.75,
+    "top_k": 5
+  },
+  "evaluacion": "Desarrollo únicamente: 14 preguntas, dos por documento en una página revisada por PDF. No constituye evaluación representativa ni prueba final.",
+  "comparaciones": [
+    "sin filtro de documento",
+    "con filtro al documento indicado en la pregunta"
+  ],
+  "metricas": [
+    "acierto_pagina_en_top5",
+    "reciproco_del_primer_rango_relevante",
+    "cobertura_de_paginas_referencia_top5"
+  ],
+  "generacion_LLM": false,
+  "test_final": "Pendiente de construir y separar antes de optimizar el RAG. No llamaré test a estas preguntas de desarrollo."
+}
