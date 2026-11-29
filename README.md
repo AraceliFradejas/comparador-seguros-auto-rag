@@ -45,7 +45,7 @@ Estudiaré cinco formatos de entrada: PDF, HTML, CSV, JSON y Markdown. Distingui
 
 ## Estado
 
-Me encuentro en la fase inicial y parto de una investigación documental preliminar, pendiente de auditoría y selección definitiva. Todavía no he implementado el RAG ni obtenido resultados de evaluación. Incorporaré las instrucciones de ejecución con la primera implementación comprobada.
+He preparado [mi catálogo documental preliminar y su auditoría reproducible](docs/catalogo_documental.md): 17 referencias y 16 PDF locales con hashes y número de páginas comprobados. Mantengo 13 candidatos documentales, dos copias excluidas, un documento auxiliar y una referencia sin original local. La selección comparable y la revisión íntegra de cláusulas siguen pendientes. Todavía no he implementado el RAG ni obtenido resultados de evaluación de respuestas.
 
 ## Autoría y procedencia
 

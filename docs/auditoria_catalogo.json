@@ -1,0 +1,14 @@
+{
+  "alcance": "He comprobado identidad binaria y número de páginas de los originales locales. No he verificado íntegramente sus cláusulas ni su vigencia contractual.",
+  "referencias": 17,
+  "originales_comprobados": 16,
+  "paginas_originales_comprobados": 785,
+  "estados": {
+    "candidato_documental": 13,
+    "excluido_copia_no_corporativa": 2,
+    "auxiliar_no_condicionado": 1,
+    "pendiente_original_local": 1
+  },
+  "contenido_extraido_publicado": false,
+  "RAG_implementado": false
+}
