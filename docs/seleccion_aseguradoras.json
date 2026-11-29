@@ -1,0 +1,18 @@
+{
+  "fecha_revision": "2026-11-29",
+  "periodo_ranking": "2025",
+  "criterio": "Distingo grupo asegurador, entidad jurídica, marca, producto y modalidad; mantengo mi selección provisional.",
+  "estado": "Mantengo pendiente el contraste primario ICEA 2025; no presento estos candidatos como un top cinco confirmado.",
+  "fuente_icea": "https://www.icea.es/es-es/informacion-seguro/rankings/automoviles",
+  "nota": "No utilizo cuotas de primas como cuotas observadas de nuevas pólizas. No confundo AXA Direct con Línea Directa ni Génesis con todos los productos de Generali.",
+  "candidatos_grupos": [
+    "Mutua Madrilena",
+    "MAPFRE",
+    "Allianz",
+    "Generali",
+    "AXA",
+    "Linea Directa"
+  ],
+  "autora": "Araceli Fradejas Muñoz",
+  "documentacion_local": "docs/catalogo_documental.md"
+}
