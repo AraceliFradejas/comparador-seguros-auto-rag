@@ -125,7 +125,7 @@ Antes del cierre fijaré la selección comparable y el alcance por producto, amp
 
 Soy **Araceli Fradejas Muñoz**, autora de este TFM. Utilizo asistencia de IA para desarrollar y documentar el trabajo y asumo la revisión de mis decisiones y conclusiones. Cito fuentes, modelos, bibliotecas y adaptaciones; documento esa asistencia conforme a los requisitos académicos aplicables. Utilizo exclusivamente información pública y respeto los derechos de documentos y marcas de terceros. No incorporo datos internos de aseguradoras ni materiales privados del campus. No presento mis respuestas como asesoramiento contractual o una recomendación comercial.
 
-Conecto este trabajo con [mi previsión del mercado de autos para 2027](https://github.com/AraceliFradejas/prevision-auto-espana-2027) y con mi portfolio en [KelseTS Maison](https://github.com/AraceliFradejas/BigSchool-TFM_KelseTSMaison).
+Conecto este trabajo con [mi previsión del mercado de autos para 2027](https://github.com/AraceliFradejas/prevision-auto-espana-2027).
 
 **Comparto mi trayectoria y mis proyectos en:**
 [GitHub](https://github.com/AraceliFradejas) · [LinkedIn](https://www.linkedin.com/in/araceli-fradejas-munoz-transformaciondigital/) · [X](https://x.com/AraceliFradejas) · [Medium](https://medium.com/@araceli.fradejas) · [YouTube](https://www.youtube.com/@aracelifradejasmunoz2758)
@@ -219,7 +219,7 @@ I keep my detailed technical documentation in Spanish: [catalogue](docs/catalogo
 
 I am **Araceli Fradejas Muñoz**, the author of this academic project. I use AI assistance in development and documentation and take responsibility for reviewing my decisions and conclusions. I cite public sources, models, libraries and adaptations and document assistance according to applicable academic requirements. I do not include internal insurer information or private course materials, and I respect third-party document and trademark rights. I do not offer contractual advice or commercial recommendations through this prototype.
 
-I connect this work with [my 2027 vehicle-market forecast](https://github.com/AraceliFradejas/prevision-auto-espana-2027) and [my KelseTS Maison portfolio project](https://github.com/AraceliFradejas/BigSchool-TFM_KelseTSMaison).
+I connect this work with [my 2027 vehicle-market forecast](https://github.com/AraceliFradejas/prevision-auto-espana-2027).
 
 **I share my professional journey and projects on:**
 [GitHub](https://github.com/AraceliFradejas) · [LinkedIn](https://www.linkedin.com/in/araceli-fradejas-munoz-transformaciondigital/) · [X](https://x.com/AraceliFradejas) · [Medium](https://medium.com/@araceli.fradejas) · [YouTube](https://www.youtube.com/@aracelifradejasmunoz2758)
