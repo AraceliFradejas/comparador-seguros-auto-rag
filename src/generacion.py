@@ -37,9 +37,22 @@ def settings():
         for line in path.read_text().splitlines():
             if '=' in line and not line.lstrip().startswith('#'):
                 k,v=line.split('=',1);values[k.strip()]=v.strip().strip('\"').strip("'")
-    for k in ['OPENAI_API_KEY','GEMINI_API_KEY','OPENAI_MODEL','GEMINI_MODEL','LLM_PRIMARY','LLM_FALLBACK']:
+    for k in ['OPENAI_API_KEY','GEMINI_API_KEY','OPENAI_MODEL','GEMINI_MODEL','LLM_PRIMARY','LLM_FALLBACK','OPENAI_REASONING_EFFORT','OPENAI_MAX_OUTPUT_TOKENS']:
         if os.environ.get(k):values[k]=os.environ[k]
     return values
+
+
+MODEL_PROFILES={'actual':'gpt-5.4-mini-2026-03-17','luna':'gpt-6-luna','sol':'gpt-6.2-sol'}
+
+
+def model_options(config,model):
+    effort=config.get('OPENAI_REASONING_EFFORT') or ('low' if 'sol' in model else 'none')
+    if effort not in ['none','low','medium','high','xhigh','max'] or ('sol' in model and effort=='none'):
+        raise ProviderFailure('razonamiento_incompatible')
+    try:limit=int(config.get('OPENAI_MAX_OUTPUT_TOKENS') or 1600)
+    except (TypeError,ValueError):raise ProviderFailure('limite_tokens_invalido') from None
+    if not 1<=limit<=8000:raise ProviderFailure('limite_tokens_invalido')
+    return effort,limit
 
 
 def validate_answer(answer,evidence_ids):
@@ -77,9 +90,10 @@ def call_provider(provider,question,evidence,config):
     prompt=json.dumps({'pregunta':question,'evidencias':evidence},ensure_ascii=False)
     start=time.perf_counter()
     if provider=='openai':
+        effort,limit=model_options(config,model)
         data=http_json('https://api.openai.com/v1/responses',{
             'model':model,'store':False,'input':[{'role':'system','content':SYSTEM},{'role':'user','content':prompt}],
-            'reasoning':{'effort':'none'},'max_output_tokens':1600,
+            'reasoning':{'effort':effort},'max_output_tokens':limit,
             'text':{'format':{'type':'json_schema','name':'respuesta_documental','strict':True,'schema':SCHEMA}}},
             {'Authorization':'Bearer '+key})
         if data.get('status')!='completed':raise ProviderFailure('respuesta_incompleta_o_rechazada')
@@ -133,6 +147,7 @@ if __name__=='__main__':
     parser.add_argument('--recuperacion',choices=['bm25','vectorial','hibrida'],default='bm25')
     parser.add_argument('--corpus',choices=['pdf','multiformato'],default='pdf')
     parser.add_argument('--modelo-local',type=Path)
+    parser.add_argument('--perfil',choices=list(MODEL_PROFILES),help='Selecciono actual, Luna o Sol sin editar mis claves')
     args=parser.parse_args()
     if args.corpus=='pdf' and args.recuperacion=='bm25':
         hits=load_index().search(args.pregunta,5,args.documento)
@@ -147,5 +162,8 @@ if __name__=='__main__':
             try:dense=index.search_vector(index.encode_queries([args.pregunta])[0],args.corpus,args.documento,20)
             finally:index.close()
             hits=dense[:5] if args.recuperacion=='vectorial' else rrf([lexical,dense])
-    result=generate(args.pregunta,hits,primary=args.proveedor,fallback='' if args.sin_fallback else None)
+    config=settings()
+    if args.perfil:
+        config.update(OPENAI_MODEL=MODEL_PROFILES[args.perfil],OPENAI_REASONING_EFFORT='low',OPENAI_MAX_OUTPUT_TOKENS='3200')
+    result=generate(args.pregunta,hits,config=config,primary=args.proveedor or ('openai' if args.perfil else None),fallback='' if args.sin_fallback else None)
     print(json.dumps(result,ensure_ascii=False,indent=2))

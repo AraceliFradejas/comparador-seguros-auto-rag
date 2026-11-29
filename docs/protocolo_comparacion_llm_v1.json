@@ -1,0 +1,48 @@
+{
+  "fase": "Piloto de desarrollo con evidencia controlada; no test independiente ni comparativa end-to-end.",
+  "modelos": [
+    "gpt-5.4-mini-2026-03-17",
+    "gpt-6-luna",
+    "gpt-6.2-sol"
+  ],
+  "razonamiento": "low en los tres; difiere de las pruebas de humo anteriores con none",
+  "max_output_tokens": 3200,
+  "preguntas": 8,
+  "repeticiones_por_pregunta_modelo": 1,
+  "max_llamadas": 24,
+  "evidencia": "Páginas PDF de referencia ya revisadas visualmente, completas e idénticas para los tres modelos. Aíslo la generación de los fallos de recuperación.",
+  "prompt": "Conservo SYSTEM de la primera generación para no mezclar cambio de modelo y prompt.",
+  "fallback": "Desactivado durante la comparación; no atribuyo una respuesta de Gemini a OpenAI. En el uso normal conservo Gemini como alternativa técnica.",
+  "evaluacion": [
+    "Estructura y citas existentes por código",
+    "Abstención en dos casos sin datos de póliza o prima",
+    "Revisión asistida de hechos, condiciones y afirmaciones no respaldadas con rúbrica fijada antes de llamar",
+    "Latencia por llamada, tokens y coste estimado con tarifas estándar de contexto corto sin caché"
+  ],
+  "revision_autora": "Mantengo pendiente revisión personal de la autora; no presento la evaluación asistida como evaluación humana ciega.",
+  "tarifas_USD_por_millon": {
+    "gpt-5.4-mini-2026-03-17": {
+      "entrada": 0.75,
+      "entrada_cache": 0.075,
+      "salida": 4.5
+    },
+    "gpt-6-luna": {
+      "entrada": 0.1,
+      "entrada_cache": 0.01,
+      "salida": 0.5
+    },
+    "gpt-6.2-sol": {
+      "entrada": 2,
+      "entrada_cache": 0.1,
+      "salida": 10
+    }
+  },
+  "fecha_tarifas": "2026-11-29",
+  "fuente_tarifas": "https://developers.openai.com/api/docs/pricing",
+  "limites": [
+    "Muestra dirigida y pequeña",
+    "Una ejecución por caso, sin inferencia estadística de superioridad",
+    "Latencias con concurrencia dos, no benchmark productivo",
+    "No ajusto prompt ni preguntas tras conocer respuestas para mejorar esta puntuación"
+  ]
+}

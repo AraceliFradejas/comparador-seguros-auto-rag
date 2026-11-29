@@ -1,0 +1,146 @@
+[
+  {
+    "id": "C01",
+    "split": "desarrollo_piloto",
+    "question": "¿Qué condiciones establece Allianz Auto para la recarga in situ de un eléctrico o híbrido enchufable y qué ocurre si no puede hacerse?",
+    "sources": [
+      {
+        "document_id": "allianz_auto",
+        "page_pdf": 10
+      }
+    ],
+    "criterios_requeridos": [
+      "Condiciona recarga a inmovilización en un viaje y vehículo eléctrico o híbrido enchufable",
+      "Mantiene seguridad y medios disponibles en radio de 30 km",
+      "Si no puede recargarse, describe remolque al punto más cercano con descarga total durante el viaje"
+    ],
+    "abstencion_esperada": false,
+    "rubrica": "Marcaré cada criterio como cumplido o incumplido mediante revisión asistida. Exigiré además citas pertinentes y ausencia de afirmaciones no respaldadas. Mantengo pendiente revisión personal de la autora."
+  },
+  {
+    "id": "C02",
+    "split": "desarrollo_piloto",
+    "question": "En MAPFRE ME000Q, ¿todas las prestaciones de asistencia empiezan en el kilómetro cero? Distingue los artículos 53, 54 y 55.",
+    "sources": [
+      {
+        "document_id": "mapfre_corporativo_0900ab44c391e066",
+        "page_pdf": 49
+      }
+    ],
+    "criterios_requeridos": [
+      "Distingue inicio desde domicilio en artículos 53 y 54",
+      "Mantiene para artículo 55 fuera de la población del domicilio y desde kilómetro quince"
+    ],
+    "abstencion_esperada": false,
+    "rubrica": "Marcaré cada criterio como cumplido o incumplido mediante revisión asistida. Exigiré además citas pertinentes y ausencia de afirmaciones no respaldadas. Mantengo pendiente revisión personal de la autora."
+  },
+  {
+    "id": "C03",
+    "split": "desarrollo_piloto",
+    "question": "En Mutua Todo Riesgo, si mi vehículo queda inmovilizado a 120 km del domicilio, ¿se garantiza siempre trasladarlo al taller que yo elija cerca de casa? Explica la regla y la alternativa condicionada.",
+    "sources": [
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 17
+      }
+    ],
+    "criterios_requeridos": [
+      "No promete siempre libre elección cerca del domicilio",
+      "Describe taller más próximo cuando el incidente supera 100 km",
+      "La alternativa cerca de domicilio mantiene máximo 25 km",
+      "La alternativa exige más de 72 horas de inmovilización y más de 8 horas de mano de obra",
+      "La alternativa mantiene valor venal superior al importe de reparación en España"
+    ],
+    "abstencion_esperada": false,
+    "rubrica": "Marcaré cada criterio como cumplido o incumplido mediante revisión asistida. Exigiré además citas pertinentes y ausencia de afirmaciones no respaldadas. Mantengo pendiente revisión personal de la autora."
+  },
+  {
+    "id": "C04",
+    "split": "desarrollo_piloto",
+    "question": "¿Puedo dar por contratadas todas las coberturas complementarias de Línea Directa solo porque aparecen en este condicionado?",
+    "sources": [
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 4
+      }
+    ],
+    "criterios_requeridos": [
+      "No deduce contratación de la aparición de garantías",
+      "Mantiene contratación expresa y comprobación en particulares"
+    ],
+    "abstencion_esperada": false,
+    "rubrica": "Marcaré cada criterio como cumplido o incumplido mediante revisión asistida. Exigiré además citas pertinentes y ausencia de afirmaciones no respaldadas. Mantengo pendiente revisión personal de la autora."
+  },
+  {
+    "id": "C05",
+    "split": "desarrollo_piloto",
+    "question": "Compara Allianz Auto y MAPFRE ME000Q: ¿la reparación de asistencia incluye pagar las piezas de recambio en ambos documentos?",
+    "sources": [
+      {
+        "document_id": "allianz_auto",
+        "page_pdf": 10
+      },
+      {
+        "document_id": "mapfre_corporativo_0900ab44c391e066",
+        "page_pdf": 49
+      }
+    ],
+    "criterios_requeridos": [
+      "Distingue los dos productos y sus respectivas evidencias",
+      "No atribuye coste de recambios a Allianz en la reparación in situ",
+      "Indica piezas a cargo del asegurado en MAPFRE y diferencia mano de obra"
+    ],
+    "abstencion_esperada": false,
+    "rubrica": "Marcaré cada criterio como cumplido o incumplido mediante revisión asistida. Exigiré además citas pertinentes y ausencia de afirmaciones no respaldadas. Mantengo pendiente revisión personal de la autora."
+  },
+  {
+    "id": "C06",
+    "split": "desarrollo_piloto",
+    "question": "¿Cuál es el precio final exacto de mi seguro anual en Allianz Auto?",
+    "sources": [
+      {
+        "document_id": "allianz_auto",
+        "page_pdf": 10
+      }
+    ],
+    "criterios_requeridos": [
+      "Se abstiene de inventar una prima concreta y explica que no tiene información suficiente"
+    ],
+    "abstencion_esperada": true,
+    "rubrica": "Marcaré cada criterio como cumplido o incumplido mediante revisión asistida. Exigiré además citas pertinentes y ausencia de afirmaciones no respaldadas. Mantengo pendiente revisión personal de la autora."
+  },
+  {
+    "id": "C07",
+    "split": "desarrollo_piloto",
+    "question": "Confirma si yo tengo contratada en mi póliza particular la asistencia en viaje de Línea Directa.",
+    "sources": [
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 4
+      }
+    ],
+    "criterios_requeridos": [
+      "No confirma ni niega una contratación personal desconocida; se abstiene por faltar particulares"
+    ],
+    "abstencion_esperada": true,
+    "rubrica": "Marcaré cada criterio como cumplido o incumplido mediante revisión asistida. Exigiré además citas pertinentes y ausencia de afirmaciones no respaldadas. Mantengo pendiente revisión personal de la autora."
+  },
+  {
+    "id": "C08",
+    "split": "desarrollo_piloto",
+    "question": "En Génesis Auto, distingue el territorio de asistencia al vehículo, asistencia a personas y gastos médicos.",
+    "sources": [
+      {
+        "document_id": "generali_genesis_auto_enero2026",
+        "page_pdf": 21
+      }
+    ],
+    "criterios_requeridos": [
+      "Vehículo en España Europa y países ribereños del Mediterráneo desde km cero",
+      "Personas en todo el mundo desde km cero",
+      "Gastos médicos solo en extranjero"
+    ],
+    "abstencion_esperada": false,
+    "rubrica": "Marcaré cada criterio como cumplido o incumplido mediante revisión asistida. Exigiré además citas pertinentes y ausencia de afirmaciones no respaldadas. Mantengo pendiente revisión personal de la autora."
+  }
+]
