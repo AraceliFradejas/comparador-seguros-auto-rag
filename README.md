@@ -33,7 +33,7 @@ Buscaré la versión más reciente que pueda localizar de cada condicionado y re
 
 Incluiré en la evaluación comparaciones, exclusiones, límites numéricos y preguntas sin respuesta en el corpus. Separaré el conjunto de desarrollo del conjunto final de evaluación.
 
-He implementado [mi preparación de cinco formatos](docs/ingesta_multiformato.md): PDF, HTML, CSV, JSON y Markdown. Distingo páginas documentales, metadatos y guía metodológica. Unifico 17 representaciones repetidas de JSON y CSV y conservo 330 registros locales. He integrado esta salida en un índice vectorial local separado del corpus PDF de comparación. Todavía no he incorporado generación LLM.
+He implementado [mi preparación de cinco formatos](docs/ingesta_multiformato.md): PDF, HTML, CSV, JSON y Markdown. Distingo páginas documentales, metadatos y guía metodológica. Unifico 17 representaciones repetidas de JSON y CSV y conservo 330 registros locales. He integrado esta salida en un índice vectorial local separado del corpus PDF de comparación. He conectado [generación con citas y fallback](docs/generacion_con_fallback_v1.md), con cinco llamadas reales de integración; la evaluación amplia de respuestas sigue pendiente.
 
 ## Organización local
 
@@ -45,7 +45,7 @@ He implementado [mi preparación de cinco formatos](docs/ingesta_multiformato.md
 
 ## Estado
 
-He preparado [mi catálogo documental preliminar y su auditoría reproducible](docs/catalogo_documental.md): 17 referencias y 16 PDF locales con hashes y número de páginas comprobados. Mantengo 13 candidatos documentales, dos copias excluidas, un documento auxiliar y una referencia sin original local. La selección comparable y la revisión íntegra de cláusulas siguen pendientes. He implementado [mi primera extracción por páginas y recuperación BM25](docs/recuperacion_y_evaluacion_v1.md) sobre 7 PDF, 311 páginas y 811 fragmentos. En 14 preguntas de desarrollo localizo la página de referencia entre los cinco primeros resultados en 13 casos sin filtro y 14 con el documento indicado. Todavía no he incorporado generación LLM ni evaluado respuestas automáticas.
+He preparado [mi catálogo documental preliminar y su auditoría reproducible](docs/catalogo_documental.md): 17 referencias y 16 PDF locales con hashes y número de páginas comprobados. Mantengo 13 candidatos documentales, dos copias excluidas, un documento auxiliar y una referencia sin original local. La selección comparable y la revisión íntegra de cláusulas siguen pendientes. He implementado [mi primera extracción por páginas y recuperación BM25](docs/recuperacion_y_evaluacion_v1.md) sobre 7 PDF, 311 páginas y 811 fragmentos. En 14 preguntas de desarrollo localizo la página de referencia entre los cinco primeros resultados en 13 casos sin filtro y 14 con el documento indicado. He conectado generación LLM con citas y validación de estructura, pendiente de evaluación semántica amplia.
 
 ## Autoría y procedencia
 
@@ -60,3 +60,7 @@ He preparado [un mapa de conexiones con mis ejercicios de ENEB](docs/conexiones_
 ## Cómo comparo la recuperación vectorial e híbrida
 
 He incorporado [embeddings multilingües locales y Qdrant](docs/comparacion_vectorial_v1.md). Comparo BM25, coseno y fusión RRF en las mismas 14 preguntas de desarrollo, sin presentar esa muestra como test. La búsqueda vectorial sola empeora; la híbrida mantiene los aciertos y mejora ligeramente el rango sin filtro, pero no con filtro. Documento ambos resultados.
+
+## Cómo genero respuestas con dos proveedores
+
+He probado OpenAI y Gemini por separado y he integrado generación con recuperación híbrida multiformato. Valido estructura y existencia de citas, permito abstención y uso el fallback solo ante fallos transitorios. Conservo las claves en `.env` local ignorado y registro modelo, uso y latencia sin credenciales. Documento los resultados y sus límites en [mi fase generativa](docs/generacion_con_fallback_v1.md).
