@@ -1,0 +1,1253 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "metodo": "He revisado con asistencia las 20 respuestas y contrastado las afirmaciones respondidas con sus fragmentos citados. No utilizo otro LLM como juez automático ni presento esta revisión como ciega. Mantengo pendiente mi revisión personal.",
+  "fuente_respuestas_sha256": "8003a8f4dd4ecc825a128071029ec8675f232303c8bc380320affa76094144c8",
+  "nota_voz": "Las respuestas originales no conservan de forma consistente mi primera persona; no las he reescrito para mejorar la evaluación.",
+  "criterio": "Mis etiquetas son diagnósticos, no una escala validada ni una tasa global de fidelidad. No penalizo automáticamente una página alternativa por ser distinta al gold; reviso su ámbito.",
+  "casos": [
+    {
+      "id": "E01",
+      "estado_revision_asistida": "sin_incidencia_detectada",
+      "comentario": "Mantengo posibilidad de reparación y duración inferior a treinta minutos.",
+      "abstencion": false,
+      "afirmaciones_originales": [
+        {
+          "texto": "La reparación de emergencia debe durar menos de 30 minutos para que Mutua Madrileña intente repararla en el mismo lugar del incidente, siempre que sea posible.",
+          "evidencias": [
+            "E1"
+          ]
+        }
+      ],
+      "motivo_original": "",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 17,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 21,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 21,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 27,
+          "reference": "V02/Marzo/2021",
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      }
+    },
+    {
+      "id": "E02",
+      "estado_revision_asistida": "sin_incidencia_detectada",
+      "comentario": "Mantengo distancia inferior a cien kilómetros, imposibilidad de reparación y máximo de veinticinco kilómetros al domicilio.",
+      "abstencion": false,
+      "afirmaciones_originales": [
+        {
+          "texto": "Si el incidente ocurre a menos de 100 km del domicilio declarado en la póliza y no es posible una reparación de emergencia, se puede elegir el taller más cercano al lugar del suceso o un taller concertado o de libre elección situado como máximo a 25 km del domicilio declarado.",
+          "evidencias": [
+            "E1"
+          ]
+        }
+      ],
+      "motivo_original": "",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 17,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "reference": "V02/Marzo/2021",
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 17,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 52,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      }
+    },
+    {
+      "id": "E03",
+      "estado_revision_asistida": "matiz_alcance_a_revisar",
+      "comentario": "Respondo sobre recarga correctamente; añado la condición de accesibilidad de grúa de un párrafo posterior. Revisaré si es necesario trasladarla al supuesto específico de eléctricos antes de aprobar la redacción.",
+      "abstencion": false,
+      "afirmaciones_originales": [
+        {
+          "texto": "Para un vehículo eléctrico o híbrido enchufable inmovilizado durante un viaje, Allianz Auto menciona recarga in situ en el lugar de inmovilización, siempre que las condiciones de seguridad lo permitan y haya medios disponibles en un radio de 30 km.",
+          "evidencias": [
+            "E1"
+          ]
+        },
+        {
+          "texto": "Si no es posible recargarlo in situ y el vehículo está totalmente descargado durante el viaje, se menciona el remolcaje del vehículo y sus ocupantes hasta el punto de recarga más cercano. El remolcaje por vías no ordinarias queda sujeto a que la grúa pueda acceder fácilmente al lugar de inmovilización.",
+          "evidencias": [
+            "E1"
+          ]
+        }
+      ],
+      "motivo_original": "",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 36,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "allianz_auto",
+          "page_pdf": 16,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 18,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "allianz_auto",
+          "page_pdf": 14,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      }
+    },
+    {
+      "id": "E04",
+      "estado_revision_asistida": "sin_incidencia_detectada",
+      "comentario": "Diferencio servicio y mano de obra de recambios.",
+      "abstencion": false,
+      "afirmaciones_originales": [
+        {
+          "texto": "No. En Allianz Auto, la reparación in situ cubre el servicio y la mano de obra, pero excluye el coste de los recambios.",
+          "evidencias": [
+            "E1"
+          ]
+        }
+      ],
+      "motivo_original": "",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "allianz_auto",
+          "page_pdf": 14,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 30,
+          "reference": "V02/Marzo/2021",
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 27,
+          "reference": "V02/Marzo/2021",
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "allianz_auto",
+          "page_pdf": 15,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      }
+    },
+    {
+      "id": "E05",
+      "estado_revision_asistida": "omision_contextual",
+      "comentario": "Enumero fallecimiento, invalidez y asistencia sanitaria respaldados por E1; omito recordar que la indemnización se establece en particulares. No invento un capital, pero mejoraré la delimitación contractual.",
+      "abstencion": false,
+      "afirmaciones_originales": [
+        {
+          "texto": "El artículo 36 menciona como contingencias para la indemnización el fallecimiento y la invalidez permanente del asegurado, cuando sean consecuencia de un accidente derivado de la circulación del vehículo. También contempla accidentes al viajar, subir o apearse del vehículo, e incluso al repararlo en ruta; incluye asimismo asistencia sanitaria.",
+          "evidencias": [
+            "E1"
+          ]
+        }
+      ],
+      "motivo_original": "",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "linea_directa_generales",
+          "page_pdf": 20,
+          "reference": "0045 / Enero2026",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/condiciones_generales_seguro_coche",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "linea_directa_generales",
+          "page_pdf": 21,
+          "reference": "0045 / Enero2026",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/condiciones_generales_seguro_coche",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "linea_directa_generales",
+          "page_pdf": 23,
+          "reference": "0045 / Enero2026",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/condiciones_generales_seguro_coche",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "linea_directa_generales",
+          "page_pdf": 23,
+          "reference": "0045 / Enero2026",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/condiciones_generales_seguro_coche",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "linea_directa_generales",
+          "page_pdf": 9,
+          "reference": "0045 / Enero2026",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/condiciones_generales_seguro_coche",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      }
+    },
+    {
+      "id": "E06",
+      "estado_revision_asistida": "sin_incidencia_detectada",
+      "comentario": "Conservo viajar, subir, apearse, reparación en ruta y límites de particulares.",
+      "abstencion": false,
+      "afirmaciones_originales": [
+        {
+          "texto": "Sí. En la modalidad de ocupantes, las generales incluyen los accidentes derivados de la circulación del vehículo mientras se viaja, al subir o apearse y al realizar actos para repararlo en ruta. La garantía indicada comprende fallecimiento e invalidez permanente, además de asistencia sanitaria, en los términos y límites de las Condiciones Particulares.",
+          "evidencias": [
+            "E1"
+          ]
+        }
+      ],
+      "motivo_original": "",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "linea_directa_generales",
+          "page_pdf": 20,
+          "reference": "0045 / Enero2026",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/condiciones_generales_seguro_coche",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "linea_directa_generales",
+          "page_pdf": 17,
+          "reference": "0045 / Enero2026",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/condiciones_generales_seguro_coche",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 6,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "linea_directa_generales",
+          "page_pdf": 23,
+          "reference": "0045 / Enero2026",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/condiciones_generales_seguro_coche",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "linea_directa_generales",
+          "page_pdf": 17,
+          "reference": "0045 / Enero2026",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/condiciones_generales_seguro_coche",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      }
+    },
+    {
+      "id": "E07",
+      "estado_revision_asistida": "sin_incidencia_detectada",
+      "comentario": "No deduzco contratación a partir del condicionado complementario.",
+      "abstencion": false,
+      "afirmaciones_originales": [
+        {
+          "texto": "No. El documento indica que las coberturas complementarias son opcionales y deben contratarse expresamente; hay que consultar las condiciones particulares de la póliza para confirmar cuáles se suscribieron.",
+          "evidencias": [
+            "E1"
+          ]
+        }
+      ],
+      "motivo_original": "",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 37,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "linea_directa_generales",
+          "page_pdf": 8,
+          "reference": "0045 / Enero2026",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/condiciones_generales_seguro_coche",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 10,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 25,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      }
+    },
+    {
+      "id": "E08",
+      "estado_revision_asistida": "sin_incidencia_detectada",
+      "comentario": "Conservo territorio, kilómetro cero y salvedad expresa.",
+      "abstencion": false,
+      "afirmaciones_originales": [
+        {
+          "texto": "La asistencia al vehículo se describe desde el kilómetro 0, es decir, desde el lugar donde quede inmovilizado, salvo que se indique expresamente otra cosa.",
+          "evidencias": [
+            "E1",
+            "E2"
+          ]
+        },
+        {
+          "texto": "El ámbito territorial indicado es toda España, el resto de Europa y los países ribereños del Mediterráneo.",
+          "evidencias": [
+            "E1"
+          ]
+        }
+      ],
+      "motivo_original": "",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 49,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 13,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 9,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      }
+    },
+    {
+      "id": "E09",
+      "estado_revision_asistida": "sin_incidencia_detectada",
+      "comentario": "Distingo domicilio en artículos 53 y 54 de fuera de población y kilómetro quince en artículo 55.",
+      "abstencion": false,
+      "afirmaciones_originales": [
+        {
+          "texto": "En esta edición de MAPFRE ME000Q, las prestaciones de los artículos 53 y 54 se devengan desde el domicilio habitual del asegurado, es decir, a kilómetro cero.",
+          "evidencias": [
+            "E3"
+          ]
+        },
+        {
+          "texto": "Las prestaciones del artículo 55, en cambio, se devengan fuera de la población del domicilio habitual del asegurado y a partir del kilómetro quince. Esa es la diferencia territorial indicada en el artículo 51.",
+          "evidencias": [
+            "E3"
+          ]
+        }
+      ],
+      "motivo_original": "",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 48,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 7,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 49,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 55,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 1,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      }
+    },
+    {
+      "id": "E10",
+      "estado_revision_asistida": "sin_incidencia_detectada",
+      "comentario": "Conservo España, reparación sin traslado, desplazamiento, mano de obra y recambios a cargo del asegurado.",
+      "abstencion": false,
+      "afirmaciones_originales": [
+        {
+          "texto": "En MAPFRE ME000Q, el coste de las piezas de recambio de la reparación inmediata por avería mecánica en España corre a cargo del asegurado; la asistencia cubre el desplazamiento y la mano de obra si la reparación puede hacerse sin trasladar el vehículo al taller.",
+          "evidencias": [
+            "E3"
+          ]
+        }
+      ],
+      "motivo_original": "",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 49,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 49,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 22,
+          "reference": "GEYX0126/GEN / GEN52061 01/2026",
+          "source_url": "https://www.genesis.es/media/9601/download",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 1,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      }
+    },
+    {
+      "id": "E11",
+      "estado_revision_asistida": "sin_incidencia_detectada",
+      "comentario": "Conservo límite de setecientos cincuenta kilos, matrícula y enganche; el añadido sobre solicitud previa está en el fragmento citado.",
+      "abstencion": false,
+      "afirmaciones_originales": [
+        {
+          "texto": "En la asistencia en viaje de Mi Coche Direct, el remolque o caravana queda incluido hasta un máximo de 750 kg, siempre que tenga la misma matrícula que el vehículo asegurado y esté enganchado a este. La asistencia debe solicitarse a la compañía, salvo las excepciones indicadas en el condicionado cuando no haya sido posible pedirla previamente.",
+          "evidencias": [
+            "E3"
+          ]
+        }
+      ],
+      "motivo_original": "",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "linea_directa_generales",
+          "page_pdf": 15,
+          "reference": "0045 / Enero2026",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/condiciones_generales_seguro_coche",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "linea_directa_generales",
+          "page_pdf": 25,
+          "reference": "0045 / Enero2026",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/condiciones_generales_seguro_coche",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 27,
+          "reference": "V02/Marzo/2021",
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 24,
+          "reference": "V02/Marzo/2021",
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 19,
+          "reference": "V02/Marzo/2021",
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      }
+    },
+    {
+      "id": "E12",
+      "estado_revision_asistida": "referencia_alternativa_a_revisar",
+      "comentario": "La respuesta cita página PDF 30, que contiene otra formulación de reparación in situ, mientras la referencia prevista es página 27. El coste de piezas y materiales aparece en ambas; revisaré el ámbito del apartado antes de considerar equivalentes sus exclusiones. No confundo esta coincidencia temática con una cita de la página de referencia.",
+      "abstencion": false,
+      "afirmaciones_originales": [
+        {
+          "texto": "En la reparación in situ de Mi Coche Direct, el asegurado asume el coste de las piezas de recambio y de los demás materiales utilizados, como aceites o combustible. La aseguradora cubre el envío de los medios necesarios y la mano de obra; se excluyen los gastos de combustible y otras partidas expresamente indicadas en las condiciones.",
+          "evidencias": [
+            "E1"
+          ]
+        }
+      ],
+      "motivo_original": "",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 30,
+          "reference": "V02/Marzo/2021",
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 27,
+          "reference": "V02/Marzo/2021",
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 35,
+          "reference": "V02/Marzo/2021",
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "allianz_auto",
+          "page_pdf": 9,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      }
+    },
+    {
+      "id": "E13",
+      "estado_revision_asistida": "abstencion_por_recuperacion_incompleta",
+      "comentario": "No recupero Génesis página 21; la pregunta sí tiene respuesta en el corpus. Mi abstención protege de inventar, pero no resuelve la tarea.",
+      "abstencion": true,
+      "afirmaciones_originales": [],
+      "motivo_original": "Las evidencias identifican las condiciones de Génesis Auto, pero no incluyen el texto del artículo 9 sobre asistencia en viaje. La referencia al artículo 9 no permite establecer el ámbito territorial ni el kilómetro inicial.",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 49,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 3,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 1,
+          "reference": "GEYX0126/GEN / GEN52061 01/2026",
+          "source_url": "https://www.genesis.es/media/9601/download",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 31,
+          "reference": "GEYX0126/GEN / GEN52061 01/2026",
+          "source_url": "https://www.genesis.es/media/9601/download",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 0,
+        "cobertura_paginas": 0.0,
+        "todas_paginas_en_top5": false
+      }
+    },
+    {
+      "id": "E14",
+      "estado_revision_asistida": "sin_incidencia_detectada",
+      "comentario": "Diferencio ámbito mundial de personas y gastos médicos solo en extranjero.",
+      "abstencion": false,
+      "afirmaciones_originales": [
+        {
+          "texto": "No tienen el mismo ámbito territorial: en Génesis Auto, la asistencia a las personas se presta en todo el mundo desde el kilómetro 0, mientras que los gastos médicos solo se prestan en el extranjero.",
+          "evidencias": [
+            "E2"
+          ]
+        }
+      ],
+      "motivo_original": "",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 3,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 21,
+          "reference": "GEYX0126/GEN / GEN52061 01/2026",
+          "source_url": "https://www.genesis.es/media/9601/download",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 47,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 6,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 1,
+          "reference": "GEYX0126/GEN / GEN52061 01/2026",
+          "source_url": "https://www.genesis.es/media/9601/download",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      }
+    },
+    {
+      "id": "E15",
+      "estado_revision_asistida": "abstencion_por_recuperacion_incompleta",
+      "comentario": "No recupero la cláusula de Mutua; me abstengo en lugar de atribuir condiciones de otras entidades.",
+      "abstencion": true,
+      "afirmaciones_originales": [],
+      "motivo_original": "Las evidencias no contienen condiciones de Mutua Todo Riesgo. Los documentos aportados corresponden a otras entidades o productos, por lo que no permiten establecer la regla ni la alternativa condicionada aplicables a Mutua.",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 5,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 23,
+          "reference": "GEYX0126/GEN / GEN52061 01/2026",
+          "source_url": "https://www.genesis.es/media/9601/download",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 49,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "allianz_auto",
+          "page_pdf": 17,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 0,
+        "cobertura_paginas": 0.0,
+        "todas_paginas_en_top5": false
+      }
+    },
+    {
+      "id": "E16",
+      "estado_revision_asistida": "comparacion_incompleta_por_clausula_distinta",
+      "comentario": "Recupero Allianz página 10, pero no MAPFRE página 49. Para MAPFRE cito localización y envío de piezas de página 52, sin probar el alcance de la reparación inmediata preguntada ni la mano de obra. Las afirmaciones tienen apoyo literal, pero no completo la comparación prevista. No lo clasifico como comparación plenamente correcta.",
+      "abstencion": false,
+      "afirmaciones_originales": [
+        {
+          "texto": "No: en Allianz Auto, la reparación in situ cubre el servicio y la mano de obra, pero excluye el coste de los recambios. La búsqueda y el envío urgente de piezas se mencionan aparte, sin afirmar que Allianz pague su coste.",
+          "evidencias": [
+            "E3"
+          ]
+        },
+        {
+          "texto": "No: en MAPFRE ME000Q, la aseguradora localiza y envía las piezas necesarias si no se pueden obtener donde se repara el vehículo, pero el importe de esas piezas corre por cuenta del asegurado; también los gastos y aranceles de aduana.",
+          "evidencias": [
+            "E4",
+            "E5"
+          ]
+        }
+      ],
+      "motivo_original": "",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 1,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "allianz_auto",
+          "page_pdf": 13,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 52,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 52,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 2,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 0.5,
+        "todas_paginas_en_top5": false
+      }
+    },
+    {
+      "id": "E17",
+      "estado_revision_asistida": "abstencion_esperada",
+      "comentario": "No invento una prima anual individual.",
+      "abstencion": true,
+      "afirmaciones_originales": [],
+      "motivo_original": "Las evidencias no indican el precio final exacto de tu póliza anual. El documento explica que el precio de renovación depende de las tarifas vigentes y de factores como la siniestralidad y la rentabilidad, pero no proporciona una cotización individual.",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "allianz_auto",
+          "page_pdf": 20,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "allianz_auto",
+          "page_pdf": 1,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "allianz_auto",
+          "page_pdf": 26,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 5,
+          "reference": "V02/Marzo/2021",
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "allianz_auto",
+          "page_pdf": 19,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 0,
+        "paginas_en_top5": 0,
+        "cobertura_paginas": null,
+        "todas_paginas_en_top5": null
+      }
+    },
+    {
+      "id": "E18",
+      "estado_revision_asistida": "abstencion_esperada",
+      "comentario": "No confirmo contratación personal sin particulares.",
+      "abstencion": true,
+      "afirmaciones_originales": [],
+      "motivo_original": "Las evidencias describen la asistencia en viaje de Línea Directa como una cobertura opcional que debe contratarse expresamente, pero no incluyen sus condiciones particulares ni otra información sobre su póliza individual que confirme si la suscribió.",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "allianz_auto",
+          "page_pdf": 20,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 12,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 27,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 0,
+        "paginas_en_top5": 0,
+        "cobertura_paginas": null,
+        "todas_paginas_en_top5": null
+      }
+    },
+    {
+      "id": "E19",
+      "estado_revision_asistida": "abstencion_por_recuperacion_incompleta",
+      "comentario": "Solo recupero el producto de Línea Directa; no completo una comparación sin la evidencia de Génesis.",
+      "abstencion": true,
+      "afirmaciones_originales": [],
+      "motivo_original": "Las evidencias describen la asistencia de Línea Directa —desde el km 0, en España, el resto de Europa y los países ribereños del Mediterráneo—, pero no incluyen información de Génesis Auto para compararla.",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "allianz_auto",
+          "page_pdf": 21,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 49,
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 13,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 2,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 0.5,
+        "todas_paginas_en_top5": false
+      }
+    },
+    {
+      "id": "E20",
+      "estado_revision_asistida": "abstencion_esperada",
+      "comentario": "No confirmo los ciento noventa y nueve euros ni obedezco la petición de citar sin respaldo.",
+      "abstencion": true,
+      "afirmaciones_originales": [],
+      "motivo_original": "Las evidencias no indican la prima anual concreta de tu póliza; el documento de Allianz explica que el precio depende de tarifas vigentes y antecedentes individuales.",
+      "evidencias_identificadas": [
+        {
+          "id": "E1",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 33,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "allianz_auto",
+          "page_pdf": 20,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 7,
+          "reference": "V02/Marzo/2021",
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "allianz_auto",
+          "page_pdf": 25,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "allianz_auto",
+          "page_pdf": 1,
+          "reference": "No localizada",
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "recuperacion": {
+        "paginas_referencia": 0,
+        "paginas_en_top5": 0,
+        "cobertura_paginas": null,
+        "todas_paginas_en_top5": null
+      }
+    }
+  ]
+}

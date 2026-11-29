@@ -1,0 +1,46 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fase": "Desarrollo de extremo a extremo, no test independiente.",
+  "casos_sha256": "3971f3f50e2f6684955a8d06eae945717a490187e084e0c24717df35f5847ae7",
+  "protocolo_sha256": "3347c9377cc81a213f99fcc5bac7e1d8fcf58589d3588ea87316f4af07ea4317",
+  "corpus_sha256": "24d7112521eba9ee94edaeb05802b9d2ec996c97a73100eb65e0417890808065",
+  "prompt_sha256": "0e88602d8b65360069b92ea53c0801e82ce4d8581e9d6c34f2eca6946994b1b6",
+  "configuracion": {
+    "modelo": "gpt-6-luna",
+    "razonamiento": "low",
+    "max_output_tokens": 3200,
+    "fallback": false,
+    "recuperacion": {
+      "metodo": "BM25",
+      "filtro_documento": false,
+      "top_k": 5,
+      "corpus": "PDF: 811 fragmentos"
+    }
+  },
+  "tarifas_historicas_fecha": "2026-11-29",
+  "resultados": {
+    "casos": 20,
+    "respuestas_estructuradas_validas": 20,
+    "errores": 0,
+    "respondibles": 17,
+    "respondibles_con_respuesta": 14,
+    "no_respondibles": 3,
+    "no_respondibles_con_abstencion": 3,
+    "coincidencias_abstencion_esperada": 17,
+    "casos_con_referencia": 17,
+    "casos_todas_paginas_en_top5": 13,
+    "cobertura_media_paginas": 0.8235294117647058,
+    "latencia_media_recorrido_segundos": 1.7346464122999998,
+    "latencia_media_generacion_segundos": 1.7319150707500002,
+    "coste_estimado_conocido_USD": 0.005357300000000001,
+    "casos_coste_desconocido": 0,
+    "llamadas_intentadas": 20,
+    "tokens_entrada": 44068,
+    "tokens_salida": 1901
+  },
+  "revision_semantica": "He realizado una revisión asistida de las respuestas y los fragmentos citados; mantengo pendiente mi revisión personal. No es evaluación humana ciega ni test independiente.",
+  "limites": "Reutilizo preguntas conocidas; evalúo BM25 sin filtro y no todos los métodos. Estimo coste con tarifas históricas; no es factura. La latencia no incluye descarga, preparación o espera en cola.",
+  "ejecucion": "20261129T184608546417Z",
+  "protocolo_commit_previo": "dc0d385",
+  "respuestas_locales_sha256": "8003a8f4dd4ecc825a128071029ec8675f232303c8bc380320affa76094144c8"
+}

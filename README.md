@@ -6,7 +6,7 @@ Desarrollo un sistema de consulta de documentación pública de seguros de autos
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Mi versión actual — 29 de noviembre de 2026.** He implementado un prototipo por línea de comandos con cinco formatos, recuperación BM25, vectorial e híbrida, generación con OpenAI y alternativa técnica con Gemini. He comprobado 21 pruebas de código y un piloto controlado de 24 llamadas. Mantengo pendientes la selección documental comparable, una evaluación más amplia y un test independiente; no doy el TFM por terminado.
+**Mi versión actual — 29 de noviembre de 2026.** He implementado un prototipo por línea de comandos con cinco formatos, recuperación BM25, vectorial e híbrida, generación con OpenAI y alternativa técnica con Gemini. He comprobado 25 pruebas de código y un piloto controlado de 24 llamadas y una primera evaluación completa de 20 consultas. Mantengo pendientes la selección documental comparable, una evaluación más amplia y un test independiente; no doy el TFM por terminado.
 
 [Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/comparacion_vectorial_v1.md) · [Mi piloto de modelos](docs/comparacion_modelos_llm_v1.md) · [Mi generación y fallback](docs/generacion_con_fallback_v1.md)
 
@@ -50,6 +50,12 @@ La recuperación vectorial sola empeora en esta muestra. La fusión híbrida mej
 Configuro `gpt-6-luna` para uso habitual, dejo `gpt-6.2-sol` como perfil explícito y `gemini-3.5-flash-lite` como alternativa ante fallos transitorios. Conservo el perfil anterior `gpt-5.4-mini-2026-03-17` para comparar. Registro modelos, uso y latencia en [mi piloto](docs/comparacion_modelos_llm_v1.md). La disponibilidad y los precios pueden cambiar.
 
 He preparado un [informe HTML local de solo lectura](docs/evidencias/informe_local.html), que abro tras descargar el repositorio. GitHub puede mostrar su código. Documento [la procedencia de las evidencias](docs/evidencias/README.md); no presento el informe como una aplicación web desplegada.
+
+### Cómo evalúo el recorrido completo
+
+He añadido una [evaluación de extremo a extremo de 20 consultas](docs/evaluacion_e2e_desarrollo_v1.md): recupero cinco fragmentos con BM25 sin filtro y genero con Luna, sin proporcionar páginas de referencia. Obtengo estructuras válidas en 20/20, respondo 14 de 17 preguntas respondibles y me abstengo en las tres no respondibles. Registro además tres abstenciones por fallos de recuperación y una comparación incompleta que cita otra cláusula. No interpreto estos recuentos como fidelidad semántica.
+
+He fijado protocolo y casos antes de llamar, conservado los resultados originales y realizado una revisión asistida. Reutilizo preguntas conocidas: mantengo el test independiente pendiente. Documento en el protocolo cómo reservaré cláusulas y temas nuevos.
 
 ### Cómo organizo mi RAG
 
@@ -104,7 +110,7 @@ python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento
 python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento allianz_auto --perfil luna --recuperacion hibrida --corpus multiformato --modelo-local /ruta/al/snapshot/descargado
 ```
 
-Conservo las instrucciones y límites del fallback en [mi documentación generativa](docs/generacion_con_fallback_v1.md). Mis 21 pruebas de código no realizan llamadas de pago: simulo los proveedores en las pruebas. No confundo esas verificaciones con mis llamadas reales ni con la evaluación semántica pendiente.
+Conservo las instrucciones y límites del fallback en [mi documentación generativa](docs/generacion_con_fallback_v1.md). Mis 25 pruebas de código no realizan llamadas de pago: simulo los proveedores en las pruebas. No confundo esas verificaciones con mis llamadas reales ni con la evaluación semántica pendiente.
 
 Regenero estos gráficos con `python src/graficos_readme.py` después de instalar `matplotlib==3.11.2`, y el informe con `python src/generar_informe_readme.py`. Utilizo los JSON versionados; no necesito repetir las llamadas API para reconstruir estas evidencias.
 
@@ -116,6 +122,7 @@ Regenero estos gráficos con `python src/graficos_readme.py` después de instala
 | [Ingesta multiformato](docs/ingesta_multiformato.md) | Explico formatos, deduplicación y procedencia. |
 | [Recuperación inicial](docs/recuperacion_y_evaluacion_v1.md) | Conservo mis decisiones de fragmentación y BM25. |
 | [Comparación vectorial](docs/comparacion_vectorial_v1.md) | Comparo métodos sobre las mismas preguntas. |
+| [Evaluación completa](docs/evaluacion_e2e_desarrollo_v1.md) | Distingo fallos de recuperación, abstención y alcance semántico. |
 | [Piloto generativo](docs/comparacion_modelos_llm_v1.md) | Registro coste, latencia y revisión asistida. |
 | `evaluation/`, `src/` y `tests/` | Mantengo preguntas, implementación y verificaciones. |
 
@@ -140,7 +147,7 @@ I develop a retrieval-augmented generation system for consulting public motor-in
 
 After more than 27 years at Línea Directa, from selling policies to leading strategic projects, I want to apply AI to explaining coverage, exclusions and limits. I bring a commercial perspective to the questions and a project-management perspective to provenance and evaluation. I undertake this project personally, apply the same protocol to each entity and do not claim employer endorsement or validation.
 
-I have implemented a command-line prototype with five formats, BM25, vector and hybrid retrieval, OpenAI generation and a Gemini fallback. I have checked 21 code tests and a controlled 24-call pilot. I still need to finalise document comparability, expand evaluation and run an independent test set. I do not consider the TFM finished or present it as a deployed web application.
+I have implemented a command-line prototype with five formats, BM25, vector and hybrid retrieval, OpenAI generation and a Gemini fallback. I have checked 25 code tests and a controlled 24-call pilot and a first 20-query end-to-end development evaluation. I still need to finalise document comparability, expand evaluation and run an independent test set. I do not consider the TFM finished or present it as a deployed web application.
 
 ### What I built
 
@@ -171,6 +178,12 @@ I configure `gpt-6-luna` for regular use, retain `gpt-6.2-sol` as an explicit pr
 I validate JSON structure and cited-evidence identifiers, not semantic truth. I allow fallback for transient failures such as timeouts, 429 and 5xx, rather than credential errors, invalid answers or a valid abstention. I have called both providers successfully; I tested the 503 switch with a simulated failure, not a real outage.
 
 I provide a [local read-only HTML report](docs/evidencias/informe_local.html) and [evidence provenance](docs/evidencias/README.md). I open the report in a browser after downloading the repository; GitHub may display its source.
+
+### How I evaluate the full pipeline
+
+I have added a [20-query end-to-end development evaluation](docs/evaluacion_e2e_desarrollo_v1.md). I retrieve five BM25 chunks without document filters and generate with Luna, without supplying reference pages. I obtain 20 structurally valid responses, answer 14 of 17 answerable questions and abstain on all three unanswerable cases. I also record three retrieval-related abstentions and an incomplete comparison supported by a different clause. I do not equate these counts with semantic fidelity.
+
+I committed my protocol and cases before calling the model and preserved the original outputs with an assisted review. I reuse known questions and still need an independent test set. I specify how I will reserve new clauses and topics before freezing that set. I can run `python src/evaluar_e2e.py` without API calls; `--ejecutar-api` explicitly enables up to twenty paid calls.
 
 ### How I reproduce the pipeline
 
@@ -205,7 +218,7 @@ For a new installation I copy `.env.example` to `.env` and enter my API keys, pr
 python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento allianz_auto --perfil luna
 ```
 
-I select `--perfil sol` for the alternative profile. For hybrid multiformat retrieval I add `--recuperacion hibrida --corpus multiformato --modelo-local /path/to/downloaded/snapshot`. I explain provider behaviour in [my generation documentation](docs/generacion_con_fallback_v1.md). My 21 code tests mock providers and do not make paid API calls.
+I select `--perfil sol` for the alternative profile. For hybrid multiformat retrieval I add `--recuperacion hibrida --corpus multiformato --modelo-local /path/to/downloaded/snapshot`. I explain provider behaviour in [my generation documentation](docs/generacion_con_fallback_v1.md). My 25 code tests mock providers and do not make paid API calls.
 
 I regenerate the README figures with `python src/graficos_readme.py` after installing `matplotlib==3.11.2`, and the local report with `python src/generar_informe_readme.py`. I use versioned result JSON files without repeating paid model calls.
 
