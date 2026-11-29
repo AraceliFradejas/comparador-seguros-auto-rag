@@ -5,6 +5,16 @@ Trabajo Fin de Máster — Máster de Data Science con IA, BIG school.
 
 En este proyecto comparo coberturas, exclusiones y límites a partir de documentación pública de seguros de automóviles en España. Mi objetivo es ofrecer respuestas que citen el documento y la página utilizados.
 
+## Por qué he elegido este proyecto
+
+Mi trayectoria de más de 27 años en Línea Directa, desde la venta de pólizas hasta el liderazgo de proyectos estratégicos, motiva mi interés por explicar con claridad qué cubre un seguro y en qué condiciones. Con este proyecto quiero aplicar Data Science e IA a la consulta trazable de documentación pública.
+
+Mi perspectiva comercial me lleva a plantear preguntas concretas sobre coberturas, exclusiones y límites. Mi perspectiva de liderazgo de proyectos me lleva a exigir versiones identificadas, evidencia verificable y una respuesta prudente cuando no dispongo de información suficiente. Convertiré esa perspectiva en criterios de evaluación del RAG; no doy por demostrada su calidad antes de implementarlo y medirlo.
+
+Desarrollo este TFM a título personal, exclusivamente con documentación pública. No atribuyo a Línea Directa la aprobación ni la validación del trabajo. Evitaré que mi vinculación profesional condicione las comparaciones: aplicaré el mismo protocolo a todas las entidades.
+
+Explico [cómo conecto mi trayectoria y mis experiencias públicas con los dos proyectos](docs/mi_trayectoria_y_defensa.md).
+
 ## Objetivo y alcance
 
 Construiré y evaluaré un sistema de generación aumentada por recuperación (RAG) para consultar y comparar documentos de productos de autos. Comprobaré que cada respuesta identifique su evidencia y reconozca cuándo el corpus no contiene información suficiente.
