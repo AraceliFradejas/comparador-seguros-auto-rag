@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor,as_completed
 import hashlib
 import json
 from statistics import mean
+from datetime import datetime, timezone
 from generacion import ROOT,settings,generate,SYSTEM
 
 
@@ -35,7 +36,9 @@ if __name__=='__main__':
         return {'case_id':case['id'],'requested_model':model,'context_sha256':hashlib.sha256(json.dumps(chunks,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
                 'cost_estimated_usd':estimated_cost(result.get('usage'),protocol['tarifas_USD_por_millon'][model]),**result}
     rows=[]
-    destination=ROOT/'results/comparacion_modelos_llm_v1.json'
+    run_dir=ROOT/'results/comparaciones_llm'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    run_dir.mkdir(parents=True,exist_ok=False)
+    destination=run_dir/'respuestas.json'
     with ThreadPoolExecutor(max_workers=2) as pool:
         futures=[pool.submit(run,job) for job in jobs]
         for future in as_completed(futures):
@@ -59,5 +62,6 @@ if __name__=='__main__':
             'casos_sha256':hashlib.sha256(cases_path.read_bytes()).hexdigest(),
             'prompt_sha256':hashlib.sha256(SYSTEM.encode()).hexdigest(),
             'revision_semantica':'Pendiente; estructura y abstención esperada no demuestran fidelidad.','coste':'Estimación por tokens y tarifas estándar registradas; no equivale a factura. No asigno coste cero a una llamada fallida sin uso conocido.'}
-    (ROOT/'docs/resultados_comparacion_llm_v1.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    (run_dir/'resumen.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    print('Conservo esta nueva ejecución en',run_dir)
     print(json.dumps(report,ensure_ascii=False,indent=2))

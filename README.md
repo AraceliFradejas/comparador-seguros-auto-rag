@@ -64,3 +64,7 @@ He incorporado [embeddings multilingües locales y Qdrant](docs/comparacion_vect
 ## Cómo genero respuestas con dos proveedores
 
 He probado OpenAI y Gemini por separado y he integrado generación con recuperación híbrida multiformato. Valido estructura y existencia de citas, permito abstención y uso el fallback solo ante fallos transitorios. Conservo las claves en `.env` local ignorado y registro modelo, uso y latencia sin credenciales. Documento los resultados y sus límites en [mi fase generativa](docs/generacion_con_fallback_v1.md).
+
+## Cómo elijo el modelo de generación
+
+He comparado [el modelo anterior, Luna y Sol en un piloto controlado](docs/comparacion_modelos_llm_v1.md) de ocho casos y 24 llamadas. Configuro Luna para uso habitual y dejo Sol como perfil explícito, con Gemini como alternativa técnica. El piloto no demuestra superioridad general de Sol; registro coste, latencia, hechos requeridos y matices de alcance. Mantengo pendiente la evaluación más amplia y el test independiente.

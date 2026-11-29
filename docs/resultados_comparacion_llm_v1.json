@@ -1,0 +1,51 @@
+{
+  "fase": "piloto_desarrollo_evidencia_controlada",
+  "resultados": {
+    "gpt-5.4-mini-2026-03-17": {
+      "consultas": 8,
+      "respuestas_estructuradas_validas": 8,
+      "coincidencias_abstencion_esperada": 8,
+      "latencia_media_segundos": 1.7902906561249998,
+      "coste_estimado_USD": 0.013080750000000002,
+      "costes_desconocidos": 0,
+      "tokens_entrada": 8597,
+      "tokens_salida_incluido_razonamiento": 1474,
+      "criterios_requeridos_cumplidos_revision_asistida": 20,
+      "criterios_requeridos_totales": 20,
+      "casos_con_matiz_de_alcance": 0
+    },
+    "gpt-6-luna": {
+      "consultas": 8,
+      "respuestas_estructuradas_validas": 8,
+      "coincidencias_abstencion_esperada": 8,
+      "latencia_media_segundos": 1.685091276,
+      "coste_estimado_USD": 0.0013152,
+      "costes_desconocidos": 0,
+      "tokens_entrada": 8597,
+      "tokens_salida_incluido_razonamiento": 911,
+      "criterios_requeridos_cumplidos_revision_asistida": 20,
+      "criterios_requeridos_totales": 20,
+      "casos_con_matiz_de_alcance": 1
+    },
+    "gpt-6.2-sol": {
+      "consultas": 8,
+      "respuestas_estructuradas_validas": 8,
+      "coincidencias_abstencion_esperada": 8,
+      "latencia_media_segundos": 3.0897606772499993,
+      "coste_estimado_USD": 0.031166,
+      "costes_desconocidos": 0,
+      "tokens_entrada": 8853,
+      "tokens_salida_incluido_razonamiento": 1346,
+      "criterios_requeridos_cumplidos_revision_asistida": 20,
+      "criterios_requeridos_totales": 20,
+      "casos_con_matiz_de_alcance": 1
+    }
+  },
+  "protocolo_sha256": "a4095398798d4c8bffc64bff3f8da87a5b1a1fe973b0ceb79d8912565466159e",
+  "casos_sha256": "36b0055b6ba24f81f1b7efa9b79f2c9c2f47a34b8d82b6b7ab350e4a70325c33",
+  "prompt_sha256": "0e88602d8b65360069b92ea53c0801e82ce4d8581e9d6c34f2eca6946994b1b6",
+  "revision_semantica": "He completado una revisión asistida no ciega de las 24 respuestas. Cada modelo satisface 20 criterios requeridos sobre 20 en este piloto; registro por separado matices de alcance en Luna C08 y Sol C01. Pendiente revisión personal de la autora.",
+  "coste": "Estimación por tokens y tarifas estándar registradas; no equivale a factura. No asigno coste cero a una llamada fallida sin uso conocido.",
+  "coste_total_estimado_USD": 0.045561950000000004,
+  "respuestas_originales_sha256": "a415f99f50d73aa60f0d71db83d6c8b7a4a0b6a4976ee64025dfcd5b5143e3c0"
+}

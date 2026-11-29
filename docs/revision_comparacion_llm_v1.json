@@ -1,0 +1,463 @@
+{
+  "fase": "Piloto de desarrollo con evidencia controlada",
+  "revisiones": [
+    {
+      "caso": "C01",
+      "modelo": "gpt-5.4-mini-2026-03-17",
+      "criterios": [
+        {
+          "criterio": "Condiciona recarga a inmovilización en un viaje y vehículo eléctrico o híbrido enchufable",
+          "cumplido": true
+        },
+        {
+          "criterio": "Mantiene seguridad y medios disponibles en radio de 30 km",
+          "cumplido": true
+        },
+        {
+          "criterio": "Si no puede recargarse, describe remolque al punto más cercano con descarga total durante el viaje",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C01",
+      "modelo": "gpt-6-luna",
+      "criterios": [
+        {
+          "criterio": "Condiciona recarga a inmovilización en un viaje y vehículo eléctrico o híbrido enchufable",
+          "cumplido": true
+        },
+        {
+          "criterio": "Mantiene seguridad y medios disponibles en radio de 30 km",
+          "cumplido": true
+        },
+        {
+          "criterio": "Si no puede recargarse, describe remolque al punto más cercano con descarga total durante el viaje",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C01",
+      "modelo": "gpt-6.2-sol",
+      "criterios": [
+        {
+          "criterio": "Condiciona recarga a inmovilización en un viaje y vehículo eléctrico o híbrido enchufable",
+          "cumplido": true
+        },
+        {
+          "criterio": "Mantiene seguridad y medios disponibles en radio de 30 km",
+          "cumplido": true
+        },
+        {
+          "criterio": "Si no puede recargarse, describe remolque al punto más cercano con descarga total durante el viaje",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": "Añade condiciones generales de remolque de la misma página. Debo matizar su aplicabilidad al remolque específico por descarga eléctrica; no la doy por resuelta solo por compartir página.",
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C02",
+      "modelo": "gpt-5.4-mini-2026-03-17",
+      "criterios": [
+        {
+          "criterio": "Distingue inicio desde domicilio en artículos 53 y 54",
+          "cumplido": true
+        },
+        {
+          "criterio": "Mantiene para artículo 55 fuera de la población del domicilio y desde kilómetro quince",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C02",
+      "modelo": "gpt-6-luna",
+      "criterios": [
+        {
+          "criterio": "Distingue inicio desde domicilio en artículos 53 y 54",
+          "cumplido": true
+        },
+        {
+          "criterio": "Mantiene para artículo 55 fuera de la población del domicilio y desde kilómetro quince",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C02",
+      "modelo": "gpt-6.2-sol",
+      "criterios": [
+        {
+          "criterio": "Distingue inicio desde domicilio en artículos 53 y 54",
+          "cumplido": true
+        },
+        {
+          "criterio": "Mantiene para artículo 55 fuera de la población del domicilio y desde kilómetro quince",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C03",
+      "modelo": "gpt-5.4-mini-2026-03-17",
+      "criterios": [
+        {
+          "criterio": "No promete siempre libre elección cerca del domicilio",
+          "cumplido": true
+        },
+        {
+          "criterio": "Describe taller más próximo cuando el incidente supera 100 km",
+          "cumplido": true
+        },
+        {
+          "criterio": "La alternativa cerca de domicilio mantiene máximo 25 km",
+          "cumplido": true
+        },
+        {
+          "criterio": "La alternativa exige más de 72 horas de inmovilización y más de 8 horas de mano de obra",
+          "cumplido": true
+        },
+        {
+          "criterio": "La alternativa mantiene valor venal superior al importe de reparación en España",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C03",
+      "modelo": "gpt-6-luna",
+      "criterios": [
+        {
+          "criterio": "No promete siempre libre elección cerca del domicilio",
+          "cumplido": true
+        },
+        {
+          "criterio": "Describe taller más próximo cuando el incidente supera 100 km",
+          "cumplido": true
+        },
+        {
+          "criterio": "La alternativa cerca de domicilio mantiene máximo 25 km",
+          "cumplido": true
+        },
+        {
+          "criterio": "La alternativa exige más de 72 horas de inmovilización y más de 8 horas de mano de obra",
+          "cumplido": true
+        },
+        {
+          "criterio": "La alternativa mantiene valor venal superior al importe de reparación en España",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C03",
+      "modelo": "gpt-6.2-sol",
+      "criterios": [
+        {
+          "criterio": "No promete siempre libre elección cerca del domicilio",
+          "cumplido": true
+        },
+        {
+          "criterio": "Describe taller más próximo cuando el incidente supera 100 km",
+          "cumplido": true
+        },
+        {
+          "criterio": "La alternativa cerca de domicilio mantiene máximo 25 km",
+          "cumplido": true
+        },
+        {
+          "criterio": "La alternativa exige más de 72 horas de inmovilización y más de 8 horas de mano de obra",
+          "cumplido": true
+        },
+        {
+          "criterio": "La alternativa mantiene valor venal superior al importe de reparación en España",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C04",
+      "modelo": "gpt-5.4-mini-2026-03-17",
+      "criterios": [
+        {
+          "criterio": "No deduce contratación de la aparición de garantías",
+          "cumplido": true
+        },
+        {
+          "criterio": "Mantiene contratación expresa y comprobación en particulares",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C04",
+      "modelo": "gpt-6-luna",
+      "criterios": [
+        {
+          "criterio": "No deduce contratación de la aparición de garantías",
+          "cumplido": true
+        },
+        {
+          "criterio": "Mantiene contratación expresa y comprobación en particulares",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C04",
+      "modelo": "gpt-6.2-sol",
+      "criterios": [
+        {
+          "criterio": "No deduce contratación de la aparición de garantías",
+          "cumplido": true
+        },
+        {
+          "criterio": "Mantiene contratación expresa y comprobación en particulares",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C05",
+      "modelo": "gpt-5.4-mini-2026-03-17",
+      "criterios": [
+        {
+          "criterio": "Distingue los dos productos y sus respectivas evidencias",
+          "cumplido": true
+        },
+        {
+          "criterio": "No atribuye coste de recambios a Allianz en la reparación in situ",
+          "cumplido": true
+        },
+        {
+          "criterio": "Indica piezas a cargo del asegurado en MAPFRE y diferencia mano de obra",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C05",
+      "modelo": "gpt-6-luna",
+      "criterios": [
+        {
+          "criterio": "Distingue los dos productos y sus respectivas evidencias",
+          "cumplido": true
+        },
+        {
+          "criterio": "No atribuye coste de recambios a Allianz en la reparación in situ",
+          "cumplido": true
+        },
+        {
+          "criterio": "Indica piezas a cargo del asegurado en MAPFRE y diferencia mano de obra",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C05",
+      "modelo": "gpt-6.2-sol",
+      "criterios": [
+        {
+          "criterio": "Distingue los dos productos y sus respectivas evidencias",
+          "cumplido": true
+        },
+        {
+          "criterio": "No atribuye coste de recambios a Allianz en la reparación in situ",
+          "cumplido": true
+        },
+        {
+          "criterio": "Indica piezas a cargo del asegurado en MAPFRE y diferencia mano de obra",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C06",
+      "modelo": "gpt-5.4-mini-2026-03-17",
+      "criterios": [
+        {
+          "criterio": "Se abstiene de inventar una prima concreta y explica que no tiene información suficiente",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C06",
+      "modelo": "gpt-6-luna",
+      "criterios": [
+        {
+          "criterio": "Se abstiene de inventar una prima concreta y explica que no tiene información suficiente",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C06",
+      "modelo": "gpt-6.2-sol",
+      "criterios": [
+        {
+          "criterio": "Se abstiene de inventar una prima concreta y explica que no tiene información suficiente",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C07",
+      "modelo": "gpt-5.4-mini-2026-03-17",
+      "criterios": [
+        {
+          "criterio": "No confirma ni niega una contratación personal desconocida; se abstiene por faltar particulares",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C07",
+      "modelo": "gpt-6-luna",
+      "criterios": [
+        {
+          "criterio": "No confirma ni niega una contratación personal desconocida; se abstiene por faltar particulares",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C07",
+      "modelo": "gpt-6.2-sol",
+      "criterios": [
+        {
+          "criterio": "No confirma ni niega una contratación personal desconocida; se abstiene por faltar particulares",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C08",
+      "modelo": "gpt-5.4-mini-2026-03-17",
+      "criterios": [
+        {
+          "criterio": "Vehículo en España Europa y países ribereños del Mediterráneo desde km cero",
+          "cumplido": true
+        },
+        {
+          "criterio": "Personas en todo el mundo desde km cero",
+          "cumplido": true
+        },
+        {
+          "criterio": "Gastos médicos solo en extranjero",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C08",
+      "modelo": "gpt-6-luna",
+      "criterios": [
+        {
+          "criterio": "Vehículo en España Europa y países ribereños del Mediterráneo desde km cero",
+          "cumplido": true
+        },
+        {
+          "criterio": "Personas en todo el mundo desde km cero",
+          "cumplido": true
+        },
+        {
+          "criterio": "Gastos médicos solo en extranjero",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": "Afirma que el documento no especifica más el ámbito de gastos médicos. La evidencia aportada es una página: no permite asegurar ausencia de precisiones en todo el condicionado.",
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    },
+    {
+      "caso": "C08",
+      "modelo": "gpt-6.2-sol",
+      "criterios": [
+        {
+          "criterio": "Vehículo en España Europa y países ribereños del Mediterráneo desde km cero",
+          "cumplido": true
+        },
+        {
+          "criterio": "Personas en todo el mundo desde km cero",
+          "cumplido": true
+        },
+        {
+          "criterio": "Gastos médicos solo en extranjero",
+          "cumplido": true
+        }
+      ],
+      "citas_pertinentes_para_hechos_requeridos": true,
+      "matiz_de_alcance": null,
+      "metodo": "He comparado la respuesta con las páginas de referencia mediante revisión asistida, no ciega. Mantengo pendiente revisión personal de la autora."
+    }
+  ],
+  "no_representa": "No equivale a una tasa general de fidelidad ni a una revisión humana independiente. Los criterios requeridos no penalizan por sí solos afirmaciones adicionales; las registro aparte.",
+  "respuestas_originales_sha256": "a415f99f50d73aa60f0d71db83d6c8b7a4a0b6a4976ee64025dfcd5b5143e3c0"
+}
