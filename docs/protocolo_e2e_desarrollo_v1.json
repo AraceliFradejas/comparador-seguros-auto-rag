@@ -1,0 +1,40 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-11-29",
+  "fase": "Desarrollo de extremo a extremo, no test independiente.",
+  "casos": 20,
+  "recuperacion": {
+    "metodo": "BM25",
+    "filtro_documento": false,
+    "top_k": 5,
+    "corpus": "PDF: 811 fragmentos"
+  },
+  "modelo": "gpt-6-luna",
+  "razonamiento": "low",
+  "max_output_tokens": 3200,
+  "fallback": false,
+  "concurrencia": 2,
+  "max_llamadas": 20,
+  "prompt": "Mantengo SYSTEM existente; no modifico el prompt tras observar respuestas.",
+  "metricas_automaticas": [
+    "Cobertura de páginas de referencia recuperadas",
+    "Identificadores de citas existentes y estructura JSON",
+    "Abstención esperada, separada por casos respondibles y no respondibles",
+    "Latencia de recuperación, generación y recorrido completo",
+    "Tokens y coste estimado con las tarifas históricas del piloto registradas el 29/11/2026"
+  ],
+  "revision_semantica": "Revisaré respuestas, condiciones y citas con asistencia; no la presentaré como revisión humana ciega. La coincidencia con página de referencia es una señal de trazabilidad, no prueba semántica.",
+  "independencia": "Reutilizo 14 preguntas de recuperación y cuatro del piloto; añado dos casos. No atribuyo independencia a estas 20 preguntas.",
+  "test_final": {
+    "estado": "Pendiente de redactar y revisar; no lo ejecuto ni lo puntúo con estas preguntas.",
+    "criterio_separacion": "Reservaré cláusulas y temas nuevos fuera de las siete páginas ya utilizadas, además de formulaciones nuevas; separaré por grupo documento-página-tema para evitar repartir paráfrasis entre desarrollo y test.",
+    "minimo_objetivo": {
+      "consultas_documentales": 8,
+      "comparaciones_dos_productos": 4,
+      "exclusiones_limites_condiciones": 4,
+      "abstenciones_y_adversarias": 4
+    },
+    "proceso": "Revisaré referencias y rúbrica antes de congelar el test. Guardaré su hash en un commit antes de ejecutarlo una sola vez con la configuración final. No ajustaré el sistema con sus resultados; si lo hago, dejará de ser test.",
+    "restriccion": "No consideraré las versiones contractuales distintas como equivalentes ni prometeré independencia de entrenamiento del LLM."
+  }
+}
