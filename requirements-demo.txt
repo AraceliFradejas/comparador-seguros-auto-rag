@@ -1,0 +1,2 @@
+# Ejecuto mi demostración local; BM25 y generación usan la biblioteca estándar.
+streamlit==1.67.0

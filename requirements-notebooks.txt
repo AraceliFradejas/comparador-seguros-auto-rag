@@ -1,0 +1,6 @@
+# Preparo mi entorno Jupyter; añado las dependencias específicas de cada proyecto.
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0
+pandas==3.1.1
+matplotlib==3.11.2
