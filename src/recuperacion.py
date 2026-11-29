@@ -86,7 +86,7 @@ class BM25:
     def search(self, query, top_k=5, document_id=None):
         if top_k <= 0:
             raise ValueError('Necesito un top_k positivo')
-        terms = set(tokens(query))
+        terms = sorted(set(tokens(query)))
         results = []
         for chunk, count, length in zip(self.chunks, self.counts, self.lengths):
             if document_id is not None and chunk['document_id'] != document_id:

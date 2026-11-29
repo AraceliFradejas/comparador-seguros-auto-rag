@@ -45,7 +45,7 @@ Estudiaré cinco formatos de entrada: PDF, HTML, CSV, JSON y Markdown. Distingui
 
 ## Estado
 
-He preparado [mi catálogo documental preliminar y su auditoría reproducible](docs/catalogo_documental.md): 17 referencias y 16 PDF locales con hashes y número de páginas comprobados. Mantengo 13 candidatos documentales, dos copias excluidas, un documento auxiliar y una referencia sin original local. La selección comparable y la revisión íntegra de cláusulas siguen pendientes. Todavía no he implementado el RAG ni obtenido resultados de evaluación de respuestas.
+He preparado [mi catálogo documental preliminar y su auditoría reproducible](docs/catalogo_documental.md): 17 referencias y 16 PDF locales con hashes y número de páginas comprobados. Mantengo 13 candidatos documentales, dos copias excluidas, un documento auxiliar y una referencia sin original local. La selección comparable y la revisión íntegra de cláusulas siguen pendientes. He implementado [mi primera extracción por páginas y recuperación BM25](docs/recuperacion_y_evaluacion_v1.md) sobre 7 PDF, 311 páginas y 811 fragmentos. En 14 preguntas de desarrollo localizo la página de referencia entre los cinco primeros resultados en 13 casos sin filtro y 14 con el documento indicado. Todavía no he incorporado generación LLM ni evaluado respuestas automáticas.
 
 ## Autoría y procedencia
 

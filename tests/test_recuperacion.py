@@ -34,6 +34,12 @@ class RetrievalTests(unittest.TestCase):
         index = BM25([{'chunk_id':'a','document_id':'A','text':'batería recarga'}])
         self.assertEqual(index.search('batería')[0]['score'], index.search('batería batería')[0]['score'])
 
+    def test_score_against_hand_calculated_example(self):
+        index = BM25([{'chunk_id':'a', 'document_id':'A', 'text':'bateria bateria coche'},
+                      {'chunk_id':'b', 'document_id':'B', 'text':'coche'}])
+        # N=2, df=1, tf=2, longitud=3, media=2, k1=1.5 y b=.75.
+        self.assertAlmostEqual(index.search('bateria')[0]['score'], 0.8531042222276249, places=12)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,23 @@
+{
+  "fase": "desarrollo",
+  "protocolo_sha256": "7d355cda2f16dc657937e5437ef8612f6fd6d7a7f1037d7e0c3d8f16a27f0bbf",
+  "preguntas_sha256": "3f1f93e870f4bd45891950a4afd2e51e330c3a349196f8e29d185649ef9985fe",
+  "corpus_sha256": "24d7112521eba9ee94edaeb05802b9d2ec996c97a73100eb65e0417890808065",
+  "resultados": {
+    "sin_filtro": {
+      "preguntas": 14,
+      "aciertos_top5": 13,
+      "acierto_top5": 0.9285714285714286,
+      "reciproco_rango": 0.7500000000000001,
+      "cobertura_paginas": 0.9285714285714286
+    },
+    "con_filtro_documento": {
+      "preguntas": 14,
+      "aciertos_top5": 14,
+      "acierto_top5": 1.0,
+      "reciproco_rango": 0.8690476190476192,
+      "cobertura_paginas": 1.0
+    }
+  },
+  "limite": "Evalúo localización de páginas en una muestra pequeña y dirigida; no cobertura completa de cláusula, generación ni test independiente."
+}
