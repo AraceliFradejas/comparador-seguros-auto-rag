@@ -35,3 +35,7 @@ flowchart TD
   D --> E["Seleccionaré evidencia según la pregunta"]
   E --> F["Añadiré embeddings recuperación y generación"]
 ```
+
+## Cómo he avanzado después de esta preparación
+
+He integrado la salida normalizada en un índice vectorial local separado y he documentado la comparación de recuperación en [mi fase vectorial](comparacion_vectorial_v1.md). Conservo este documento como explicación de la ingesta; la generación LLM sigue pendiente.

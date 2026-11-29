@@ -83,3 +83,5 @@ flowchart TD
   F --> G["Compararé recuperación vectorial e híbrida"]
   G --> H["Añadiré generación y evaluación de respuestas"]
 ```
+
+He continuado con [mi comparación vectorial e híbrida](comparacion_vectorial_v1.md), manteniendo los mismos fragmentos y preguntas para esta fase de desarrollo.

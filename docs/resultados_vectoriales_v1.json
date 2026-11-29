@@ -1,0 +1,55 @@
+{
+  "fase": "desarrollo",
+  "resultados": {
+    "sin_filtro": {
+      "BM25": {
+        "preguntas": 14,
+        "aciertos": 13,
+        "acierto": 0.9285714285714286,
+        "MRR5": 0.75,
+        "cobertura_paginas": 0.9285714285714286
+      },
+      "vectorial_coseno": {
+        "preguntas": 14,
+        "aciertos": 11,
+        "acierto": 0.7857142857142857,
+        "MRR5": 0.625,
+        "cobertura_paginas": 0.7857142857142857
+      },
+      "hibrido_RRF": {
+        "preguntas": 14,
+        "aciertos": 13,
+        "acierto": 0.9285714285714286,
+        "MRR5": 0.7738095238095238,
+        "cobertura_paginas": 0.9285714285714286
+      }
+    },
+    "con_filtro_documento": {
+      "BM25": {
+        "preguntas": 14,
+        "aciertos": 14,
+        "acierto": 1.0,
+        "MRR5": 0.869047619047619,
+        "cobertura_paginas": 1.0
+      },
+      "vectorial_coseno": {
+        "preguntas": 14,
+        "aciertos": 12,
+        "acierto": 0.8571428571428571,
+        "MRR5": 0.8214285714285714,
+        "cobertura_paginas": 0.8571428571428571
+      },
+      "hibrido_RRF": {
+        "preguntas": 14,
+        "aciertos": 14,
+        "acierto": 1.0,
+        "MRR5": 0.8595238095238095,
+        "cobertura_paginas": 1.0
+      }
+    }
+  },
+  "protocolo_sha256": "e45f370e59363fa0bb906a2eac98230bf2dec2e5abfc33f56babce3a59d0b516",
+  "preguntas_sha256": "3f1f93e870f4bd45891950a4afd2e51e330c3a349196f8e29d185649ef9985fe",
+  "corpus_pdf_sha256": "24d7112521eba9ee94edaeb05802b9d2ec996c97a73100eb65e0417890808065",
+  "limite": "Mido localización de páginas en 14 preguntas dirigidas, sin generación LLM ni test independiente. No mezclo el índice multiformato con esta comparación PDF."
+}

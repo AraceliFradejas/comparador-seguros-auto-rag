@@ -70,7 +70,7 @@ def build(model_path):
         chunks = get_chunks(kind)
         texts = ['passage: '+c['text'] for c in chunks]
         tokenizer.no_truncation()
-        lengths = [len(e.ids) for e in tokenizer.encode_batch(texts)]
+        lengths = [sum(e.attention_mask) for e in tokenizer.encode_batch(texts)]
         tokenizer.enable_truncation(max_length=512, direction='right')
         print(f'Calculo {kind}: {len(chunks)} fragmentos',flush=True)
         vectors = np.asarray(list(model.embed(texts,batch_size=16)),dtype=np.float32)
