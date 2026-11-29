@@ -1,70 +1,227 @@
 # Comparador de seguros de autos mediante RAG
 
-**Autora: Araceli Fradejas Muñoz**  
-Trabajo Fin de Máster — Máster de Data Science con IA, BIG school.
+**Araceli Fradejas Muñoz · Trabajo Fin de Máster · Máster de Data Science con IA, BIG school**
 
-En este proyecto comparo coberturas, exclusiones y límites a partir de documentación pública de seguros de automóviles en España. Mi objetivo es ofrecer respuestas que citen el documento y la página utilizados.
+Desarrollo un sistema de consulta de documentación pública de seguros de autos con recuperación de evidencias, respuestas citadas y abstención cuando no dispongo de información suficiente.
 
-## Por qué he elegido este proyecto
+[Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-Mi trayectoria de más de 27 años en Línea Directa, desde la venta de pólizas hasta el liderazgo de proyectos estratégicos, motiva mi interés por explicar con claridad qué cubre un seguro y en qué condiciones. Con este proyecto quiero aplicar Data Science e IA a la consulta trazable de documentación pública.
+**Mi versión actual — 29 de noviembre de 2026.** He implementado un prototipo por línea de comandos con cinco formatos, recuperación BM25, vectorial e híbrida, generación con OpenAI y alternativa técnica con Gemini. He comprobado 21 pruebas de código y un piloto controlado de 24 llamadas. Mantengo pendientes la selección documental comparable, una evaluación más amplia y un test independiente; no doy el TFM por terminado.
 
-Mi perspectiva comercial me lleva a plantear preguntas concretas sobre coberturas, exclusiones y límites. Mi perspectiva de liderazgo de proyectos me lleva a exigir versiones identificadas, evidencia verificable y una respuesta prudente cuando no dispongo de información suficiente. Convertiré esa perspectiva en criterios de evaluación del RAG; no doy por demostrada su calidad antes de implementarlo y medirlo.
+[Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/comparacion_vectorial_v1.md) · [Mi piloto de modelos](docs/comparacion_modelos_llm_v1.md) · [Mi generación y fallback](docs/generacion_con_fallback_v1.md)
 
-Desarrollo este TFM a título personal, exclusivamente con documentación pública. No atribuyo a Línea Directa la aprobación ni la validación del trabajo. Evitaré que mi vinculación profesional condicione las comparaciones: aplicaré el mismo protocolo a todas las entidades.
+## Versión en castellano
 
-Explico [cómo conecto mi trayectoria y mis experiencias públicas con los dos proyectos](docs/mi_trayectoria_y_defensa.md).
+### Una historia personal
 
-## Objetivo y alcance
+Después de más de 27 años en Línea Directa, desde la venta de pólizas hasta el liderazgo de proyectos estratégicos, quiero aplicar IA a una pregunta cercana a mi trayectoria: ¿cómo puedo explicar una cobertura conservando sus condiciones, exclusiones y límites?
 
-Construiré y evaluaré un sistema de generación aumentada por recuperación (RAG) para consultar y comparar documentos de productos de autos. Comprobaré que cada respuesta identifique su evidencia y reconozca cuándo el corpus no contiene información suficiente.
+Mi experiencia comercial me lleva a plantear preguntas concretas. Mi experiencia en proyectos me lleva a exigir documentos identificados, versiones trazables y evidencia comprobable. Desarrollo este trabajo a título personal y aplico el mismo protocolo a todas las entidades; no atribuyo a mi empresa su aprobación o validación.
 
-Considero una muestra provisional de Mutua Madrileña, MAPFRE, Allianz, Generali, AXA y Línea Directa. Fijaré la selección definitiva tras contrastar el ranking primario de ICEA y la disponibilidad documental. No presentaré esta lista como un ranking confirmado y distinguiré grupo asegurador, entidad jurídica, marca, producto y modalidad.
+Relaciono mi trayectoria con [mi defensa profesional](docs/mi_trayectoria_y_defensa.md) y conecto estrategia, CRISP-DM e indicadores con [mis aprendizajes anteriores de ENEB](docs/conexiones_eneb.md).
 
-Buscaré la versión más reciente que pueda localizar de cada condicionado y registraré su referencia y fecha. No asumiré que una versión histórica sigue vigente ni que un folleto comercial equivale al condicionado general.
+### Qué he construido
 
-## Método previsto
+He preparado PDF, HTML, CSV, JSON y Markdown. Distingo documentación contractual, metadatos y guía metodológica: no trato las representaciones repetidas de JSON y CSV como fuentes independientes. Conservo 330 registros normalizados y separo mis índices PDF y multiformato.
 
-1. Catalogaré los documentos con URL oficial, fecha de consulta, referencia, edición y hash.
-2. Extraeré el texto conservando páginas, secciones y cláusulas.
-3. Crearé un RAG básico con recuperación vectorial y citas verificables.
-4. Compararé mejoras de fragmentación, filtros y reordenación de resultados.
-5. Evaluaré recuperación, fidelidad de las respuestas, citas, abstención, latencia y coste.
+Mi corpus técnico PDF contiene 7 documentos, 311 páginas y 811 fragmentos de Mutua Madrileña, Allianz, Línea Directa, MAPFRE, AXA Direct y Generali Génesis. Distingo grupo, entidad, marca y modalidad; AXA Direct no es Línea Directa. No afirmo que todos los productos sean equivalentes ni que esta selección confirme las cinco primeras posiciones de ICEA.
 
-Incluiré en la evaluación comparaciones, exclusiones, límites numéricos y preguntas sin respuesta en el corpus. Separaré el conjunto de desarrollo del conjunto final de evaluación.
+He registrado 17 referencias en el catálogo general y auditado 16 PDF locales. Esa auditoría incluye documentos excluidos o auxiliares y no equivale a revisar todas sus cláusulas. He revisado visualmente siete páginas de referencia para el desarrollo; mantengo ocho páginas con poco texto fuera del índice PDF, sin aplicar OCR.
 
-He implementado [mi preparación de cinco formatos](docs/ingesta_multiformato.md): PDF, HTML, CSV, JSON y Markdown. Distingo páginas documentales, metadatos y guía metodológica. Unifico 17 representaciones repetidas de JSON y CSV y conservo 330 registros locales. He integrado esta salida en un índice vectorial local separado del corpus PDF de comparación. He conectado [generación con citas y fallback](docs/generacion_con_fallback_v1.md), con cinco llamadas reales de integración; la evaluación amplia de respuestas sigue pendiente.
+### Qué muestran mis evaluaciones
 
-## Organización local
+<a href="docs/figures/recuperacion_desarrollo.png"><img src="docs/figures/recuperacion_desarrollo.png" alt="Comparo los aciertos entre los cinco primeros resultados de BM25, recuperación vectorial e híbrida en catorce preguntas de desarrollo" width="800"></a>
 
-- En `docs/` documentaré el alcance y el catálogo de fuentes y versiones.
-- En `data/` organizaré los originales y el texto procesado, fuera del control de versiones por defecto.
-- En `src/` desarrollaré la ingestión, la recuperación y la generación.
-- En `evaluation/` mantendré las preguntas de referencia y el protocolo de evaluación.
-- En `results/` guardaré las métricas y los ejemplos trazables.
+*Calculo este gráfico sobre 14 preguntas dirigidas de desarrollo. Sin filtro obtengo 13/14 con BM25, 11/14 con vectores y 13/14 con búsqueda híbrida; con documento indicado, 14/14, 12/14 y 14/14. Mido recuperación de la página de referencia, no calidad final de las respuestas.*
 
-## Estado
+La recuperación vectorial sola empeora en esta muestra. La fusión híbrida mejora ligeramente el rango sin filtro, pero no con filtro. No presupongo que añadir embeddings mejore todos los casos.
 
-He preparado [mi catálogo documental preliminar y su auditoría reproducible](docs/catalogo_documental.md): 17 referencias y 16 PDF locales con hashes y número de páginas comprobados. Mantengo 13 candidatos documentales, dos copias excluidas, un documento auxiliar y una referencia sin original local. La selección comparable y la revisión íntegra de cláusulas siguen pendientes. He implementado [mi primera extracción por páginas y recuperación BM25](docs/recuperacion_y_evaluacion_v1.md) sobre 7 PDF, 311 páginas y 811 fragmentos. En 14 preguntas de desarrollo localizo la página de referencia entre los cinco primeros resultados en 13 casos sin filtro y 14 con el documento indicado. He conectado generación LLM con citas y validación de estructura, pendiente de evaluación semántica amplia.
+<a href="docs/figures/modelos_coste_latencia.png"><img src="docs/figures/modelos_coste_latencia.png" alt="Comparo coste estimado y latencia media de mis tres perfiles OpenAI en ocho casos controlados por perfil" width="800"></a>
 
-## Autoría y procedencia
+*Utilizo ocho casos y 24 llamadas, con páginas de referencia completas para aislar la generación. Comparo el perfil anterior, Luna y Sol; no presento este piloto como evaluación integral del RAG ni como evidencia de superioridad general.*
 
-Soy **Araceli Fradejas Muñoz**, autora de este TFM. Citaré las fuentes, las bibliotecas y las adaptaciones de código que utilice. Documentaré el uso de herramientas de IA conforme a las normas académicas aplicables y revisaré los resultados reproducibles antes de formular mis conclusiones.
+| Qué compruebo | Qué he observado | Qué límite mantengo |
+| --- | --- | --- |
+| Estructura y citas existentes | Obtengo 8/8 respuestas estructuralmente válidas por perfil | No demuestro fidelidad semántica con esa validación. |
+| Abstenciones previstas | Obtengo 2/2 por perfil | No generalizo desde dos casos. |
+| Coste estimado de ocho consultas | Calculo 0,013081 / 0,001315 / 0,031166 USD para anterior / Luna / Sol | Utilizo tarifas de mi registro del 29/11/2026, no una factura. |
+| Revisión asistida de contenido | Registro matices problemáticos en Luna y Sol | No afirmo fidelidad del 100 % ni una revisión ciega independiente. |
 
-Utilizaré exclusivamente información pública. No incorporaré datos internos de aseguradoras ni materiales docentes del campus. Respetaré los derechos de los documentos de terceros y comprobaré sus condiciones de uso antes de redistribuirlos. Limitaré las respuestas a lo acreditado por las versiones incluidas en el corpus.
+Configuro `gpt-6-luna` para uso habitual, dejo `gpt-6.2-sol` como perfil explícito y `gemini-3.5-flash-lite` como alternativa ante fallos transitorios. Conservo el perfil anterior `gpt-5.4-mini-2026-03-17` para comparar. Registro modelos, uso y latencia en [mi piloto](docs/comparacion_modelos_llm_v1.md). La disponibilidad y los precios pueden cambiar.
 
-## Cómo conecto mi formación anterior con este TFM
+He preparado un [informe HTML local de solo lectura](docs/evidencias/informe_local.html), que abro tras descargar el repositorio. GitHub puede mostrar su código. Documento [la procedencia de las evidencias](docs/evidencias/README.md); no presento el informe como una aplicación web desplegada.
 
-He preparado [un mapa de conexiones con mis ejercicios de ENEB](docs/conexiones_eneb.md). Relaciono estrategia, CRISP-DM, trazabilidad, indicadores y gestión de proyectos con mi trabajo actual. Distingo ideas adaptadas, resultados comprobados y mejoras futuras.
+### Cómo organizo mi RAG
 
-## Cómo comparo la recuperación vectorial e híbrida
+```mermaid
+flowchart TD
+  A["Registro documentos públicos y versiones"] --> B["Extraigo páginas y normalizo formatos"]
+  B --> C["Fragmento y conservo procedencia"]
+  C --> D["Comparo BM25, vectores y fusión RRF"]
+  D --> E["Recupero evidencias para mi pregunta"]
+  E --> F["Genero respuesta o abstención"]
+  F --> G["Valido estructura y citas existentes"]
+  G --> H["Reviso fidelidad, coste y latencia"]
+  F --> I["Uso Gemini solo ante fallo transitorio"]
+```
 
-He incorporado [embeddings multilingües locales y Qdrant](docs/comparacion_vectorial_v1.md). Comparo BM25, coseno y fusión RRF en las mismas 14 preguntas de desarrollo, sin presentar esa muestra como test. La búsqueda vectorial sola empeora; la híbrida mantiene los aciertos y mejora ligeramente el rango sin filtro, pero no con filtro. Documento ambos resultados.
+Utilizo embeddings locales multilingües E5 de 384 dimensiones y Qdrant local. Conservo la revisión ONNX cuantizada, hashes y protocolo en [mi documentación vectorial](docs/comparacion_vectorial_v1.md). Separo 811 fragmentos PDF de los 837 del índice multiformato.
 
-## Cómo genero respuestas con dos proveedores
+Valido el JSON y la existencia de las evidencias citadas, pero esa comprobación no garantiza que una afirmación esté justificada. Limito el fallback a fallos transitorios, como timeout, 429 o 5xx; no lo uso para esconder errores de credenciales, respuestas inválidas o una abstención válida. He probado ambos proveedores con llamadas reales y el cambio por error 503 mediante simulación, no durante una caída real del servicio.
 
-He probado OpenAI y Gemini por separado y he integrado generación con recuperación híbrida multiformato. Valido estructura y existencia de citas, permito abstención y uso el fallback solo ante fallos transitorios. Conservo las claves en `.env` local ignorado y registro modelo, uso y latencia sin credenciales. Documento los resultados y sus límites en [mi fase generativa](docs/generacion_con_fallback_v1.md).
+### Cómo reproduzco la preparación y la recuperación
 
-## Cómo elijo el modelo de generación
+Utilizo Python 3.12. Necesito descargar los originales públicos desde [mi catálogo](docs/catalogo_documental.md), conservar sus versiones y disponer de Poppler (`pdfinfo` y `pdftotext`). No incluyo los PDF completos ni las claves en Git. Desde la raíz del repositorio ejecuto:
 
-He comparado [el modelo anterior, Luna y Sol en un piloto controlado](docs/comparacion_modelos_llm_v1.md) de ocho casos y 24 llamadas. Configuro Luna para uso habitual y dejo Sol como perfil explícito, con Gemini como alternativa técnica. El piloto no demuestra superioridad general de Sol; registro coste, latencia, hechos requeridos y matices de alcance. Mantengo pendiente la evaluación más amplia y el test independiente.
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-rag.txt
+python src/auditar_catalogo.py --directorio-originales /ruta/a/mis/pdf
+python src/recuperacion.py preparar --directorio-originales /ruta/a/mis/pdf
+python src/evaluar_recuperacion.py
+python -m unittest discover -s tests -v
+```
+
+Para el corpus multiformato necesito también mi copia HTML pública identificada en [mi registro de fuente HTML](docs/fuente_html_v1.json). Si cambia su contenido reviso la versión antes de sustituirla. Ejecuto:
+
+```bash
+python src/ingesta_multiformato.py --html data/raw/linea_directa_condiciones.html
+python src/descargar_embeddings.py --destino data/index/modelos
+python src/vectorial.py --modelo-local /ruta/al/snapshot/descargado
+python src/evaluar_vectorial.py --modelo-local /ruta/al/snapshot/descargado
+```
+
+Sustituyo la ruta del modelo por la que devuelve la descarga. Descargo aproximadamente 136 MB una vez y calculo los embeddings localmente, sin tokens de una API. Mantengo originales, índices y salidas detalladas fuera de Git en `data/` y `results/`.
+
+### Cómo consulto con generación
+
+En una instalación nueva copio `.env.example` a `.env` y completo mis claves; no sobrescribo una configuración existente. Mantengo `.env` local e ignorado. Las siguientes consultas consumen mi cuota API:
+
+```bash
+python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento allianz_auto --perfil luna
+python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento allianz_auto --perfil sol
+python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento allianz_auto --perfil luna --recuperacion hibrida --corpus multiformato --modelo-local /ruta/al/snapshot/descargado
+```
+
+Conservo las instrucciones y límites del fallback en [mi documentación generativa](docs/generacion_con_fallback_v1.md). Mis 21 pruebas de código no realizan llamadas de pago: simulo los proveedores en las pruebas. No confundo esas verificaciones con mis llamadas reales ni con la evaluación semántica pendiente.
+
+Regenero estos gráficos con `python src/graficos_readme.py` después de instalar `matplotlib==3.11.2`, y el informe con `python src/generar_informe_readme.py`. Utilizo los JSON versionados; no necesito repetir las llamadas API para reconstruir estas evidencias.
+
+### Qué mantengo pendiente y dónde lo documento
+
+| Documento o carpeta | Cómo lo utilizo |
+| --- | --- |
+| [Catálogo y auditoría](docs/catalogo_documental.md) | Identifico URL, referencia, versiones, inclusión y exclusión. |
+| [Ingesta multiformato](docs/ingesta_multiformato.md) | Explico formatos, deduplicación y procedencia. |
+| [Recuperación inicial](docs/recuperacion_y_evaluacion_v1.md) | Conservo mis decisiones de fragmentación y BM25. |
+| [Comparación vectorial](docs/comparacion_vectorial_v1.md) | Comparo métodos sobre las mismas preguntas. |
+| [Piloto generativo](docs/comparacion_modelos_llm_v1.md) | Registro coste, latencia y revisión asistida. |
+| `evaluation/`, `src/` y `tests/` | Mantengo preguntas, implementación y verificaciones. |
+
+Antes del cierre fijaré la selección comparable y el alcance por producto, ampliaré las preguntas y separaré un test independiente. Evaluaré de extremo a extremo fidelidad, citas, exclusiones, límites, comparaciones y abstención. No afirmo haber revisado íntegramente las 311 páginas ni haber localizado la versión más reciente de todo el mercado.
+
+### Mi autoría, fuentes y continuidad
+
+Soy **Araceli Fradejas Muñoz**, autora de este TFM. Utilizo asistencia de IA para desarrollar y documentar el trabajo y asumo la revisión de mis decisiones y conclusiones. Cito fuentes, modelos, bibliotecas y adaptaciones; documento esa asistencia conforme a los requisitos académicos aplicables. Utilizo exclusivamente información pública y respeto los derechos de documentos y marcas de terceros. No incorporo datos internos de aseguradoras ni materiales privados del campus. No presento mis respuestas como asesoramiento contractual o una recomendación comercial.
+
+Conecto este trabajo con [mi previsión del mercado de autos para 2027](https://github.com/AraceliFradejas/prevision-auto-espana-2027) y con mi portfolio en [KelseTS Maison](https://github.com/AraceliFradejas/BigSchool-TFM_KelseTSMaison).
+
+**Comparto mi trayectoria y mis proyectos en:**
+[GitHub](https://github.com/AraceliFradejas) · [LinkedIn](https://www.linkedin.com/in/araceli-fradejas-munoz-transformaciondigital/) · [X](https://x.com/AraceliFradejas) · [Medium](https://medium.com/@araceli.fradejas) · [YouTube](https://www.youtube.com/@aracelifradejasmunoz2758)
+
+*Araceli Fradejas Muñoz · Proyecto académico personal · BIG school · 2026*
+
+## English version
+
+### My project and personal motivation
+
+I develop a retrieval-augmented generation system for consulting public motor-insurance documents in Spain. I aim to answer with traceable evidence and abstain when my corpus cannot support an answer.
+
+After more than 27 years at Línea Directa, from selling policies to leading strategic projects, I want to apply AI to explaining coverage, exclusions and limits. I bring a commercial perspective to the questions and a project-management perspective to provenance and evaluation. I undertake this project personally, apply the same protocol to each entity and do not claim employer endorsement or validation.
+
+I have implemented a command-line prototype with five formats, BM25, vector and hybrid retrieval, OpenAI generation and a Gemini fallback. I have checked 21 code tests and a controlled 24-call pilot. I still need to finalise document comparability, expand evaluation and run an independent test set. I do not consider the TFM finished or present it as a deployed web application.
+
+### What I built
+
+I ingest PDF, HTML, CSV, JSON and Markdown. I distinguish contractual pages, metadata and my methodological guide. I deduplicate repeated JSON/CSV representations rather than counting them as independent sources, retaining 330 normalised records.
+
+I use a technical PDF corpus of seven documents, 311 pages and 811 chunks covering Mutua Madrileña, Allianz, Línea Directa, MAPFRE, AXA Direct and Generali Génesis. I distinguish group, entity, brand and product: I do not confuse AXA Direct with Línea Directa or claim equivalent products and a confirmed ICEA ranking.
+
+My wider catalogue contains 17 references and 16 audited local PDFs, including excluded and auxiliary material. I have visually reviewed seven reference pages, not every clause. I leave eight low-text pages outside the PDF index without OCR.
+
+I use local multilingual E5 embeddings with 384 dimensions, a recorded quantised ONNX revision and local Qdrant collections. I keep the 811-chunk PDF index separate from my 837-chunk multiformat index.
+
+### What I measured
+
+![I compare retrieval hits across fourteen development questions](docs/figures/recuperacion_desarrollo.png)
+
+*I measure reference-page retrieval among the first five results on 14 directed development questions. Without a document filter I obtain 13/14 for BM25, 11/14 for vectors and 13/14 for hybrid retrieval; with the document specified I obtain 14/14, 12/14 and 14/14. I do not interpret these results as answer-quality scores or independent test performance.*
+
+I find that vector retrieval alone performs worse on this sample. Hybrid fusion slightly improves ranking without a filter, but not with one. I preserve both outcomes rather than assuming that embeddings always improve retrieval.
+
+![I compare estimated cost and average latency in my controlled model pilot](docs/figures/modelos_coste_latencia.png)
+
+*I compare my previous OpenAI profile, Luna and Sol using eight cases per model and 24 calls. I supply full reference pages to isolate generation; I do not present this as an end-to-end RAG evaluation.*
+
+I obtain eight structurally valid answers and two expected abstentions per profile. My assisted, non-blind content review records problematic scope nuances in Luna and Sol; I do not claim perfect semantic fidelity. I estimate eight-query costs of USD 0.013081, 0.001315 and 0.031166 respectively, using my recorded 29 November 2026 tariffs rather than an invoice.
+
+I configure `gpt-6-luna` for regular use, retain `gpt-6.2-sol` as an explicit profile and use `gemini-3.5-flash-lite` as a transient-failure fallback. I preserve `gpt-5.4-mini-2026-03-17` as the previous comparison profile. I record versions, usage and latency in [my pilot report](docs/comparacion_modelos_llm_v1.md); availability and pricing may change.
+
+I validate JSON structure and cited-evidence identifiers, not semantic truth. I allow fallback for transient failures such as timeouts, 429 and 5xx, rather than credential errors, invalid answers or a valid abstention. I have called both providers successfully; I tested the 503 switch with a simulated failure, not a real outage.
+
+I provide a [local read-only HTML report](docs/evidencias/informe_local.html) and [evidence provenance](docs/evidencias/README.md). I open the report in a browser after downloading the repository; GitHub may display its source.
+
+### How I reproduce the pipeline
+
+I follow the Mermaid flow above: public-document registration → extraction and normalisation → chunking → retrieval comparison → evidence retrieval → generation or abstention → citation validation → semantic review.
+
+I use Python 3.12 and Poppler (`pdfinfo` and `pdftotext`). I first download the public originals listed in [my catalogue](docs/catalogo_documental.md), preserving the recorded versions and hashes. I do not commit full PDFs or credentials. From the repository root I run:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-rag.txt
+python src/auditar_catalogo.py --directorio-originales /path/to/my/pdfs
+python src/recuperacion.py preparar --directorio-originales /path/to/my/pdfs
+python src/evaluar_recuperacion.py
+python -m unittest discover -s tests -v
+```
+
+I also need the public HTML snapshot recorded in [my HTML-source record](docs/fuente_html_v1.json). I review any changed version before replacing it. I prepare the multiformat index and embeddings with:
+
+```bash
+python src/ingesta_multiformato.py --html data/raw/linea_directa_condiciones.html
+python src/descargar_embeddings.py --destino data/index/modelos
+python src/vectorial.py --modelo-local /path/to/downloaded/snapshot
+python src/evaluar_vectorial.py --modelo-local /path/to/downloaded/snapshot
+```
+
+I replace the model path with the downloader's returned snapshot path. I download approximately 136 MB once and compute embeddings locally without API tokens. I exclude originals, indexes and detailed outputs in `data/` and `results/` from Git.
+
+For a new installation I copy `.env.example` to `.env` and enter my API keys, preserving any existing configuration. I keep `.env` local and ignored. The following command uses my API quota:
+
+```bash
+python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento allianz_auto --perfil luna
+```
+
+I select `--perfil sol` for the alternative profile. For hybrid multiformat retrieval I add `--recuperacion hibrida --corpus multiformato --modelo-local /path/to/downloaded/snapshot`. I explain provider behaviour in [my generation documentation](docs/generacion_con_fallback_v1.md). My 21 code tests mock providers and do not make paid API calls.
+
+I regenerate the README figures with `python src/graficos_readme.py` after installing `matplotlib==3.11.2`, and the local report with `python src/generar_informe_readme.py`. I use versioned result JSON files without repeating paid model calls.
+
+### My remaining work and documentation
+
+I will finalise comparable products, broaden the questions and keep an independent test set. I will evaluate the full pipeline for fidelity, citations, exclusions, numerical limits, comparisons and abstention. I do not claim to have reviewed all 311 pages or located the latest version of every product on the market.
+
+I keep my detailed technical documentation in Spanish: [catalogue](docs/catalogo_documental.md), [multiformat ingestion](docs/ingesta_multiformato.md), [initial retrieval](docs/recuperacion_y_evaluacion_v1.md), [vector comparison](docs/comparacion_vectorial_v1.md), [generation and fallback](docs/generacion_con_fallback_v1.md), [controlled model pilot](docs/comparacion_modelos_llm_v1.md), [professional background](docs/mi_trayectoria_y_defensa.md) and [ENEB learning connections](docs/conexiones_eneb.md). I maintain evaluation cases in `evaluation/`, scripts in `src/` and checks in `tests/`.
+
+### My authorship and links
+
+I am **Araceli Fradejas Muñoz**, the author of this academic project. I use AI assistance in development and documentation and take responsibility for reviewing my decisions and conclusions. I cite public sources, models, libraries and adaptations and document assistance according to applicable academic requirements. I do not include internal insurer information or private course materials, and I respect third-party document and trademark rights. I do not offer contractual advice or commercial recommendations through this prototype.
+
+I connect this work with [my 2027 vehicle-market forecast](https://github.com/AraceliFradejas/prevision-auto-espana-2027) and [my KelseTS Maison portfolio project](https://github.com/AraceliFradejas/BigSchool-TFM_KelseTSMaison).
+
+**I share my professional journey and projects on:**
+[GitHub](https://github.com/AraceliFradejas) · [LinkedIn](https://www.linkedin.com/in/araceli-fradejas-munoz-transformaciondigital/) · [X](https://x.com/AraceliFradejas) · [Medium](https://medium.com/@araceli.fradejas) · [YouTube](https://www.youtube.com/@aracelifradejasmunoz2758)
+
+*Araceli Fradejas Muñoz · Personal academic project · BIG school · 2026*
