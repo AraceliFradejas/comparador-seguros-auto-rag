@@ -33,7 +33,7 @@ Buscaré la versión más reciente que pueda localizar de cada condicionado y re
 
 Incluiré en la evaluación comparaciones, exclusiones, límites numéricos y preguntas sin respuesta en el corpus. Separaré el conjunto de desarrollo del conjunto final de evaluación.
 
-Estudiaré cinco formatos de entrada: PDF, HTML, CSV, JSON y Markdown. Distinguiré los documentos originales de sus representaciones derivadas y evitaré indexar repetidamente el mismo contenido como si procediera de fuentes independientes.
+He implementado [mi preparación de cinco formatos](docs/ingesta_multiformato.md): PDF, HTML, CSV, JSON y Markdown. Distingo páginas documentales, metadatos y guía metodológica. Unifico 17 representaciones repetidas de JSON y CSV y conservo 330 registros locales. Esta salida todavía no está integrada en embeddings, almacenamiento vectorial ni generación; la evaluación BM25 mantiene su corpus PDF original.
 
 ## Organización local
 

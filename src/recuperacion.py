@@ -67,6 +67,7 @@ def prepare(originals):
     report = {'documentos': len(protocol['seleccion_tecnica_provisional']), 'paginas_pdf': len(pages_out),
               'fragmentos': len(chunks), 'paginas_no_indexadas_por_texto_escaso': skipped,
               'fragmentos_sha256': hashlib.sha256((output / 'fragmentos.jsonl').read_bytes()).hexdigest(),
+              'paginas_sha256': hashlib.sha256((output / 'paginas.jsonl').read_bytes()).hexdigest(),
               'protocolo_sha256': hashlib.sha256((ROOT / 'docs/protocolo_recuperacion_v1.json').read_bytes()).hexdigest(),
               'contenido_textual_publicado': False, 'generacion_LLM': False}
     (ROOT / 'docs/preparacion_corpus_v1.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
