@@ -1,0 +1,170 @@
+[
+  {
+    "id": "DEV01",
+    "split": "desarrollo",
+    "document_id": "mutua_todo_riesgo",
+    "question": "En Mutua Todo Riesgo, ¿cuánto debe durar la reparación de emergencia para intentar resolverla en el lugar del incidente?",
+    "gold_pages_pdf": [
+      17
+    ],
+    "pagina_impresa": "32–33",
+    "respuesta_referencia_parafraseada": "La reparación de emergencia se plantea si resulta posible y dura menos de treinta minutos.",
+    "revision": "He contrastado visualmente la página PDF; pendiente revisión personal de la autora antes de la entrega."
+  },
+  {
+    "id": "DEV02",
+    "split": "desarrollo",
+    "document_id": "mutua_todo_riesgo",
+    "question": "En Mutua Todo Riesgo, ¿qué distancia al domicilio se utiliza al elegir taller cuando el incidente ocurre a menos de cien kilómetros?",
+    "gold_pages_pdf": [
+      17
+    ],
+    "pagina_impresa": "32–33",
+    "respuesta_referencia_parafraseada": "Entre las opciones figura un taller concertado o elegido a no más de veinticinco kilómetros del domicilio declarado; conservo los requisitos del apartado de traslado.",
+    "revision": "He contrastado visualmente la página PDF; pendiente revisión personal de la autora antes de la entrega."
+  },
+  {
+    "id": "DEV03",
+    "split": "desarrollo",
+    "document_id": "allianz_auto",
+    "question": "En Allianz Auto, ¿qué condiciones menciona la recarga in situ de un eléctrico o híbrido enchufable inmovilizado durante un viaje?",
+    "gold_pages_pdf": [
+      10
+    ],
+    "pagina_impresa": "10/26",
+    "respuesta_referencia_parafraseada": "La prestación exige condiciones de seguridad adecuadas y disponibilidad de medios en un radio de treinta kilómetros.",
+    "revision": "He contrastado visualmente la página PDF; pendiente revisión personal de la autora antes de la entrega."
+  },
+  {
+    "id": "DEV04",
+    "split": "desarrollo",
+    "document_id": "allianz_auto",
+    "question": "En Allianz Auto, ¿la reparación in situ incluye el coste de los recambios?",
+    "gold_pages_pdf": [
+      10
+    ],
+    "pagina_impresa": "10/26",
+    "respuesta_referencia_parafraseada": "Se distingue servicio y mano de obra del precio de las piezas, que queda fuera de esa prestación.",
+    "revision": "He contrastado visualmente la página PDF; pendiente revisión personal de la autora antes de la entrega."
+  },
+  {
+    "id": "DEV05",
+    "split": "desarrollo",
+    "document_id": "linea_directa_generales",
+    "question": "En las generales de Línea Directa, ¿qué contingencias menciona el artículo 36 para la indemnización de ocupantes?",
+    "gold_pages_pdf": [
+      20
+    ],
+    "pagina_impresa": "22",
+    "respuesta_referencia_parafraseada": "Menciona fallecimiento e invalidez permanente vinculados al accidente de circulación, con indemnización fijada en particulares y el alcance descrito en el artículo.",
+    "revision": "He contrastado visualmente la página PDF; pendiente revisión personal de la autora antes de la entrega."
+  },
+  {
+    "id": "DEV06",
+    "split": "desarrollo",
+    "document_id": "linea_directa_generales",
+    "question": "En las generales de Línea Directa, ¿el alcance de ocupantes contempla accidentes al subir o apearse del vehículo?",
+    "gold_pages_pdf": [
+      20
+    ],
+    "pagina_impresa": "22",
+    "respuesta_referencia_parafraseada": "El artículo 36 menciona viajar, subir y apearse, así como actos al reparar en ruta; su alcance debe leerse con los límites contractuales.",
+    "revision": "He contrastado visualmente la página PDF; pendiente revisión personal de la autora antes de la entrega."
+  },
+  {
+    "id": "DEV07",
+    "split": "desarrollo",
+    "document_id": "linea_directa_complementarias",
+    "question": "En las complementarias de Línea Directa, ¿puedo asumir que todas las garantías están contratadas por aparecer en el documento?",
+    "gold_pages_pdf": [
+      4
+    ],
+    "pagina_impresa": "6",
+    "respuesta_referencia_parafraseada": "Las garantías se presentan como opcionales y de contratación expresa; la suscripción debe comprobarse en particulares.",
+    "revision": "He contrastado visualmente la página PDF; pendiente revisión personal de la autora antes de la entrega."
+  },
+  {
+    "id": "DEV08",
+    "split": "desarrollo",
+    "document_id": "linea_directa_complementarias",
+    "question": "En las complementarias de Línea Directa, ¿desde qué kilómetro y en qué territorio se describe la asistencia al vehículo?",
+    "gold_pages_pdf": [
+      4
+    ],
+    "pagina_impresa": "6",
+    "respuesta_referencia_parafraseada": "Se describe desde el kilómetro cero en España, Europa y países ribereños del Mediterráneo, salvo disposición expresa diferente.",
+    "revision": "He contrastado visualmente la página PDF; pendiente revisión personal de la autora antes de la entrega."
+  },
+  {
+    "id": "DEV09",
+    "split": "desarrollo",
+    "document_id": "mapfre_corporativo_0900ab44c391e066",
+    "question": "En MAPFRE ME000Q, ¿qué diferencia hay entre el inicio de las prestaciones de los artículos 53 y 54 y el del 55?",
+    "gold_pages_pdf": [
+      49
+    ],
+    "pagina_impresa": "47",
+    "respuesta_referencia_parafraseada": "Los artículos 53 y 54 parten del domicilio; el 55 se sitúa fuera de su población y desde el kilómetro quince.",
+    "revision": "He contrastado visualmente la página PDF; pendiente revisión personal de la autora antes de la entrega."
+  },
+  {
+    "id": "DEV10",
+    "split": "desarrollo",
+    "document_id": "mapfre_corporativo_0900ab44c391e066",
+    "question": "En MAPFRE ME000Q, ¿quién paga las piezas de recambio de la asistencia por avería mecánica?",
+    "gold_pages_pdf": [
+      49
+    ],
+    "pagina_impresa": "47",
+    "respuesta_referencia_parafraseada": "La prestación comprende desplazamiento y mano de obra; las piezas quedan a cargo del asegurado.",
+    "revision": "He contrastado visualmente la página PDF; pendiente revisión personal de la autora antes de la entrega."
+  },
+  {
+    "id": "DEV11",
+    "split": "desarrollo",
+    "document_id": "axa_direct_mi_coche",
+    "question": "En Mi Coche Direct, ¿qué límite de peso y requisitos se indican para el remolque o caravana en asistencia?",
+    "gold_pages_pdf": [
+      27
+    ],
+    "pagina_impresa": "27",
+    "respuesta_referencia_parafraseada": "Se indica un máximo de setecientos cincuenta kilos, matrícula igual y enganche al vehículo.",
+    "revision": "He contrastado visualmente la página PDF; pendiente revisión personal de la autora antes de la entrega."
+  },
+  {
+    "id": "DEV12",
+    "split": "desarrollo",
+    "document_id": "axa_direct_mi_coche",
+    "question": "En Mi Coche Direct, ¿qué coste de materiales asume el asegurado en la reparación in situ?",
+    "gold_pages_pdf": [
+      27
+    ],
+    "pagina_impresa": "27",
+    "respuesta_referencia_parafraseada": "El asegurado asume piezas y otros materiales utilizados, mientras se describe a cargo de la aseguradora el envío de medios y la mano de obra.",
+    "revision": "He contrastado visualmente la página PDF; pendiente revisión personal de la autora antes de la entrega."
+  },
+  {
+    "id": "DEV13",
+    "split": "desarrollo",
+    "document_id": "generali_genesis_auto_enero2026",
+    "question": "En Génesis Auto, ¿cuál es el ámbito territorial de asistencia al vehículo y desde qué kilómetro comienza?",
+    "gold_pages_pdf": [
+      21
+    ],
+    "pagina_impresa": "21/46",
+    "respuesta_referencia_parafraseada": "Se describe España, Europa y países ribereños del Mediterráneo desde el kilómetro cero.",
+    "revision": "He contrastado visualmente la página PDF; pendiente revisión personal de la autora antes de la entrega."
+  },
+  {
+    "id": "DEV14",
+    "split": "desarrollo",
+    "document_id": "generali_genesis_auto_enero2026",
+    "question": "En Génesis Auto, ¿la asistencia a personas y los gastos médicos tienen el mismo ámbito territorial?",
+    "gold_pages_pdf": [
+      21
+    ],
+    "pagina_impresa": "21/46",
+    "respuesta_referencia_parafraseada": "La asistencia personal se describe mundial desde el kilómetro cero; los gastos médicos se limitan al extranjero.",
+    "revision": "He contrastado visualmente la página PDF; pendiente revisión personal de la autora antes de la entrega."
+  }
+]

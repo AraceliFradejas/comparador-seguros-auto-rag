@@ -1,0 +1,167 @@
+{
+  "fase": "Pruebas de integración de desarrollo, no test de calidad.",
+  "fecha": "2026-11-29",
+  "llamadas_reales": 5,
+  "proveedores": [
+    {
+      "caso": "cobertura",
+      "proveedor": "openai",
+      "modelo": "gpt-5.4-mini-2026-03-17",
+      "error": null,
+      "abstencion": false,
+      "afirmaciones": 3,
+      "citas_existentes_validadas": true,
+      "segundos": 4.727959375,
+      "uso": {
+        "input_tokens": 2066,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 194,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2260
+      },
+      "intentos": [
+        {
+          "provider": "openai",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "caso": "sin_precio",
+      "proveedor": "openai",
+      "modelo": "gpt-5.4-mini-2026-03-17",
+      "error": null,
+      "abstencion": true,
+      "afirmaciones": 0,
+      "citas_existentes_validadas": true,
+      "segundos": 4.115925583,
+      "uso": {
+        "input_tokens": 1880,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 78,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1958
+      },
+      "intentos": [
+        {
+          "provider": "openai",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "caso": "cobertura",
+      "proveedor": "gemini",
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "abstencion": false,
+      "afirmaciones": 3,
+      "citas_existentes_validadas": true,
+      "segundos": 1.4289265420000001,
+      "uso": {
+        "promptTokenCount": 2100,
+        "candidatesTokenCount": 227,
+        "totalTokenCount": 2327,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2100
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "intentos": [
+        {
+          "provider": "gemini",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "caso": "sin_precio",
+      "proveedor": "gemini",
+      "modelo": "gemini-3.5-flash-lite",
+      "error": null,
+      "abstencion": true,
+      "afirmaciones": 0,
+      "citas_existentes_validadas": true,
+      "segundos": 0.932222833,
+      "uso": {
+        "promptTokenCount": 1917,
+        "candidatesTokenCount": 56,
+        "totalTokenCount": 1973,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1917
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "intentos": [
+        {
+          "provider": "gemini",
+          "status": "ok"
+        }
+      ]
+    }
+  ],
+  "fallback": "He comprobado el cambio ante HTTP 503 mediante prueba simulada; no he provocado un error real del servicio ni validado disponibilidad productiva.",
+  "revision_semantica": "He contrastado las respuestas de cobertura con la página PDF 10 revisada de Allianz Auto. Ambos proveedores recogen las condiciones esenciales; marco una afirmación adicional de OpenAI sobre ausencia de otras condiciones como necesitada de matiz. No afirmo fidelidad perfecta.",
+  "primera_persona": "El prompt solicita primera persona, pero los modelos no la mantienen en todas las afirmaciones; lo revisaré antes de publicar ejemplos de defensa.",
+  "pendiente": [
+    "Ampliaré preguntas, productos, negaciones y comparaciones",
+    "Separaré y conservaré un test antes de optimizar",
+    "Evaluaré fidelidad afirmación por afirmación y abstención",
+    "Mediré latencia y coste en una muestra mayor"
+  ],
+  "pipeline_multiformato": {
+    "proveedor": "openai",
+    "modelo": "gpt-5.4-mini-2026-03-17",
+    "error": null,
+    "abstencion": false,
+    "afirmaciones": 3,
+    "segundos": 1.7433910420004395,
+    "uso": {
+      "input_tokens": 2020,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 159,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2179
+    },
+    "intentos": [
+      {
+        "provider": "openai",
+        "status": "ok"
+      }
+    ],
+    "recuperacion": "E5 multiformato + BM25 multiformato, fusión RRF, filtro allianz_auto"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "fase": "Primera integración y pruebas de humo de desarrollo; no evaluación final de calidad.",
+  "principal": "openai",
+  "modelo_openai": "gpt-5.4-mini-2026-03-17",
+  "fallback": "gemini",
+  "modelo_gemini": "gemini-3.5-flash-lite",
+  "recuperacion_inicial": "BM25 con documento identificado cuando la pregunta lo acota; corpus PDF o multiformato seleccionable",
+  "contexto": "Cinco fragmentos máximos; identificadores E1...E5 y referencias conservadas",
+  "salida": "JSON con abstención, motivo y afirmaciones acompañadas de identificadores de evidencia",
+  "control_citas": "Rechazo identificadores inexistentes y afirmaciones sin cita. Este control no demuestra fidelidad semántica.",
+  "fallback_por": [
+    "HTTP 429",
+    "HTTP 5xx",
+    "timeout o fallo de conexión"
+  ],
+  "sin_fallback_por": [
+    "ausencia de evidencia",
+    "abstención válida",
+    "rechazo de seguridad",
+    "JSON o citas inválidas",
+    "HTTP 400, 401 o 403"
+  ],
+  "max_llamadas_por_consulta": 2,
+  "max_salida_tokens": 1600,
+  "comparacion_proveedores": "Probaré cada proveedor por separado con fragmentos públicos y registraré modelo, uso, latencia y estado.",
+  "fallback_real": "Separaré las pruebas reales de los fallos de red simulados; no provocaré errores reales artificialmente.",
+  "no_test_independiente": true
+}

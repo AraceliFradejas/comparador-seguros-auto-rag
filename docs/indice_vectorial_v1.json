@@ -1,0 +1,34 @@
+{
+  "modelo_original": "intfloat/multilingual-e5-small",
+  "exportacion_onnx": "Xenova/multilingual-e5-small",
+  "revision_modelo": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "archivos_modelo_sha256": {
+    "onnx/model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+    "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b",
+    "config.json": "cb99455288675345e1a4f411438d5d0adbba5fbd3a67ea4fb03c015433b996c1",
+    "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7"
+  },
+  "protocolo_sha256": "e45f370e59363fa0bb906a2eac98230bf2dec2e5abfc33f56babce3a59d0b516",
+  "indices": {
+    "pdf": {
+      "collection": "pdf_e5_v1",
+      "fragmentos": 811,
+      "dimension": 384,
+      "fragmentos_truncados": 3,
+      "tokens_maximos_sin_truncar": 548,
+      "sha256_vectores": "4979b98d372e2cb5df76db4fba767a5365f9c5ffbb348464247657b049f97967",
+      "sha256_entrada": "24d7112521eba9ee94edaeb05802b9d2ec996c97a73100eb65e0417890808065"
+    },
+    "multiformato": {
+      "collection": "multiformato_e5_v1",
+      "fragmentos": 837,
+      "dimension": 384,
+      "fragmentos_truncados": 3,
+      "tokens_maximos_sin_truncar": 548,
+      "sha256_vectores": "cd2fd923dbd2afaf33d1da6f0f2e7fe1b02868d1915b5ffe19da14efe5fd85ed",
+      "sha256_entrada": "7df8b43ea7e21f4c310ef850cc2ad78c214100e8e1e73429cb2e517d9bd25371"
+    }
+  },
+  "generacion_LLM": false
+}

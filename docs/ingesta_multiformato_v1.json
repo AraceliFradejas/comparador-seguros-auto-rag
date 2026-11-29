@@ -1,0 +1,20 @@
+{
+  "formatos": [
+    "CSV",
+    "HTML",
+    "JSON",
+    "Markdown",
+    "PDF"
+  ],
+  "registros_antes_de_unificar": 347,
+  "registros_unificados": 330,
+  "duplicados_de_representacion_unificados": 17,
+  "registros_por_tipo": {
+    "guia_metodologica": 1,
+    "metadatos": 17,
+    "pagina_documentacion": 1,
+    "pagina_pdf": 311
+  },
+  "sha256_salida": "7df8b43ea7e21f4c310ef850cc2ad78c214100e8e1e73429cb2e517d9bd25371",
+  "limite": "He procesado cinco formatos; todavía no he integrado esta salida en embeddings, vector store o generación LLM. Solo los registros PDF son candidatos a evidencia de cláusulas, pendiente validación de contenido."
+}

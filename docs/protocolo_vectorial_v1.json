@@ -1,0 +1,48 @@
+{
+  "estado": "Fijo mi comparación vectorial e híbrida antes de calcular sus resultados. Mantengo las 14 preguntas de desarrollo; no son test.",
+  "modelo_original": "intfloat/multilingual-e5-small",
+  "exportacion_onnx": "Xenova/multilingual-e5-small",
+  "revision_modelo": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+  "archivo_modelo": "onnx/model_quantized.onnx",
+  "dimension": 384,
+  "pooling": "mean con máscara de atención",
+  "normalizacion": "L2",
+  "prefijo_consulta": "query: ",
+  "prefijo_documento": "passage: ",
+  "max_tokens": 512,
+  "truncamiento": "derecha; registraré cuántos fragmentos superan el límite",
+  "ejecucion": "CPU local, cuatro hilos, FastEmbed y Qdrant local, sin API de embeddings",
+  "corpus_comparacion": "Los mismos 811 fragmentos PDF de BM25 v1",
+  "corpus_multiformato": "Fragmentaré y almacenaré también los registros multiformato, conservando tipo y procedencias; no mezclaré sus resultados con la comparación PDF.",
+  "metodos": [
+    "BM25",
+    "vectorial_coseno",
+    "hibrido_RRF"
+  ],
+  "candidatos_por_metodo": 20,
+  "top_k": 5,
+  "RRF": {
+    "constante": 60,
+    "pesos": [
+      1,
+      1
+    ],
+    "formula": "sumo 1/(60+rango) por lista, con rangos desde uno; desempato por chunk_id"
+  },
+  "filtros": [
+    "sin filtro",
+    "documento indicado en la pregunta"
+  ],
+  "metricas": [
+    "acierto_pagina_top5",
+    "MRR5",
+    "cobertura_paginas_top5"
+  ],
+  "no_mido_aun": [
+    "fidelidad de generación",
+    "abstención",
+    "comparaciones completas entre productos",
+    "test independiente"
+  ],
+  "limite": "He visto las métricas BM25 previas. Esta comparación adicional sigue siendo desarrollo; no garantizo mejora ni generalización."
+}

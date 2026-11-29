@@ -1,0 +1,44 @@
+{
+  "documentos": 7,
+  "paginas_pdf": 311,
+  "fragmentos": 811,
+  "paginas_no_indexadas_por_texto_escaso": [
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 1
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 7
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 23
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 29
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 39
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 2
+    },
+    {
+      "document_id": "mapfre_corporativo_0900ab44c391e066",
+      "page_pdf": 4
+    },
+    {
+      "document_id": "axa_direct_mi_coche",
+      "page_pdf": 1
+    }
+  ],
+  "fragmentos_sha256": "24d7112521eba9ee94edaeb05802b9d2ec996c97a73100eb65e0417890808065",
+  "paginas_sha256": "bfcc91f00f6054d15f3b93fa40e9d6391624f8710af2110d80892958e9c7b761",
+  "protocolo_sha256": "7d355cda2f16dc657937e5437ef8612f6fd6d7a7f1037d7e0c3d8f16a27f0bbf",
+  "contenido_textual_publicado": false,
+  "generacion_LLM": false
+}
