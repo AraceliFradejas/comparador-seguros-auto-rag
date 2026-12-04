@@ -19,3 +19,7 @@ Explicaré los cálculos del proyecto 1 y el recorrido del RAG con mis palabras.
 ## Qué considero crítico
 
 En P1 queda mi revisión, demostración y material de defensa. En P2 quedan contraste semántico, delimitación o resolución de fallos, test independiente y memoria final. Colab, vista visual de la demo y accesibilidad de enlaces siguen como comprobaciones pendientes hasta realizarlas. No marcaré una tarea como terminada por haber añadido un enlace o un plan.
+
+## Mi formato de defensa decidido
+
+He decidido preparar presentación y vídeo para ambos proyectos, como en mi anterior entrega de BIG school. Mantengo mi guion inicial en `docs/guion_presentacion_y_video.md`; todavía debo crear las diapositivas, ensayar y grabar. No atribuyo este formato a una nueva confirmación de la escuela.
