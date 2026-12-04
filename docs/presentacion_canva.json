@@ -3,12 +3,12 @@
   "fecha": "2026-12-04",
   "estado": "He creado una presentación editable de trabajo en Canva; no he grabado el vídeo ni completado la entrega.",
   "canva": {
-    "id": "DAHcyntvEWU",
-    "url": "https://www.canva.com/d/qUKLTKIwNB3__Sy",
+    "id": "DAHcy0OTYSU",
+    "url": "https://www.canva.com/d/L6CzDxdr8F53JKC",
     "pages": 26
   },
-  "revision": "He ampliado mi defensa a partir de mi memoria y README, con asistencia de IA. He comprobado las 26 notas y revisado las 26 miniaturas. Mantengo mi revisión personal, ensayo y grabación pendientes.",
-  "fuente_editable": "docs/presentacion_canva_cian.html",
+  "revision": "He comprobado 26 páginas y 26 notas y revisado las 26 miniaturas de esta versión. Conservo la revisión personal, el ensayo y el encuadre del avatar en Synthesia pendientes.",
+  "fuente_editable": "docs/presentacion_canva_fondos_avatar.html",
   "contenido": "docs/presentacion_canva_ampliada_contenido.json",
   "procedencia": "He generado el contenido controlado y lo he importado como páginas editables con notas. Utilizo resultados públicos del repositorio y declaro asistencia de IA.",
   "limites": "Mantengo pendiente ejecución remota de Colab; en P2 siguen pendientes test independiente y cierre semántico.",
@@ -22,5 +22,10 @@
     "url": "https://www.canva.com/d/tkrl1a2oKeun1cv",
     "pages": 26
   },
-  "estilo": "He adaptado la estética blanca y cian de White and Cyan Geometric Gradient Artificial Intelligence Webinar Presentation, de Design by Élla, a partir de la referencia visual. He dibujado un fondo geométrico propio; no he aplicado ni copiado los recursos originales de la plantilla."
+  "estilo": "He incorporado los tres fondos propios generados con asistencia de IA y he redistribuido el contenido para reservar espacio para mi avatar. No he incorporado mi avatar ni generado el vídeo.",
+  "canva_anterior_cian": {
+    "id": "DAHcyntvEWU",
+    "url": "https://www.canva.com/d/qUKLTKIwNB3__Sy",
+    "pages": 26
+  }
 }
