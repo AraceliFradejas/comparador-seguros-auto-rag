@@ -11,7 +11,11 @@ from generacion import generate, settings, MODEL_PROFILES
 from recuperacion import load_index
 
 st.set_page_config(page_title='Mi laboratorio de seguros · Araceli Fradejas',page_icon='📚',layout='wide')
-st.markdown('''<style>.stApp{background:#f6f8fa}h1,h2,h3{color:#17384c}.block-container{max-width:1180px;padding-top:2rem}div[data-testid="stMetric"]{background:white;border:1px solid #dce4e9;border-radius:12px;padding:16px}div[data-testid="stExpander"]{background:white}a{color:#23647e}</style>''',unsafe_allow_html=True)
+st.markdown('''<style>
+.block-container{max-width:1180px;padding-top:2rem}
+div[data-testid="stMetric"]{background:var(--secondary-background-color);border:1px solid #dce4e9;border-radius:12px;padding:16px}
+div[data-testid="stExpander"]{background:var(--secondary-background-color)}
+</style>''',unsafe_allow_html=True)
 st.caption('ARACELI FRADEJAS MUÑOZ · TFM DE DATA SCIENCE CON IA · BIG SCHOOL')
 st.title('Mi laboratorio de seguros de Autos')
 st.markdown('Investigo qué puedo responder con documentos públicos y **cómo compruebo cada respuesta**.')
