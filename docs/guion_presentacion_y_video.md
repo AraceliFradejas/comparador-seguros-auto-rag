@@ -1,5 +1,7 @@
 # Mi guion de presentación y vídeo — borrador de trabajo
 
+He preparado mi [guion conjunto detallado de los dos proyectos](video_defensa_conjunta/guion_video_conjunto_detallado.md), con 36 escenas, narración para Synthesia, gráficos y plan de grabaciones. Mantengo este guion anterior como referencia histórica.
+
 He creado mi primera versión editable en Canva, con notas de narración. Conservo el enlace y su estado en [mi presentación](presentacion_canva.md). Revisaré el contenido personalmente y ensayaré antes de grabar.
 
 

@@ -1,0 +1,143 @@
+ESCENA 01 · Mi experiencia convertida en dos preguntas
+
+Soy Araceli Fradejas Muñoz y presento mis dos proyectos del Máster de Data Science con Inteligencia Artificial de BIG school. He elegido un ámbito que forma parte de mi trayectoria desde hace más de veintisiete años: el seguro de automóvil. Quiero mostrar cómo conecto una pregunta de negocio con datos, código, evaluación y una interpretación que pueda explicar. Mi primer proyecto estudia las matriculaciones de turismos nuevos en España y estima su evolución para dos mil veintisiete. Mi segundo proyecto consulta documentación pública de seguros mediante recuperación de información y generación de respuestas. Comparten una idea: utilizar la tecnología para aportar evidencia a una decisión.
+
+ESCENA 02 · Por qué nace de mi trayectoria
+
+Empecé vendiendo pólizas y he evolucionado hasta liderar proyectos estratégicos. Ese recorrido me ha llevado de las preguntas concretas sobre una cobertura a las decisiones sobre procesos, experiencia de cliente y transformación. Por eso he buscado dos problemas cercanos a mi experiencia. Por una parte, quiero entender cómo cambia el mercado que origina oportunidades aseguradoras. Por otra, quiero consultar lo que dicen los documentos sin perder condiciones y excepciones. Mi experiencia me ayuda a formular las preguntas, pero la calidad de mis respuestas depende de los datos y de la evaluación. Desarrollo este trabajo a título personal y utilizo exclusivamente información pública.
+
+ESCENA 03 · Dos proyectos, una misma exigencia de evidencia
+
+Mi primera pregunta es cuánto y cómo podría cambiar el mercado de turismos nuevos por tecnología de propulsión. Mi variable observable son matriculaciones, no ventas de pólizas. Mi segunda pregunta es qué recoge un producto asegurador sobre una prestación y cómo puedo justificar la respuesta con su documento y su página. Tampoco puedo confirmar qué tiene contratado una persona. He separado esas dos preguntas para no mezclar una estimación estadística de mercado con una respuesta documental. Después las conecto desde una perspectiva de negocio: comprender el contexto y explicar el producto con sus límites. No calculo rentabilidad comercial ni recomiendo una aseguradora como ganadora.
+
+ESCENA 04 · Cómo organizo mi demostración
+
+Voy a recorrer ambos proyectos siguiendo la misma secuencia: explico el problema, enseño los datos, justifico mis decisiones, muestro una ejecución y contrasto sus resultados. En la previsión entraré en el notebook para reconstruir una métrica y una estimación. En el comparador enseñaré cómo busco información y cómo la interfaz de Streamlit devuelve respuestas por producto. También mostraré errores y abstenciones. Para mí, una demostración convincente debe permitir seguir el razonamiento, no limitarse a enseñar una pantalla que funciona. Distinguiré siempre las salidas registradas de una consulta nueva y señalaré qué comprobaciones siguen pendientes.
+
+ESCENA 05 · Qué datos analizo y qué representa una fila
+
+Para mi primer proyecto utilizo setenta meses de información pública de ANFAC, desde enero de dos mil veintiuno hasta octubre de dos mil veintiséis. Mi universo son turismos nuevos en España. Organizo el análisis por mes y propulsión, con siete series. Eso genera cuatrocientas noventa filas, pero no cuatrocientos noventa meses independientes. Armonizo once categorías originales en siete grupos para mantener una definición estable. Por ejemplo, agrupo los híbridos enchufables y los de autonomía extendida, y sumo las categorías híbridas no enchufables correspondientes. Conservo el detalle original para poder reconstruir las sumas. No añado un subtotal a sus propios componentes porque duplicaría vehículos.
+
+ESCENA 06 · Una auditoría que puedo reconstruir
+
+No empiezo por elegir un algoritmo. Primero compruebo la procedencia y la coherencia de los datos. Registro documento, página, fecha y huella digital del archivo. Esa huella permite identificar una versión; no garantiza que el contenido sea verdadero ni que sea la primera publicación. En octubre de dos mil veintiséis sumo trece mil novecientos dos, cuatrocientos veinte y doscientos noventa y siete vehículos para obtener catorce mil seiscientos diecinueve enchufables y de autonomía extendida. Las siete series suman noventa y ocho mil cuatrocientos ochenta y siete turismos. También conservo diferencias entre publicaciones mensuales y acumuladas, sin repartirlas artificialmente para forzar una igualdad.
+
+ESCENA 07 · Qué observo antes de modelar
+
+En la exploración observo nivel, tendencia y variación mensual por propulsión. Este gráfico representa observaciones históricas, no previsiones. Me sirve para ver que las tecnologías no evolucionan igual y que un total agregado puede ocultar cambios en su composición. Distingo estacionalidad de estacionariedad: la repetición de un patrón mensual no implica que la media o la variabilidad sean constantes. No he realizado un test de estacionariedad que pueda presentar como resultado. Tampoco atribuyo un cambio a una ayuda pública o una campaña solo porque coincida en el tiempo. Mi último año está incompleto y lo identifico como tal para evitar comparaciones anuales engañosas.
+
+ESCENA 08 · Cómo evito utilizar el futuro para elegir
+
+Mi validación respeta el orden temporal. Utilizo un origen en octubre de dos mil veintitrés para evaluar los meses de dos mil veinticuatro, y otro en octubre de dos mil veinticuatro para los de dos mil veinticinco. Con esas ventanas selecciono el método de cada serie. Después evalúo la selección congelada desde octubre de dos mil veinticinco sobre enero a octubre de dos mil veintiséis. No vuelvo a elegir el modelo a partir de esa reserva. Para la previsión final mi origen es octubre de dos mil veintiséis. Enero de dos mil veintisiete está a tres pasos y diciembre a catorce. Reproduzco esa distancia al comparar los candidatos.
+
+ESCENA 09 · Por qué comparo modelos sencillos
+
+Comparo cuatro métodos por cada una de mis siete series. Utilizo dos referencias: repetir el último valor y reutilizar el último dato conocido del mismo mes. Añado Ridge con tendencia y calendario, y suavizado exponencial con tendencia amortiguada y estacionalidad aditiva de doce meses. Ridge combina cinco variables: tiempo y dos pares de seno y coseno para representar el calendario anual. La regularización limita el tamaño de los coeficientes. El suavizado actualiza nivel, tendencia y estacionalidad; la amortiguación reduce la extrapolación indefinida de la tendencia. Selecciono mediante el error absoluto medio en desarrollo. No presupongo que un método más complejo vaya a ganar.
+
+ESCENA 10 · Cómo explico una predicción, componente a componente
+
+Puedo descomponer una predicción de Ridge en una base y las contribuciones de sus variables. Para el vehículo eléctrico puro en enero de dos mil veintisiete, el intercepto aporta aproximadamente cinco mil cuatrocientos cincuenta y cinco vehículos y la tendencia otros cinco mil doscientos cincuenta. Las contribuciones de calendario ajustan ese nivel y la suma produce unos diez mil ciento siete vehículos. Trabajo con precisión completa en el cálculo y redondeo solo al mostrarlo. Esta explicación es interna al modelo: muestra qué términos forman su salida. No demuestra qué factores económicos causan la venta de eléctricos. Tampoco la presento como una explicación SHAP que no he ejecutado.
+
+ESCENA 11 · Cómo calculo el error con números visibles
+
+Defino mi error como predicción menos observado. El error absoluto medio expresa cuántos turismos me equivoco de media por mes. La raíz del error cuadrático medio penaliza más las desviaciones grandes. El WAPE divide la suma de errores absolutos por el volumen observado. En mi reserva tengo diez meses, una suma de errores absolutos de setenta y siete mil quinientos cuarenta y ocho coma cero cuatro y un volumen observado de un millón diez mil quinientos cuarenta y cinco. Al dividir obtengo aproximadamente cero coma cero siete seis siete: un siete coma sesenta y siete por ciento. No es un porcentaje de acierto ni una métrica de clasificación.
+
+ESCENA 12 · El resultado que no debo esconder
+
+Mi selección obtiene un error absoluto medio total de unos siete mil setecientos cincuenta y cinco turismos, frente a seis mil noventa y cinco de la referencia estacional. Su WAPE total es siete coma sesenta y siete por ciento, mientras que la referencia obtiene seis coma cero tres. Por tanto, mi selección no mejora el total en esta reserva. Si mi única decisión fuera planificar el volumen agregado, mis resultados no respaldarían sustituir esa referencia sencilla por mi selección. Este resultado es relevante para el proyecto: comparar me permite descubrir cuándo la complejidad no aporta una mejora. Mantengo el resultado aunque no favorezca al método elegido en desarrollo.
+
+ESCENA 13 · Por qué el total y la composición cuentan historias distintas
+
+El error del total puede compensar errores entre categorías. Si sobreestimo gasolina en diez unidades y subestimo eléctricos en diez, el error agregado es cero, pero he asignado veinte unidades de forma incorrecta entre ambas series. Por eso evalúo también la suma de errores absolutos del desglose. En mi reserva esa magnitud pasa de doscientas veintiséis mil sesenta y ocho unidades con la referencia estacional a unas doscientas nueve mil ciento cincuenta y una con la selección. La reducción es del siete coma cuarenta y ocho por ciento. Esa mejora de composición no compensa automáticamente el empeoramiento del total. Necesito elegir según el objetivo de planificación.
+
+ESCENA 14 · Qué estimo para dos mil veintisiete
+
+Al reajustar los modelos seleccionados con los setenta meses disponibles, obtengo una estimación anual de aproximadamente un millón ciento noventa mil ciento noventa y cuatro turismos para dos mil veintisiete. Construyo el total sumando las siete series, para que el desglose y el agregado sean coherentes. Los híbridos no enchufables aportan unas quinientas setenta y ocho mil quinientas unidades; los eléctricos puros, unas ciento treinta y siete mil ochocientas; y los enchufables con autonomía extendida agrupada, unas ciento cincuenta mil novecientas. Son estimaciones del sistema que he evaluado, no observaciones futuras. Conservo también la referencia estacional y el resultado desfavorable del total para interpretar su utilidad.
+
+ESCENA 15 · Cómo interpreto la incertidumbre
+
+Una previsión puntual necesita contexto de incertidumbre. Construyo bandas a partir de errores absolutos observados en desarrollo, con veinticuatro errores por serie y un nivel nominal del noventa por ciento. En la reserva, la banda del total contiene nueve de diez meses y la de eléctricos puros siete de diez. Esos recuentos no garantizan una cobertura futura del noventa por ciento. La selección y la calibración utilizan datos de desarrollo y la muestra de contraste es pequeña. Tampoco sumo bandas de categorías como si obtuviera automáticamente una banda conjunta válida. Utilizo este análisis para mostrar la variabilidad y los límites de mis estimaciones, no para prometer un resultado futuro.
+
+ESCENA 16 · Cómo lo conecto con el negocio asegurador
+
+Para acercar la previsión al negocio construyo escenarios explícitos. Combino el volumen estimado, una hipótesis de alcance y pesos históricos de primas publicados para dos mil veinticuatro. Una cuota de primas no es una cuota de nuevas pólizas ni una probabilidad de contratación. Con un alcance hipotético del setenta y cinco por ciento y un peso del dieciocho coma siete por ciento, el ejercicio de MAPFRE produce unas ciento sesenta y siete mil oportunidades ponderadas. No son ventas previstas. Para Línea Directa preparo una referencia separada sobre eléctricos y enchufables, con otro supuesto de peso. No la añado al reparto general, porque podría duplicar unidades.
+
+ESCENA 17 · Mi demostración del análisis en el notebook
+
+Ahora paso al notebook que acompaña a mi repositorio. Muestro la referencia de los datos y los cortes temporales para que pueda seguirse el recorrido desde el origen. En la celda de evaluación reconstruyo la suma de errores absolutos y el WAPE que acabo de explicar. Después enseño la tabla mensual de dos mil veintisiete y su suma anual. Las salidas guardadas proceden de una ejecución local comprobada. Abrir este mismo cuaderno en Colab no equivale por sí solo a haber repetido allí todo el proceso. Distingo lo que ejecuto durante la captura de lo que ya estaba calculado, y conservo el identificador de versión para poder reproducirlo.
+
+ESCENA 18 · Del mercado al contenido del producto
+
+Mi primer proyecto termina con una distinción importante: puedo estimar un mercado y explorar escenarios, pero eso no me dice qué cubre cada producto. Esa es la pregunta del segundo proyecto. En mi experiencia, términos aparentemente similares pueden referirse a prestaciones distintas, con condiciones y excepciones diferentes. Quiero explorar si un asistente puede ayudarme a localizar la evidencia y conservar esos matices. Por eso paso de series numéricas a documentos. Cambian los métodos, pero mantengo la misma disciplina: identificar las fuentes, definir qué significa acertar y comprobar los límites antes de extraer una conclusión.
+
+ESCENA 19 · Qué documentos incluye mi comparador
+
+Mi catálogo general contiene diecisiete referencias. Dentro de él delimito un corpus técnico de siete PDF, trescientas once páginas y ochocientos once fragmentos. Consulto productos de Mutua Madrileña, MAPFRE, Allianz, Direct de AXA, Génesis de Generali y Línea Directa. No afirmo que sean modalidades equivalentes ni que esta selección pruebe un ranking actual de las cinco primeras aseguradoras. Distingo grupo, entidad, marca y producto. En Línea Directa utilizo generales y complementarias como documentos distintos. Además, una auditoría de archivos no equivale a haber revisado exhaustivamente todas las cláusulas. Mi corpus es una selección académica identificada, no todo el mercado asegurador.
+
+ESCENA 20 · Qué significan mis cinco formatos
+
+He trabajado con PDF, HTML, CSV, JSON y Markdown. Cumplen funciones distintas: los PDF aportan cláusulas, la página HTML ofrece contexto comercial, CSV y JSON representan metadatos y mi Markdown aporta guía metodológica. No convierto una guía propia en evidencia contractual. Tras eliminar duplicados de representación conservo trescientos treinta registros normalizados. Para buscar en los PDF extraigo texto por página y creo fragmentos de doscientas veinte palabras con cuarenta de solapamiento. Conservo documento, página y origen. El solapamiento ayuda a mantener contexto, pero no garantiza que una condición o excepción quede completa. No aplico OCR y dejo fuera ocho páginas con texto insuficiente.
+
+ESCENA 21 · Qué ocurre entre una pregunta y una respuesta
+
+RAG significa generación aumentada con recuperación. Mi sistema recibe una pregunta, busca evidencias en el corpus, organiza un contexto y lo envía al modelo para responder con citas o abstenerse. No reentreno el modelo de lenguaje con los condicionados. La información documental se incorpora en el contexto de la consulta. Esta separación es útil para actualizar documentos y examinar qué evidencia recibe el generador. También me permite distinguir dos problemas: no encontrar la página adecuada y responder mal aun teniéndola disponible. Una interfaz sencilla oculta varios pasos, por eso los documento y los evalúo por separado antes de observar el recorrido completo.
+
+ESCENA 22 · Cómo comparo términos, vectores y rangos
+
+Utilizo BM25 como referencia léxica: puntúa coincidencias de términos teniendo en cuenta su frecuencia y la longitud del fragmento. Los embeddings representan el texto en un espacio de trescientas ochenta y cuatro dimensiones. Los calculo localmente con E5 multilingüe y los organizo en Qdrant local. La cercanía vectorial no es una probabilidad de que una cobertura sea cierta. Para combinar búsqueda léxica y vectorial utilizo fusión recíproca de rangos: agrego posiciones, no sumo directamente puntuaciones de escalas distintas. Recupero veinte candidatos por método y selecciono hasta cinco evidencias. Mantengo separados el índice PDF y el multiformato para no confundir sus usos.
+
+ESCENA 23 · Qué aprendí al evaluar la recuperación
+
+En catorce preguntas dirigidas de desarrollo, sin indicar el documento, BM25 recupera la página de referencia entre los cinco primeros resultados en trece casos. La búsqueda vectorial lo hace en once y la híbrida en trece. Al indicar el documento, BM25 y la híbrida llegan a catorce, mientras que los vectores llegan a doce. Esta muestra no demuestra una superioridad universal de un método, pero sí me impide afirmar que añadir embeddings mejora automáticamente mi problema. También observo el rango de la página correcta, no solo su presencia. Estas métricas evalúan búsqueda; todavía no acreditan que la respuesta final preserve todas las condiciones del contrato.
+
+ESCENA 24 · Cómo controlo la respuesta y los fallos técnicos
+
+Pido una respuesta estructurada con afirmaciones y referencias a evidencias. Compruebo el formato y que cada cita exista dentro del contexto recuperado. Si falta evidencia, el sistema puede abstenerse. Pero una cita válida no demuestra por sí sola que la afirmación esté respaldada semánticamente. También preparo un proveedor alternativo con Gemini para fallos técnicos transitorios, como tiempo de espera, límite temporal o determinados errores del servicio. No uso ese fallback para convertir una abstención válida en una respuesta forzada. Mi comprobación del error quinientos tres fue simulada; no la presento como una caída real de producción. Distingo disponibilidad técnica y calidad de contenido.
+
+ESCENA 25 · Por qué no elegí un modelo solo por su tamaño
+
+Antes de comparar el recorrido completo realicé un piloto de generación con ocho casos por perfil y veinticuatro llamadas en total. Mantuve páginas de referencia completas para aislar la generación de los fallos de búsqueda. Comparé el perfil anterior con los perfiles que identifico como Luna y Sol. Los tres produjeron estructuras válidas y las dos abstenciones esperadas, pero registré matices de alcance al revisar las afirmaciones. No puedo convertir esos resultados en fidelidad perfecta ni en una victoria general del modelo mayor. Los costes estimados corresponden a las tarifas registradas en aquel experimento. No los presento como una factura ni como precios vigentes.
+
+ESCENA 26 · Un fallo que explica el problema mejor que una respuesta bonita
+
+En mi primera evaluación completa probé veinte consultas conocidas: diecisiete respondibles y tres no respondibles. El sistema respondió catorce de las diecisiete primeras y se abstuvo en las tres últimas. Encontré comparaciones incompletas y abstenciones causadas por una búsqueda insuficiente. Un ejemplo especialmente útil es el caso E dieciséis: la pregunta trata sobre reparación inmediata, pero la respuesta utiliza una cláusula de envío de recambios. Existe una cita y el texto parece relacionado, pero la prestación no es la misma. Este fallo muestra por qué no debo evaluar solo fluidez, estructura o presencia de enlaces. Necesito contrastar el supuesto preciso de la pregunta.
+
+ESCENA 27 · Qué cambio y por qué
+
+Mi mejora identifica los productos mencionados mediante un diccionario explícito de alias, busca en sus documentos y reparte la selección por turnos. Elimino páginas repetidas y aporto contexto de página, con un límite de mil doscientas palabras y una marca si lo recorto. No inyecto las páginas de respuesta esperadas en el generador. Si no reconozco un producto utilizo la búsqueda general y lo registro. He cambiado conjuntamente la selección por producto, el equilibrio y el tamaño del contexto; por tanto, no atribuyo el resultado a un único componente aislado. Aportar más texto puede ayudar a recuperar condiciones y también aumentar consumo o introducir cláusulas que no corresponden.
+
+ESCENA 28 · Cómo mido la mejora sin cambiar de examen
+
+Comparé las dos versiones con los mismos veinte casos conocidos, manteniendo el modelo, el prompt y la ausencia de fallback. Realicé cuarenta llamadas nuevas. La recuperación de todas las páginas de referencia pasó de trece a dieciséis casos sobre diecisiete. Las preguntas respondibles contestadas pasaron de catorce a diecisiete, y ambas versiones conservaron las tres abstenciones esperadas. La mejora también elevó los tokens de entrada de cuarenta y cuatro mil sesenta y ocho a setenta y cinco mil doscientos cincuenta y cuatro. No presento responder diecisiete preguntas como acertar diecisiete. Este es un experimento de desarrollo, con casos conocidos, y no un test independiente de calidad contractual.
+
+ESCENA 29 · Mi demostración del RAG en el notebook
+
+En mi segundo notebook enseño qué hay detrás de la interfaz. Primero ejecuto un ejemplo de fragmentación con una frase propia para ver el solapamiento. Después lanzo una búsqueda BM25 y observo documento, página y puntuación. Comparo la búsqueda básica con la selección equilibrada para una pregunta que menciona dos productos. Esa comparación no necesita consumir API. Cuando enseño las métricas de experimentos anteriores, las identifico como registradas. El recorrido principal ha sido ejecutado localmente; la reconstrucción vectorial y la generación opcional tienen sus propios interruptores. No atribuyo su ejecución a una celda que estaba desactivada. La demostración remota en Colab requiere su comprobación específica.
+
+ESCENA 30 · Mi pregunta en Streamlit y las respuestas por producto
+
+Ahora utilizo la demo sencilla de Streamlit. Escribo una pregunta sobre la asistencia de un coche eléctrico que se queda sin batería. Si no menciono compañías, la aplicación consulta los seis productos disponibles y presenta sus respuestas por separado. Cada producto recibe su contexto y una consulta acotada; no es una única respuesta global repartida visualmente. Abro las fuentes de una respuesta para comprobar documento y página. El botón inicia consultas nuevas y consume API. No doy por equivalentes las modalidades ni convierto la respuesta en una recomendación comercial. La capa de consultas por producto de esta pantalla es posterior al experimento de cuarenta llamadas y no hereda automáticamente sus métricas.
+
+ESCENA 31 · Demuestro que también puedo no responder
+
+También quiero mostrar una pregunta que mis documentos no pueden resolver. Pregunto por el precio exacto que tendría una póliza personal. Un condicionado no contiene una tarifa individual ni mis circunstancias de contratación, y no aporto datos personales al sistema. La conducta adecuada es delimitar esa falta de evidencia, no inventar una prima. Si recibo una abstención la interpreto junto con el contexto recuperado: puede ser apropiada o deberse a que la búsqueda ha fallado. Si ocurre un error técnico tampoco lo interpreto como ausencia de cobertura. Para comparar, conservo el caso registrado E diecisiete, identificado expresamente como una ejecución anterior.
+
+ESCENA 32 · Qué me falta para cerrar la evaluación
+
+Mi mejora no resuelve todos los problemas semánticos. En el caso E dieciséis permanece la confusión de prestación. En otros casos registro omisiones de una excepción, de una remisión a condiciones particulares o una afirmación de ausencia que excede el contexto disponible. Mantengo pendiente cerrar ese contraste y ejecutar un test separado por temas y páginas nuevos. Antes de utilizarlo debo fijar configuración, casos y rúbrica. Si ajusto el sistema con sus resultados, deja de ser un test final independiente para esa versión. Por eso mi conclusión actual se limita a integración y resultados de desarrollo. No afirmo una tasa global de fidelidad contractual demostrada.
+
+ESCENA 33 · Cómo sostengo la reproducción y qué desplegaría
+
+Conservo código, protocolos, resultados y notebooks en dos repositorios. En el primer proyecto he comprobado catorce pruebas numéricas; en el segundo, cuarenta y dos pruebas de código. Esos recuentos no son porcentajes de cobertura ni garantías de calidad contractual. Mantengo claves fuera de Git y distingo los materiales públicos de los originales y recursos locales que no redistribuyo. Para una operación futura del proyecto de previsión planteo validar la nueva publicación, actualizar, comparar y vigilar cambios. En el RAG necesitaría controlar versiones documentales y reevaluar las respuestas. Son propuestas de operación: no afirmo que los prototipos estén desplegados como servicios productivos.
+
+ESCENA 34 · Cómo utilizo IA y qué responsabilidad conservo
+
+He utilizado asistencia de inteligencia artificial para apoyar programación, documentación, revisión y preparación visual. Distingo esa ayuda del modelo generativo que forma parte del RAG. He elegido mi avatar en Synthesia para presentar este vídeo. Mantengo mi responsabilidad sobre el contenido que presento y mi revisión de las explicaciones. No convierto una propuesta asistida en una validación independiente ni atribuyo a mi experiencia una prueba que no he realizado. Cito fuentes, bibliotecas y recursos y documento el apoyo utilizado conforme a los requisitos académicos aplicables. Mi objetivo es poder explicar por qué he tomado cada decisión y qué evidencia sostiene cada conclusión.
+
+ESCENA 35 · Qué he aprendido al conectar ambos proyectos
+
+Mi primer aprendizaje es que una referencia sencilla puede ser difícil de superar y que debo mostrarlo. El segundo es que un total correcto puede ocultar una composición equivocada. El tercero es que una respuesta con cita puede seguir siendo incompleta si cambia de prestación u omite una condición. En ambos proyectos he conectado mi experiencia de negocio con un proceso técnico que puedo inspeccionar. Las series temporales me obligan a respetar el tiempo; el RAG, a respetar el alcance de la evidencia. La calidad depende de definir bien la pregunta, medir lo que importa y comunicar los límites con la misma claridad que los resultados favorables.
+
+ESCENA 36 · Mi cierre y el acceso a la evidencia
+
+Después de más de veintisiete años en seguros, este trabajo representa un paso más en mi forma de conectar negocio y tecnología. He planteado dos preguntas propias, he construido herramientas para investigarlas y he aprendido también de los resultados que no esperaba. Comparto los dos repositorios, los notebooks y la documentación para que pueda seguirse el proceso. Mi aportación no termina en una cifra ni en una respuesta automática: está en mostrar cómo llego a ellas y hasta dónde puedo sostenerlas. Soy Araceli Fradejas Muñoz y estos son mis proyectos de Data Science e Inteligencia Artificial aplicados al seguro de automóvil. Muchas gracias.
