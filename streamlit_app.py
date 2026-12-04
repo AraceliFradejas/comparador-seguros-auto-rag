@@ -74,6 +74,3 @@ if current:
     st.caption('He generado estas respuestas para la consulta mostrada. No las actualizo hasta que vuelva a pulsar el botón.')
 st.divider()
 st.caption('Comparo los productos y versiones incluidos en mi corpus; sus modalidades pueden ser distintas. No confirmo garantías contratadas ni sustituyo las condiciones particulares. Reviso siempre el alcance de las citas.')
-with st.expander('Cómo preparo mi defensa'):
-    st.write('Conservo el notebook paso a paso y la demo detallada de evaluación. Puedo abrir esta última con:')
-    st.code('python -m streamlit run demo_detallada.py --server.address 127.0.0.1 --server.port 8502',language='bash')
