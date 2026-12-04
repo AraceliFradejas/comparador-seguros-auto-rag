@@ -63,9 +63,9 @@ if current:
                 for claim in answer['afirmaciones']:
                     st.markdown(claim['texto'])
             cited={i for claim in answer['afirmaciones'] for i in claim['evidencias']}
-            with st.expander('Veo las fuentes de esta respuesta'):
+            with st.expander('Consulto las fuentes'):
                 sources=[s for s in row.get('sources',[]) if s['id'] in cited]
-                if not sources:st.caption('No atribuyo una cobertura a una fuente cuando me abstengo.')
+                if not sources:st.caption('No he encontrado información suficiente para responder con seguridad.')
                 for source in sources:
                     st.markdown(f"**{source['id']} · página PDF {source.get('page_pdf')}**")
                     if source.get('reference'):st.caption('Mi referencia: '+source['reference'])
