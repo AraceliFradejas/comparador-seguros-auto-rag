@@ -12,7 +12,7 @@ Desarrollo un sistema de consulta de documentación pública de seguros de autos
 
 ## Versión en castellano
 
-[Mi presentación editable en Canva](docs/presentacion_canva.md) · 12 diapositivas con notas para mi vídeo; versión de trabajo pendiente de mi revisión personal.
+[Mi presentación editable en Canva](docs/presentacion_canva.md) · 26 diapositivas ampliadas con notas para mi vídeo; versión de trabajo pendiente de mi revisión personal.
 
 ### Cómo lo ejecuto y lo explico paso a paso
 
@@ -159,7 +159,7 @@ Conecto este trabajo con [mi previsión del mercado de autos para 2027](https://
 
 ## English version
 
-I provide an [editable Canva presentation](docs/presentacion_canva.md) with 12 slides and Spanish speaker notes for my video. I still need my personal review, rehearsal and recording.
+I provide an [editable Canva presentation](docs/presentacion_canva.md) with 26 expanded slides and Spanish speaker notes for my video. I still need my personal review, rehearsal and recording.
 
 ### How I demonstrate and learn the process
 

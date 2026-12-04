@@ -1,21 +1,17 @@
-# Mi presentación editable en Canva
+# Mi presentación ampliada en Canva
 
-Soy Araceli Fradejas Muñoz. He creado una presentación de 12 diapositivas en castellano, con notas de narración y diseño analítico en fondo claro.
+Soy Araceli Fradejas Muñoz. He ampliado mi presentación a **26 diapositivas**, con notas de narración en primera persona, basándome en mi memoria y README. Declaro el apoyo de IA en su preparación y mantengo mi revisión personal pendiente.
 
-[Abro mi presentación en Canva](https://www.canva.com/d/hA7hP2SmOsS4JGn).
+[Abro mi presentación ampliada en Canva](https://www.canva.com/d/tkrl1a2oKeun1cv).
 
-Conservo el contenido y la fuente de importación en `presentacion_canva_contenido.json` y `presentacion_canva.html`. No necesito claves para abrir la fuente local; las imágenes de mis gráficos están incorporadas.
+Desarrollo el corpus y sus cinco formatos, BM25, embeddings, Qdrant, RRF, el contrato de respuesta, el fallback y las evaluaciones. Explico tanto las mejoras como los errores semánticos que permanecen.
 
-He contrastado las cifras y las notas y revisado las miniaturas de todas las diapositivas. Mantengo mi revisión personal, ensayo y grabación pendientes. En P2 no presento el test independiente como terminado ni un acierto de recuperación como fidelidad global.
+## Cómo preparo mi explicación
 
-## Cómo utilizo las notas para mi vídeo
+Utilizo las primeras 22 diapositivas como recorrido principal y las cuatro últimas como anexo técnico. Ajusto la selección y el tiempo después del ensayo. Consulto las notas del presentador para explicar decisiones, cálculos, fuentes y límites; no necesito leer todo el detalle en voz alta. En la demostración alterno con mi notebook y, para el RAG, Streamlit. Distingo una salida registrada de una consulta nueva.
 
-Abro las notas del presentador de cada diapositiva. Utilizo su texto como apoyo y lo explico con mis palabras. En las diapositivas de demostración cambio al notebook o Streamlit; distingo las salidas registradas de una ejecución nueva. No he grabado voz, añadido un avatar ni generado un vídeo con mi identidad.
+Conservo mi fuente editable en `presentacion_canva_ampliada.html` y mi contenido y notas en `presentacion_canva_ampliada_contenido.json`. Las imágenes están incorporadas en el HTML y no requiere claves para abrirlo. Mantengo la versión resumida anterior como histórico, pero utilizo el enlace ampliado para preparar mi defensa.
 
-## Qué diseño utilizo
+## Mi comprobación y lo que me queda
 
-Utilizo únicamente el enlace anterior, asociado al diseño DAHcyn_XYjk. He descartado de mi selección los borradores de generación inicial que no superaron mi contraste de contenido. No modifico la presentación anterior de Maison.
-
-## Mi registro de preparación
-
-He consultado mi presentación anterior de Maison como referencia. La primera generación arrastró contenido ajeno y cifras incorrectas; la he excluido de mi selección, sin modificar Maison. He creado fuentes controladas y las he importado como diseños nuevos de Canva. He leído las cifras y las notas, revisado las 22 miniaturas de ambos proyectos y abierto los dos diseños en Chrome. No he grabado el vídeo ni completado el test independiente del RAG.
+He comprobado que Canva contiene 26 páginas y 26 notas y he revisado todas sus miniaturas. No he grabado mi vídeo ni completado la entrega. Mantengo mi revisión personal y el ensayo pendientes. En el RAG no presento el test independiente como terminado ni la recuperación de páginas como fidelidad semántica. No he verificado la ejecución completa remota en Colab.
