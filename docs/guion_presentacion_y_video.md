@@ -21,6 +21,8 @@ Soy Araceli Fradejas Muñoz. Prepararé presentación y vídeo, siguiendo el enf
 
 ## Mi demostración central con Streamlit
 
+En la pantalla principal sencilla escribo la pregunta y enseño las respuestas por producto, con sus fuentes desplegables. Utilizo `demo_detallada.py` cuando necesito las pestañas de ejemplos y evaluación de los pasos siguientes.
+
 1. Abro «Examino ejemplos registrados» y aclaro que no ejecuto una consulta nueva en esa pestaña.
 2. Muestro E17: no puedo calcular una prima individual desde el condicionado.
 3. Abro «Hago una consulta nueva» y ejecuto una comparación con la versión básica, sin activar API.

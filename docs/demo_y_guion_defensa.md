@@ -2,6 +2,16 @@
 
 Soy Araceli Fradejas Muñoz. He preparado dos recorridos complementarios: ejecuto el notebook para comprender el proceso y utilizo Streamlit para presentar consultas, evidencias y límites. Tomo como referencia mi experiencia anterior con un notebook, Gradio y Streamlit en mi capstone de Desarrollador 10X, sin copiar su código ni confundir sus resultados con los de este TFM.
 
+## Mi pantalla principal simplificada
+
+He simplificado `streamlit_app.py`: escribo una pregunta y pulso «Consulto las compañías». Si menciono compañías concretas, consulto sus productos disponibles; si no, consulto seis productos. Identifico cada producto y muestro su respuesta y fuentes por separado. Utilizo la configuración API local; no pido claves dentro de la pregunta.
+
+Cada producto tiene su propia búsqueda y llamada de generación, con hasta dos llamadas por producto si se activa el fallback transitorio. No presento las modalidades como equivalentes. Mi selector por nombres es explícito y limitado a este corpus; no prometo interpretar cualquier formulación compleja o negación de compañías.
+
+He comprobado siete pruebas nuevas de selección y pantalla, además de las anteriores: supero cuarenta y dos en total. He realizado también una consulta nueva en el navegador para Allianz y MAPFRE y he observado las dos respuestas separadas. Esa comprobación funcional no valida su alcance contractual: mi fallo sobre reparación frente a envío de piezas sigue requiriendo revisión.
+
+Conservo la vista de tres pestañas como `demo_detallada.py`. Las instrucciones y el guion de las secciones siguientes describen esa vista detallada cuando se refieren a ejemplos registrados o a selección básica/mejorada. Para abrirla utilizo `python -m streamlit run demo_detallada.py --server.address 127.0.0.1 --server.port 8502`.
+
 ## Cómo ejecuto mi demo local
 
 Desde la raíz de este repositorio, con Python 3.12 y un entorno virtual:
@@ -11,9 +21,9 @@ python -m pip install -r requirements-demo.txt
 python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
 ```
 
-Abro la dirección local que muestra Streamlit. No he desplegado esta demo en un servicio público. Puedo examinar los ejemplos registrados sin PDF locales ni claves. Para búsquedas nuevas necesito preparar el corpus siguiendo mi notebook o el README. No incluyo originales ni índices en Git.
+Abro la dirección local que muestra Streamlit. No he desplegado esta demo en un servicio público. En la vista detallada puedo examinar los ejemplos registrados sin PDF locales ni claves. Para búsquedas nuevas necesito preparar el corpus siguiendo mi notebook o el README. No incluyo originales ni índices en Git.
 
-No necesito credenciales para abrir la demo o ejecutar BM25. Para generar una respuesta nueva marco la casilla de API y envío el formulario. Utilizo mi `.env` local o una entrada oculta de clave, sin escribirla en archivos. Conservo en la sesión solo el resultado y las evidencias identificadas; no añado una descarga que incluya secretos. Mi `.env` no viaja al repositorio.
+No necesito credenciales para abrir la demo o ejecutar solo BM25 en la vista detallada. En esa vista genero al marcar la casilla de API. En la vista principal sencilla genero al pulsar el botón de consulta. Utilizo mi `.env` local o una entrada oculta de clave, sin escribirla en archivos. Conservo en la sesión solo el resultado y las evidencias identificadas; no añado una descarga que incluya secretos. Mi `.env` no viaja al repositorio.
 
 En una consulta nueva elijo BM25 básico o mi versión mejorada por producto y contexto de página, ambos sobre el corpus PDF. Comparo la mejora también en el notebook; no presento esta interfaz como búsqueda vectorial o multiformato. Mi notebook incluye un bloque opcional para reconstruir y consultar embeddings locales. No doy por finalizada la mejora del RAG con la creación de la interfaz.
 

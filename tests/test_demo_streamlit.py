@@ -15,7 +15,7 @@ if AVAILABLE:
 @unittest.skipUnless(AVAILABLE,'Instalo requirements-demo.txt para comprobar mi interfaz')
 class StreamlitDemoTests(unittest.TestCase):
     def app(self):
-        return AppTest.from_file(str(ROOT/'streamlit_app.py'),default_timeout=20).run()
+        return AppTest.from_file(str(ROOT/'demo_detallada.py'),default_timeout=20).run()
 
     def test_registered_examples_never_call_provider(self):
         with patch('generacion.generate',side_effect=AssertionError('No debo llamar API')):

@@ -6,7 +6,7 @@ Desarrollo un sistema de consulta de documentación pública de seguros de autos
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Mi versión actual — 29 de noviembre de 2026.** He implementado un prototipo por línea de comandos con cinco formatos, recuperación BM25, vectorial e híbrida, generación con OpenAI y alternativa técnica con Gemini. He comprobado 35 pruebas de código y un piloto controlado de 24 llamadas y una primera evaluación completa de 20 consultas. Mantengo pendientes la selección documental comparable, una evaluación más amplia y un test independiente; no doy el TFM por terminado.
+**Mi versión actual — 29 de noviembre de 2026.** He implementado un prototipo por línea de comandos con cinco formatos, recuperación BM25, vectorial e híbrida, generación con OpenAI y alternativa técnica con Gemini. He comprobado 42 pruebas de código y un piloto controlado de 24 llamadas y una primera evaluación completa de 20 consultas. Mantengo pendientes la selección documental comparable, una evaluación más amplia y un test independiente; no doy el TFM por terminado.
 
 [Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/comparacion_vectorial_v1.md) · [Mi piloto de modelos](docs/comparacion_modelos_llm_v1.md) · [Mi generación y fallback](docs/generacion_con_fallback_v1.md)
 
@@ -20,7 +20,7 @@ He preparado [mi notebook guiado](notebooks/01_rag_guiado_y_demostracion.ipynb),
 
 He comprobado el recorrido local; todavía no he ejecutado la rama de Colab. El enlace facilita abrir el cuaderno, no demuestra una ejecución remota verificada.
 
-He añadido una **demo Streamlit local**: examino ejemplos registrados, ejecuto búsquedas nuevas y genero respuestas solo si activo API. La arranco con `python -m pip install -r requirements-demo.txt` y `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. Conservo [mi guion de demostración y sus límites](docs/demo_y_guion_defensa.md). No la he desplegado públicamente.
+He añadido una **demo Streamlit local sencilla**: escribo una pregunta y consulto los productos por separado, con respuestas y fuentes por compañía. Al pulsar el botón genero consultas nuevas y consumo API; conservo ejemplos y evaluación en `demo_detallada.py`. La arranco con `python -m pip install -r requirements-demo.txt` y `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. Conservo [mi guion de demostración y sus límites](docs/demo_y_guion_defensa.md). No la he desplegado públicamente.
 
 ### Una historia personal
 
@@ -126,7 +126,7 @@ python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento
 python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento allianz_auto --perfil luna --recuperacion hibrida --corpus multiformato --modelo-local /ruta/al/snapshot/descargado
 ```
 
-Conservo las instrucciones y límites del fallback en [mi documentación generativa](docs/generacion_con_fallback_v1.md). Mis 35 pruebas de código no realizan llamadas de pago: simulo los proveedores en las pruebas. No confundo esas verificaciones con mis llamadas reales ni con la evaluación semántica pendiente.
+Conservo las instrucciones y límites del fallback en [mi documentación generativa](docs/generacion_con_fallback_v1.md). Mis 42 pruebas de código no realizan llamadas de pago: simulo los proveedores en las pruebas. No confundo esas verificaciones con mis llamadas reales ni con la evaluación semántica pendiente.
 
 Regenero estos gráficos con `python src/graficos_readme.py` después de instalar `matplotlib==3.11.2`, y el informe con `python src/generar_informe_readme.py`. Utilizo los JSON versionados; no necesito repetir las llamadas API para reconstruir estas evidencias.
 
@@ -161,7 +161,7 @@ Conecto este trabajo con [mi previsión del mercado de autos para 2027](https://
 
 I provide a [guided executable notebook](notebooks/01_rag_guiado_y_demostracion.ipynb) with Spanish explanations, defence questions and real outputs from a full local execution. I run the existing project modules rather than duplicating their calculations. I document setup and verification in [my notebook guide](notebooks/README.md). I have not executed the Colab branch or verified a fresh installation; I distinguish the opening link from a verified remote run.
 
-I also provide a local Streamlit demo with labelled recorded examples, new BM25 searches and optional new API generation. I install `requirements-demo.txt` and run `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. I describe my [demo and defence rehearsal](docs/demo_y_guion_defensa.md) in Spanish. I have not deployed the app publicly.
+I provide a simple local Streamlit demo: I ask one question and receive separate answers and sources for each available insurance product. Submitting calls the configured API. I retain the detailed recorded examples and evaluation in `demo_detallada.py`. I install `requirements-demo.txt` and run `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. I describe my [demo and defence rehearsal](docs/demo_y_guion_defensa.md) in Spanish. I have not deployed the app publicly.
 
 ### My project and personal motivation
 
@@ -169,7 +169,7 @@ I develop a retrieval-augmented generation system for consulting public motor-in
 
 After more than 27 years at Línea Directa, from selling policies to leading strategic projects, I want to apply AI to explaining coverage, exclusions and limits. I bring a commercial perspective to the questions and a project-management perspective to provenance and evaluation. I undertake this project personally, apply the same protocol to each entity and do not claim employer endorsement or validation.
 
-I have implemented a command-line prototype with five formats, BM25, vector and hybrid retrieval, OpenAI generation and a Gemini fallback. I have checked 35 code tests and a controlled 24-call pilot and a first 20-query end-to-end development evaluation. I still need to finalise document comparability, expand evaluation and run an independent test set. I do not consider the TFM finished or present it as a deployed web application.
+I have implemented a command-line prototype with five formats, BM25, vector and hybrid retrieval, OpenAI generation and a Gemini fallback. I have checked 42 code tests and a controlled 24-call pilot and a first 20-query end-to-end development evaluation. I still need to finalise document comparability, expand evaluation and run an independent test set. I do not consider the TFM finished or present it as a deployed web application.
 
 ### What I built
 
@@ -246,7 +246,7 @@ For a new installation I copy `.env.example` to `.env` and enter my API keys, pr
 python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento allianz_auto --perfil luna
 ```
 
-I select `--perfil sol` for the alternative profile. For hybrid multiformat retrieval I add `--recuperacion hibrida --corpus multiformato --modelo-local /path/to/downloaded/snapshot`. I explain provider behaviour in [my generation documentation](docs/generacion_con_fallback_v1.md). My 35 code tests mock providers and do not make paid API calls.
+I select `--perfil sol` for the alternative profile. For hybrid multiformat retrieval I add `--recuperacion hibrida --corpus multiformato --modelo-local /path/to/downloaded/snapshot`. I explain provider behaviour in [my generation documentation](docs/generacion_con_fallback_v1.md). My 42 code tests mock providers and do not make paid API calls.
 
 I regenerate the README figures with `python src/graficos_readme.py` after installing `matplotlib==3.11.2`, and the local report with `python src/generar_informe_readme.py`. I use versioned result JSON files without repeating paid model calls.
 
