@@ -15,7 +15,7 @@ Abro la dirección local que muestra Streamlit. No he desplegado esta demo en un
 
 No necesito credenciales para abrir la demo o ejecutar BM25. Para generar una respuesta nueva marco la casilla de API y envío el formulario. Utilizo mi `.env` local o una entrada oculta de clave, sin escribirla en archivos. Conservo en la sesión solo el resultado y las evidencias identificadas; no añado una descarga que incluya secretos. Mi `.env` no viaja al repositorio.
 
-Una consulta nueva utiliza BM25 sobre el corpus PDF; no presento esta interfaz como búsqueda vectorial o multiformato. Mi notebook incluye un bloque opcional para reconstruir y consultar embeddings locales. No doy por finalizada la mejora del RAG con la creación de la interfaz.
+En una consulta nueva elijo BM25 básico o mi versión mejorada por producto y contexto de página, ambos sobre el corpus PDF. Comparo la mejora también en el notebook; no presento esta interfaz como búsqueda vectorial o multiformato. Mi notebook incluye un bloque opcional para reconstruir y consultar embeddings locales. No doy por finalizada la mejora del RAG con la creación de la interfaz.
 
 ## Cómo utilizo mis tres pestañas
 

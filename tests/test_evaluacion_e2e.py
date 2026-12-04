@@ -26,6 +26,7 @@ class EndToEndEvaluationTests(unittest.TestCase):
         self.assertEqual(result['errores'],1)
         self.assertEqual(result['no_respondibles_con_abstencion'],0)
         self.assertEqual(result['casos_coste_desconocido'],1)
+        self.assertIsNone(result['coste_estimado_conocido_USD'])
         self.assertEqual(result['llamadas_intentadas'],1)
         self.assertIsNone(result['latencia_media_generacion_segundos'])
 

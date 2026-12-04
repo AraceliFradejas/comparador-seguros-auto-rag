@@ -44,6 +44,20 @@ class StreamlitDemoTests(unittest.TestCase):
             self.assertTrue(any('necesito configurar una clave' in x.value for x in app.warning))
             self.assertFalse(app.session_state['consulta_resultado']['generacion_nueva'])
 
+    @unittest.skipUnless((ROOT/'data/processed/paginas.jsonl').exists(),'Necesito páginas locales públicas')
+    def test_improved_comparison_search_retrieves_both_products_without_api(self):
+        with patch('generacion.generate',side_effect=AssertionError('No debo llamar API')):
+            app=self.app()
+            app.selectbox(key='metodo_busqueda').select('Mejorada: productos y páginas equilibradas')
+            app.text_area(key='pregunta').input('Compara el territorio de asistencia al vehículo de las complementarias de Línea Directa y Génesis Auto: ¿desde qué kilómetro y en qué países se describe?')
+            app.button[0].click().run()
+            self.assertFalse(app.exception)
+            result=app.session_state['consulta_resultado']
+            self.assertFalse(result['generacion_nueva'])
+            docs={h['document_id'] for h in result['hits']}
+            self.assertIn('linea_directa_complementarias',docs)
+            self.assertIn('generali_genesis_auto_enero2026',docs)
+
     def test_without_corpus_keeps_registered_demo_available(self):
         original=Path.exists
         def exists(path):

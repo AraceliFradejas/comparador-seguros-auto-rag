@@ -6,7 +6,7 @@ Desarrollo un sistema de consulta de documentación pública de seguros de autos
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Mi versión actual — 29 de noviembre de 2026.** He implementado un prototipo por línea de comandos con cinco formatos, recuperación BM25, vectorial e híbrida, generación con OpenAI y alternativa técnica con Gemini. He comprobado 29 pruebas de código y un piloto controlado de 24 llamadas y una primera evaluación completa de 20 consultas. Mantengo pendientes la selección documental comparable, una evaluación más amplia y un test independiente; no doy el TFM por terminado.
+**Mi versión actual — 29 de noviembre de 2026.** He implementado un prototipo por línea de comandos con cinco formatos, recuperación BM25, vectorial e híbrida, generación con OpenAI y alternativa técnica con Gemini. He comprobado 35 pruebas de código y un piloto controlado de 24 llamadas y una primera evaluación completa de 20 consultas. Mantengo pendientes la selección documental comparable, una evaluación más amplia y un test independiente; no doy el TFM por terminado.
 
 [Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/comparacion_vectorial_v1.md) · [Mi piloto de modelos](docs/comparacion_modelos_llm_v1.md) · [Mi generación y fallback](docs/generacion_con_fallback_v1.md)
 
@@ -60,6 +60,12 @@ La recuperación vectorial sola empeora en esta muestra. La fusión híbrida mej
 Configuro `gpt-6-luna` para uso habitual, dejo `gpt-6.2-sol` como perfil explícito y `gemini-3.5-flash-lite` como alternativa ante fallos transitorios. Conservo el perfil anterior `gpt-5.4-mini-2026-03-17` para comparar. Registro modelos, uso y latencia en [mi piloto](docs/comparacion_modelos_llm_v1.md). La disponibilidad y los precios pueden cambiar.
 
 He preparado un [informe HTML local de solo lectura](docs/evidencias/informe_local.html), que abro tras descargar el repositorio. GitHub puede mostrar su código. Documento [la procedencia de las evidencias](docs/evidencias/README.md); no presento el informe como una aplicación web desplegada.
+
+### Cómo demuestro mi mejora en el notebook y Streamlit
+
+He conectado [mi recuperación mejorada y sus resultados](docs/mejora_rag_v1.md) al notebook, a Streamlit y a la consola. En las mismas preguntas conocidas paso de recuperar todas las páginas en 13/17 a 16/17 casos y de responder 14/17 a 17/17 casos respondibles. No lo interpreto como 17 respuestas correctas: la comparación E16 sigue incompleta y registro omisiones de condiciones.
+
+He comparado ambas versiones con cuarenta llamadas nuevas, sin cambiar el prompt ni inyectar páginas de referencia. El contexto mayor aumenta tokens. Mantengo pendientes revisión semántica completa, test independiente y Colab. Conservo [mi plan para entregar el 13 de diciembre](docs/plan_entrega_diciembre.md).
 
 ### Cómo evalúo el recorrido completo
 
@@ -120,7 +126,7 @@ python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento
 python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento allianz_auto --perfil luna --recuperacion hibrida --corpus multiformato --modelo-local /ruta/al/snapshot/descargado
 ```
 
-Conservo las instrucciones y límites del fallback en [mi documentación generativa](docs/generacion_con_fallback_v1.md). Mis 29 pruebas de código no realizan llamadas de pago: simulo los proveedores en las pruebas. No confundo esas verificaciones con mis llamadas reales ni con la evaluación semántica pendiente.
+Conservo las instrucciones y límites del fallback en [mi documentación generativa](docs/generacion_con_fallback_v1.md). Mis 35 pruebas de código no realizan llamadas de pago: simulo los proveedores en las pruebas. No confundo esas verificaciones con mis llamadas reales ni con la evaluación semántica pendiente.
 
 Regenero estos gráficos con `python src/graficos_readme.py` después de instalar `matplotlib==3.11.2`, y el informe con `python src/generar_informe_readme.py`. Utilizo los JSON versionados; no necesito repetir las llamadas API para reconstruir estas evidencias.
 
@@ -163,7 +169,7 @@ I develop a retrieval-augmented generation system for consulting public motor-in
 
 After more than 27 years at Línea Directa, from selling policies to leading strategic projects, I want to apply AI to explaining coverage, exclusions and limits. I bring a commercial perspective to the questions and a project-management perspective to provenance and evaluation. I undertake this project personally, apply the same protocol to each entity and do not claim employer endorsement or validation.
 
-I have implemented a command-line prototype with five formats, BM25, vector and hybrid retrieval, OpenAI generation and a Gemini fallback. I have checked 29 code tests and a controlled 24-call pilot and a first 20-query end-to-end development evaluation. I still need to finalise document comparability, expand evaluation and run an independent test set. I do not consider the TFM finished or present it as a deployed web application.
+I have implemented a command-line prototype with five formats, BM25, vector and hybrid retrieval, OpenAI generation and a Gemini fallback. I have checked 35 code tests and a controlled 24-call pilot and a first 20-query end-to-end development evaluation. I still need to finalise document comparability, expand evaluation and run an independent test set. I do not consider the TFM finished or present it as a deployed web application.
 
 ### What I built
 
@@ -194,6 +200,12 @@ I configure `gpt-6-luna` for regular use, retain `gpt-6.2-sol` as an explicit pr
 I validate JSON structure and cited-evidence identifiers, not semantic truth. I allow fallback for transient failures such as timeouts, 429 and 5xx, rather than credential errors, invalid answers or a valid abstention. I have called both providers successfully; I tested the 503 switch with a simulated failure, not a real outage.
 
 I provide a [local read-only HTML report](docs/evidencias/informe_local.html) and [evidence provenance](docs/evidencias/README.md). I open the report in a browser after downloading the repository; GitHub may display its source.
+
+### How I demonstrate my retrieval improvement
+
+I connect [my improved retrieval](docs/mejora_rag_v1.md) to the notebook, Streamlit and CLI. On known development questions I increase full reference-page retrieval from 13/17 to 16/17 and answerable-case responses from 14/17 to 17/17. I do not interpret those counts as semantic correctness: E16 remains an incomplete comparison and I record omitted conditions.
+
+I compare both versions with forty new calls, using the same prompt and no injected reference pages. The larger context increases input tokens. Full semantic review, an independent test and Colab verification remain pending. I record my [personal submission plan](docs/plan_entrega_diciembre.md), targeting 13 December.
 
 ### How I evaluate the full pipeline
 
@@ -234,7 +246,7 @@ For a new installation I copy `.env.example` to `.env` and enter my API keys, pr
 python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento allianz_auto --perfil luna
 ```
 
-I select `--perfil sol` for the alternative profile. For hybrid multiformat retrieval I add `--recuperacion hibrida --corpus multiformato --modelo-local /path/to/downloaded/snapshot`. I explain provider behaviour in [my generation documentation](docs/generacion_con_fallback_v1.md). My 29 code tests mock providers and do not make paid API calls.
+I select `--perfil sol` for the alternative profile. For hybrid multiformat retrieval I add `--recuperacion hibrida --corpus multiformato --modelo-local /path/to/downloaded/snapshot`. I explain provider behaviour in [my generation documentation](docs/generacion_con_fallback_v1.md). My 35 code tests mock providers and do not make paid API calls.
 
 I regenerate the README figures with `python src/graficos_readme.py` after installing `matplotlib==3.11.2`, and the local report with `python src/generar_informe_readme.py`. I use versioned result JSON files without repeating paid model calls.
 

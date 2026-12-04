@@ -41,7 +41,7 @@ def summarise(rows):
             'cobertura_media_paginas':mean(r['recuperacion']['cobertura_paginas'] for r in gold) if gold else None,
             'latencia_media_recorrido_segundos':mean(r['segundos_recorrido'] for r in rows) if rows else None,
             'latencia_media_generacion_segundos':mean(r['seconds'] for r in valid) if valid else None,
-            'coste_estimado_conocido_USD':sum(costs),
+            'coste_estimado_conocido_USD':sum(costs) if costs else None,
             'casos_coste_desconocido':sum(r['coste_estimado_USD'] is None for r in rows),
             'llamadas_intentadas':sum(len(r.get('attempts',[])) for r in rows),
             'tokens_entrada':sum(r.get('usage',{}).get('input_tokens',0) for r in rows),

@@ -22,3 +22,9 @@ Mi demo está en `streamlit_app.py`. Examino ejemplos registrados sin claves ni 
 6. Comprobaré Colab y prepararé memoria final, presentación y vídeo.
 
 Mantengo `.env` y las claves exclusivamente en local. No las publico ni las necesito para examinar ejemplos o buscar con BM25. Mantengo originales, texto procesado, modelos y dependencias fuera de Git; los regenero según README y notebook, comprobando los hashes. No incorporo información privada ni doy por terminado el TFM.
+
+## Mi actualización del 4 de diciembre
+
+Fijo como objetivo entregar antes del 14 de diciembre, con cierre previsto el día 13. Conservo el calendario y las comprobaciones pendientes en `docs/plan_entrega_diciembre.md`.
+
+He conectado mi mejora a Streamlit, al notebook y a la consola. He ejecutado cuarenta consultas comparativas nuevas: recupero todas las páginas de referencia en 16/17 casos frente a 13/17, y respondo 17/17 casos respondibles frente a 14/17. No atribuyo esos recuentos a fidelidad perfecta; E16 sigue incompleta y debo revisar omisiones de condiciones. He superado treinta y cinco pruebas de código. Mi prioridad sigue siendo comprender la demo, completar el contraste semántico y congelar un test separado. Colab continúa pendiente.

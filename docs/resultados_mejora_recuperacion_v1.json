@@ -1,0 +1,1046 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fase": "Comparo desarrollo conocido; no test final ni calidad de generación.",
+  "casos_sha256": "3971f3f50e2f6684955a8d06eae945717a490187e084e0c24717df35f5847ae7",
+  "corpus_sha256": "24d7112521eba9ee94edaeb05802b9d2ec996c97a73100eb65e0417890808065",
+  "codigo_mejora_sha256": "b8fb5f211b31981e09be5807ebcfa8e8d9696e0f59f849ea1c52ec83f73f6a89",
+  "resultados": {
+    "basica": {
+      "casos_con_referencia": 17,
+      "todas_paginas": 13,
+      "cobertura_media_paginas": 0.8235294117647058
+    },
+    "mejorada": {
+      "casos_con_referencia": 17,
+      "todas_paginas": 16,
+      "cobertura_media_paginas": 0.9705882352941176
+    }
+  },
+  "casos": [
+    {
+      "id": "E01",
+      "basica": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "mejorada": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "mutua_todo_riesgo"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 17,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 21,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 25,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 3,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 10,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "basica": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "mejorada": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "mutua_todo_riesgo"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 17,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 25,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 21,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 10,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "basica": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "mejorada": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "allianz_auto"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 1
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 16,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 14,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 2,
+          "context_truncated": true
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 1,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "basica": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "mejorada": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "allianz_auto"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 14,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 15,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 13,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 19,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "basica": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "mejorada": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "linea_directa_generales"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 20,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 21,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 23,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 9,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 17,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "basica": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "mejorada": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "linea_directa_generales"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 20,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 17,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 23,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 24,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 3,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "basica": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "mejorada": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "linea_directa_complementarias"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 37,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 10,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 25,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 13,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "basica": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "mejorada": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "linea_directa_complementarias"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 13,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 9,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 43,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 6,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "basica": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "mejorada": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "mapfre_corporativo_0900ab44c391e066"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 48,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 7,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 49,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 55,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 1,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "basica": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "mejorada": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "mapfre_corporativo_0900ab44c391e066"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 49,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 1,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 52,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 48,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 2,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "basica": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "mejorada": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "axa_direct_mi_coche"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 27,
+          "context_truncated": false
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 24,
+          "context_truncated": false
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 19,
+          "context_truncated": false
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 42,
+          "context_truncated": false
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 16,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "basica": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "mejorada": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "axa_direct_mi_coche"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 30,
+          "context_truncated": false
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 27,
+          "context_truncated": false
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 35,
+          "context_truncated": false
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 2,
+          "context_truncated": false
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 31,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "basica": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 0,
+        "cobertura_paginas": 0.0,
+        "todas_paginas_en_top5": false
+      },
+      "mejorada": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "generali_genesis_auto_enero2026"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 1,
+          "context_truncated": false
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 31,
+          "context_truncated": false
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 21,
+          "context_truncated": false
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 22,
+          "context_truncated": false
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 38,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "basica": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "mejorada": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "generali_genesis_auto_enero2026"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 21,
+          "context_truncated": false
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 1,
+          "context_truncated": false
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 30,
+          "context_truncated": false
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 31,
+          "context_truncated": false
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 25,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "basica": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 0,
+        "cobertura_paginas": 0.0,
+        "todas_paginas_en_top5": false
+      },
+      "mejorada": {
+        "paginas_referencia": 1,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "mutua_todo_riesgo"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 17,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 21,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 26,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 27,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "basica": {
+        "paginas_referencia": 2,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 0.5,
+        "todas_paginas_en_top5": false
+      },
+      "mejorada": {
+        "paginas_referencia": 2,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 0.5,
+        "todas_paginas_en_top5": false
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "allianz_auto",
+          "mapfre_corporativo_0900ab44c391e066"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 13,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 1,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 52,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 7,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E17",
+      "basica": {
+        "paginas_referencia": 0,
+        "paginas_en_top5": 0,
+        "cobertura_paginas": null,
+        "todas_paginas_en_top5": null
+      },
+      "mejorada": {
+        "paginas_referencia": 0,
+        "paginas_en_top5": 0,
+        "cobertura_paginas": null,
+        "todas_paginas_en_top5": null
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "allianz_auto"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 20,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 1,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 26,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 19,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 25,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "basica": {
+        "paginas_referencia": 0,
+        "paginas_en_top5": 0,
+        "cobertura_paginas": null,
+        "todas_paginas_en_top5": null
+      },
+      "mejorada": {
+        "paginas_referencia": 0,
+        "paginas_en_top5": 0,
+        "cobertura_paginas": null,
+        "todas_paginas_en_top5": null
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "linea_directa_generales",
+          "linea_directa_complementarias"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 25,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 23,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 12,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 24,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E19",
+      "basica": {
+        "paginas_referencia": 2,
+        "paginas_en_top5": 1,
+        "cobertura_paginas": 0.5,
+        "todas_paginas_en_top5": false
+      },
+      "mejorada": {
+        "paginas_referencia": 2,
+        "paginas_en_top5": 2,
+        "cobertura_paginas": 1.0,
+        "todas_paginas_en_top5": true
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "generali_genesis_auto_enero2026",
+          "linea_directa_complementarias"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 21,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "context_truncated": false
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 31,
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 13,
+          "context_truncated": false
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 1,
+          "context_truncated": false
+        }
+      ]
+    },
+    {
+      "id": "E20",
+      "basica": {
+        "paginas_referencia": 0,
+        "paginas_en_top5": 0,
+        "cobertura_paginas": null,
+        "todas_paginas_en_top5": null
+      },
+      "mejorada": {
+        "paginas_referencia": 0,
+        "paginas_en_top5": 0,
+        "cobertura_paginas": null,
+        "todas_paginas_en_top5": null
+      },
+      "seleccion_mejorada": {
+        "documentos_detectados": [
+          "allianz_auto"
+        ],
+        "seleccion": "alias_en_pregunta",
+        "sin_producto_reconocido": false,
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0
+      },
+      "hits_mejorados": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 20,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 25,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 1,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 26,
+          "context_truncated": false
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 24,
+          "context_truncated": false
+        }
+      ]
+    }
+  ],
+  "llamadas_API": 0,
+  "limites": "He desarrollado la mejora con conocimiento de fallos anteriores. No atribuyo causalmente el resultado a un componente aislado ni confundo páginas recuperadas con fidelidad. Mi selector es un diccionario explícito de productos, no un clasificador general."
+}

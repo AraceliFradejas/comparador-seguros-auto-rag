@@ -125,6 +125,7 @@ with live:
 
 with evaluation:
     st.subheader('Distingo funcionamiento de calidad')
+    st.caption('Examino primero mi ejecución inicial del 29 de noviembre; debajo comparo la mejora del 4 de diciembre.')
     report=read('docs/resultados_e2e_desarrollo_v1.json')['resultados']
     a,b,c=st.columns(3)
     a.metric('Respondo preguntas respondibles',f"{report['respondibles_con_respuesta']} / {report['respondibles']}")
@@ -133,6 +134,10 @@ with evaluation:
     st.warning('Evalúo 20 preguntas de desarrollo conocidas. No presento estos recuentos como fidelidad global ni como test independiente.')
     st.markdown('He recibido 20 estructuras válidas, pero he detectado una comparación incompleta y matices de alcance. Mantengo pendiente un test con cláusulas y temas nuevos.')
     st.markdown('**Mi flujo:** registro documentos → preparo fragmentos → recupero evidencia → genero o me abstengo → reviso citas y alcance.')
+    st.markdown('### Comparo mi mejora del 4 de diciembre')
+    improved=read('docs/resultados_mejora_rag_completo_v1.json')['resultados']
+    st.dataframe([{'mi_version':name,'recupero_todas_paginas':f"{row['casos_todas_paginas_en_top5']} / {row['casos_con_referencia']}",'respondo_casos_respondibles':f"{row['respondibles_con_respuesta']} / {row['respondibles']}",'tokens_entrada':row['tokens_entrada']} for name,row in improved.items()],hide_index=True)
+    st.warning('No interpreto responder 17/17 como acertar 17/17: mi comparación E16 sigue utilizando una cláusula de alcance distinto. Mantengo el test final pendiente.')
     with st.expander('Dónde encuentro mi trabajo reproducible'):
         st.markdown('- Ejecuto mi notebook guiado para aprender el proceso.\n- Conservo el protocolo y los resultados en `docs/`.\n- Ejecuto `python src/evaluar_e2e.py` sin API para preparar recuperación.\n- Uso `--ejecutar-api` únicamente cuando decido repetir las veinte consultas de pago.')
 
