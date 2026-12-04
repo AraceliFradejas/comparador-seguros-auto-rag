@@ -1,5 +1,8 @@
 # Mi guion de presentación y vídeo — borrador de trabajo
 
+He creado mi primera versión editable en Canva, con notas de narración. Conservo el enlace y su estado en [mi presentación](presentacion_canva.md). Revisaré el contenido personalmente y ensayaré antes de grabar.
+
+
 Soy Araceli Fradejas Muñoz. Prepararé presentación y vídeo, siguiendo el enfoque de mi anterior entrega de BIG school. Mi guion es provisional: completaré la revisión semántica y el test antes de fijar resultados y conclusiones de las diapositivas. No he grabado el vídeo ni terminado la presentación visual.
 
 ## Mi recorrido de presentación

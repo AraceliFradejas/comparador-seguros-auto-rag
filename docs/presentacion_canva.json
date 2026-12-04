@@ -1,0 +1,15 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-04",
+  "estado": "He creado una presentación editable de trabajo en Canva; no he grabado el vídeo ni completado la entrega.",
+  "canva": {
+    "id": "DAHcyn_XYjk",
+    "url": "https://www.canva.com/d/hA7hP2SmOsS4JGn",
+    "pages": 12
+  },
+  "revision": "He contrastado contenido y notas y revisado visualmente todas las miniaturas. Mi revisión personal y el ensayo siguen pendientes.",
+  "fuente_editable": "docs/presentacion_canva.html",
+  "contenido": "docs/presentacion_canva_contenido.json",
+  "procedencia": "He generado el contenido controlado y lo he importado como páginas editables con notas. Utilizo resultados públicos del repositorio y declaro asistencia de IA.",
+  "limites": "Mantengo pendiente ejecución remota de Colab; en P2 siguen pendientes test independiente y cierre semántico."
+}
