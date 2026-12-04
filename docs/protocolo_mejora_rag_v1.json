@@ -1,0 +1,17 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-04",
+  "fase": "Comparo desarrollo conocido; no test independiente.",
+  "modelo": "gpt-6-luna",
+  "max_llamadas": 40,
+  "concurrencia": 2,
+  "fallback": false,
+  "razonamiento": "low",
+  "max_output_tokens": 3200,
+  "version_basica": "BM25 global, cinco fragmentos de 220 palabras con solapamiento de 40.",
+  "version_mejorada": "Detecto productos mediante alias explícitos; busco por documento, elimino páginas duplicadas y selecciono por turnos. Aporto hasta cinco páginas con límite de 1200 palabras por página. No inyecto páginas de referencia.",
+  "no_causalidad_aislada": "Modifico selección por producto, equilibrio y contexto conjuntamente. No atribuyo la mejora a un componente aislado.",
+  "rubrica": "Conservo los criterios requeridos de los veinte casos. Reviso soporte de cada afirmación, producto, prestación, límites y abstención. No doy por correcta una comparación si sustituye la prestación preguntada por otra cláusula.",
+  "test": "Mantengo pendientes veinte casos con temas y páginas nuevos, congelados antes de evaluar la configuración final.",
+  "tarifas": "Registro tokens; no reutilizo una tarifa histórica como precio vigente."
+}

@@ -144,12 +144,16 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('pregunta');parser.add_argument('--documento');parser.add_argument('--proveedor',choices=['openai','gemini'])
     parser.add_argument('--sin-fallback',action='store_true')
-    parser.add_argument('--recuperacion',choices=['bm25','vectorial','hibrida'],default='bm25')
+    parser.add_argument('--recuperacion',choices=['bm25','vectorial','hibrida','mejorada'],default='bm25')
     parser.add_argument('--corpus',choices=['pdf','multiformato'],default='pdf')
     parser.add_argument('--modelo-local',type=Path)
     parser.add_argument('--perfil',choices=list(MODEL_PROFILES),help='Selecciono actual, Luna o Sol sin editar mis claves')
     args=parser.parse_args()
-    if args.corpus=='pdf' and args.recuperacion=='bm25':
+    if args.recuperacion=='mejorada':
+        if args.corpus!='pdf':parser.error('Mi recuperación mejorada actual utiliza solo PDF')
+        from recuperacion_mejorada import balanced_pages,load_pages
+        hits,_=balanced_pages(load_index(),load_pages(),args.pregunta,document_ids=[args.documento] if args.documento else None)
+    elif args.corpus=='pdf' and args.recuperacion=='bm25':
         hits=load_index().search(args.pregunta,5,args.documento)
     else:
         from vectorial import get_chunks,VectorSearch,rrf

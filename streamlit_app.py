@@ -66,6 +66,7 @@ with live:
     docs=read('docs/protocolo_recuperacion_v1.json')['seleccion_tecnica_provisional']
     with st.form('consulta'):
         question=st.text_area('Mi pregunta',value=questions['E03'],max_chars=2000,key='pregunta')
+        method=st.selectbox('Cómo quiero recuperar la evidencia',['Básica: fragmentos BM25','Mejorada: productos y páginas equilibradas'],key='metodo_busqueda')
         document=st.selectbox('Dónde quiero buscar',['Todos los documentos',*docs],key='documento')
         paid=st.checkbox('Genero además una respuesta nueva con API — consume mi cuota',value=False,key='generar_api')
         with st.expander('Configuro mi consulta nueva'):
@@ -80,10 +81,15 @@ with live:
         else:
             try:
                 start=time.perf_counter()
-                hits=load_index().search(question.strip(),5,None if document=='Todos los documentos' else document)
+                if method.startswith('Mejorada'):
+                    from recuperacion_mejorada import balanced_pages,load_pages
+                    hits,diagnostico=balanced_pages(load_index(),load_pages(),question.strip(),document_ids=None if document=='Todos los documentos' else [document])
+                else:
+                    hits=load_index().search(question.strip(),5,None if document=='Todos los documentos' else document)
+                    diagnostico=None
                 retrieval_seconds=time.perf_counter()-start
                 result={'question':question,'hits':[{k:h[k] for k in ['chunk_id','document_id','page_pdf','score']} for h in hits],
-                        'segundos_busqueda':retrieval_seconds,'generacion_nueva':False}
+                        'segundos_busqueda':retrieval_seconds,'generacion_nueva':False,'metodo':method,'diagnostico':diagnostico}
                 if paid:
                     config=settings()
                     if key.strip():config['OPENAI_API_KEY']=key.strip()
@@ -101,8 +107,11 @@ with live:
     current=st.session_state.get('consulta_resultado')
     if current:
         st.markdown('**Mi consulta ejecutada:** '+current['question'])
-        st.caption(f"He ejecutado búsqueda BM25 nueva en {current['segundos_busqueda']:.3f} segundos. La puntuación no es probabilidad de acierto.")
+        st.caption(f"He ejecutado {current['metodo']} en {current['segundos_busqueda']:.3f} segundos. La puntuación no es probabilidad de acierto.")
         st.dataframe(current['hits'],hide_index=True)
+        if current.get('diagnostico'):
+            st.caption('Mis documentos reconocidos: '+', '.join(current['diagnostico']['documentos_detectados']))
+            if current['diagnostico']['paginas_truncadas']:st.warning('He limitado el contexto de alguna página; reviso si he cortado una condición.')
         if current.get('aviso'):st.warning(current['aviso'])
         if current['generacion_nueva']:
             gen=current['generation']
