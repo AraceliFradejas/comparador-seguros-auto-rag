@@ -1,0 +1,38 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-05",
+  "fase": "Fijo páginas reservadas antes de modificar recuperación y prompt. No inspecciono sus salidas de búsqueda para ajustar.",
+  "paginas_reservadas": {
+    "mutua_todo_riesgo": [
+      8,
+      9
+    ],
+    "allianz_auto": [
+      16,
+      17
+    ],
+    "linea_directa_generales": [
+      12,
+      13
+    ],
+    "linea_directa_complementarias": [
+      21,
+      22
+    ],
+    "mapfre_corporativo_0900ab44c391e066": [
+      28,
+      29
+    ],
+    "axa_direct_mi_coche": [
+      15,
+      16
+    ],
+    "generali_genesis_auto_enero2026": [
+      12,
+      13
+    ]
+  },
+  "separacion": "No coinciden con las páginas de referencia del desarrollo E01–E20. Diseñaré preguntas y rúbrica documental sobre estas páginas sin ejecutar consultas hasta congelar el código final.",
+  "limite_independencia": "La preparación y revisión son asistidas, no una evaluación humana externa o ciega. No utilizaré resultados del test para ajustar y seguir llamándolo test final.",
+  "corpus_paginas_sha256": "bfcc91f00f6054d15f3b93fa40e9d6391624f8710af2110d80892958e9c7b761"
+}
