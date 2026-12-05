@@ -5,11 +5,11 @@
   "paginas": 44,
   "memoria_word": {
     "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx",
-    "sha256": "bfc25c93b90907c19f5ab1f4114e1a49af26a336293f08afa7c44480c25aaa78"
+    "sha256": "33e40d6ffe2a7ca9773df439ea5dce8ce7b8faa4f549de074314208b3d63baa9"
   },
   "memoria_pdf": {
     "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf",
-    "sha256": "69d33002d2d14c8886787cf960e7923c705339a1c277db815150abf372cce45a"
+    "sha256": "eca9f6e420d9d2c2cafc7652809db31903daf4f9198e95f500c01222a3ceb90b"
   },
   "fuente_texto": "memoria_comparador_rag.md",
   "comprobacion": "Revisión editorial asistida de párrafos, listas, títulos y pies de figura. Inspecciono las páginas modificadas y verifico identidad visual con páginas ya revisadas en las restantes, además de la numeración completa. Conservo los resultados experimentales; la revisión personal de autora sigue pendiente.",

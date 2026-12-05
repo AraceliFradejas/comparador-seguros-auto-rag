@@ -21,7 +21,7 @@ Desarrollo un sistema de consulta de documentación pública de seguros de autos
 
 Consulto la memoria completa de 44 páginas en [PDF para lectura](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf), [Word editable](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) y conservo su [fuente de texto](docs/memoria_comparador_rag.md). Registro la identidad de ambos archivos en [mi comprobación de publicación](docs/publicacion_memoria.json).
 
-Abro [mi demo pública](https://comparador-seguros-auto-araceli.streamlit.app) y conservo capturas reales de la comparación posterior a la corrección. Documento [los seis productos, el antes y el después y los límites](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública), con los originales públicos de contraste. Esta regresión conocida no sustituye una nueva evaluación reservada ni certifica exactitud contractual universal.
+La [demostración pública en Streamlit](https://comparador-seguros-auto-araceli.streamlit.app) permite consultar los productos. Conservo capturas reales de la comparación posterior a la corrección. Documento [los seis productos, el antes y el después y los límites](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública), con los originales públicos de contraste. Esta regresión conocida no sustituye una nueva evaluación reservada ni certifica exactitud contractual universal.
 
 **Mutua: asistencia al vehículo y a ocupantes, incluida la condición del hotel.**
 
@@ -35,7 +35,7 @@ Abro [mi demo pública](https://comparador-seguros-auto-araceli.streamlit.app) y
 
 <a href="docs/evidencias/correccion_distancias_v2_2026_12_05/06_linea_directa_v2.png"><img src="docs/evidencias/correccion_distancias_v2_2026_12_05/06_linea_directa_v2.png" alt="Línea Directa: umbrales de asistencia a personas" width="800"></a>
 
-Abro cada captura para ampliar sus detalles; conservo las imágenes originales y su procedencia.
+Las capturas se pueden ampliar pulsando sobre ellas. Conservo las imágenes originales y su procedencia.
 
 
 
@@ -43,7 +43,7 @@ Abro cada captura para ampliar sus detalles; conservo las imágenes originales y
 
 He preparado [mi notebook guiado](notebooks/01_rag_guiado_y_demostracion.ipynb), con explicaciones en primera persona, código y lectura de resultados reales registrados. Mantengo vacías las salidas en la versión compartida y ejecuto el código para mostrarlas. Ejecuto mis módulos y añado preguntas para practicar la defensa. Documento [cómo preparo el entorno y qué he comprobado](notebooks/README.md).
 
-[![Abro en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AraceliFradejas/comparador-seguros-auto-rag/blob/main/notebooks/01_rag_guiado_y_demostracion.ipynb)
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AraceliFradejas/comparador-seguros-auto-rag/blob/main/notebooks/01_rag_guiado_y_demostracion.ipynb)
 
 He comprobado trece celdas de código localmente y en Colab. En remoto he necesitado cargar la copia pública verificada de MAPFRE ante HTTP 403. Poppler 24.02.0 genera 812 fragmentos frente a los 811 de mi evaluación local con Poppler 26.10.0; mi notebook muestra si coinciden sus hashes. No atribuyo las métricas históricas a un corpus diferente. Registro [mis evidencias y límites](docs/evidencias/cierre_2026_12_05/manifest.json).
 

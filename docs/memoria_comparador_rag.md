@@ -260,7 +260,7 @@ Las secciones de demostración conservan capturas locales y remotas con su proce
 
 La fidelidad de las respuestas requiere el contraste y la evaluación que desarrollo en las secciones siguientes.
 
-[Abro la demostración pública](https://comparador-seguros-auto-araceli.streamlit.app)
+[Demostración pública en Streamlit](https://comparador-seguros-auto-araceli.streamlit.app)
 
 ## 9. Diseño de la evaluación
 
@@ -329,7 +329,7 @@ Mantengo pendiente reinstalar y reconstruir la rama vectorial con todas sus depe
 
 ## 13. Demostración de respuesta con fuentes
 
-He abierto la aplicación Streamlit y realizado una consulta nueva sobre recarga in situ de Allianz. La respuesta mantiene condiciones de seguridad y medios disponibles en un radio de 30 km. Abro su fuente E1 en la página PDF 10; no invento una referencia editorial cuando no la he localizado.
+He abierto la aplicación Streamlit y realizado una consulta nueva sobre recarga in situ de Allianz. La respuesta mantiene condiciones de seguridad y medios disponibles en un radio de 30 km. La fuente E1 enlaza a la página PDF 10; la referencia editorial figura como no localizada.
 
 ![Respuesta con enlace a la página PDF 10. Demostración con una consulta conocida de desarrollo, fuera del test reservado.](evidencias/cierre_2026_12_05/streamlit_respuesta_fuentes.png)
 
