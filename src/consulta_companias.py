@@ -57,8 +57,22 @@ def answer_job(job,config,caller=generate):
     scoped_config=dict(config,RAG_PRODUCT_SCOPE=job['producto'])
     verified=job.get('diagnostico',{}).get('version_recuperacion')=='v3_distancias_clausulas_relacionadas'
     if verified: scoped_config['RAG_POLICY_VERSION']='v2_distancias'
-    result=caller(job['pregunta_acotada'],job['hits'],config=scoped_config,primary=config.get('LLM_PRIMARY','openai'),
-                  fallback=config.get('LLM_FALLBACK','gemini') if config.get('GEMINI_API_KEY') else '')
+    def request(question):
+        return caller(question,job['hits'],config=scoped_config,primary=config.get('LLM_PRIMARY','openai'),
+                      fallback=config.get('LLM_FALLBACK','gemini') if config.get('GEMINI_API_KEY') else '')
+    def checked_request(question):
+        result=request(question)
+        codes={'ancla_invalida','ancla_no_literal','cita_sin_ancla','distancia_sin_ancla','apoyos_ausentes'}
+        statuses={a.get('status') for a in result.get('attempts',[])}
+        if verified and 'error' in result and statuses & codes:
+            rejected=result
+            payload=json.dumps(result.get('validation_rejections',[]),ensure_ascii=False)
+            result=request(question+'\nMi comprobación local ha rechazado el borrador por '+', '.join(sorted(statuses & codes))+
+                           '. Corrijo una sola vez: copio las citas literalmente de cada evidencia, asocio todos y solo los identificadores apoyados y no añado distancias sin ancla. '+
+                           'Reviso estas salidas rechazadas como borradores, no como fuentes: '+payload)
+            result=dict(result,reparacion_local=rejected)
+        return result
+    result=checked_request(job['pregunta_acotada'])
     if verified and 'answer' in result and not result['answer']['abstencion']:
         draft=result
         review_question=(job['pregunta_acotada']+
@@ -66,7 +80,6 @@ def answer_job(job,config,caller=generate):
             'Compruebo cada remisión a artículos, cada umbral y cada excepción frente a las evidencias originales. No confirmo una frase por el mero hecho de tener cita. '+
             'Si la regla dice artículos X e Y no añado otro apartado. Elimino afirmaciones no respaldadas y conservo todas las distancias relevantes para vehículo y personas. '+
             'No omito condiciones de modalidades diferentes. Si no puedo responder con respaldo suficiente, me abstengo. Borrador: '+json.dumps(draft['answer'],ensure_ascii=False))
-        result=caller(review_question,job['hits'],config=scoped_config,primary=config.get('LLM_PRIMARY','openai'),
-                      fallback=config.get('LLM_FALLBACK','gemini') if config.get('GEMINI_API_KEY') else '')
+        result=checked_request(review_question)
         result=dict(result,borrador=draft,revision='segunda_pasada_mismo_contexto_y_anclas; no es evaluador independiente')
     return {'producto':job['producto'],'documentos':job['documentos'],**result}

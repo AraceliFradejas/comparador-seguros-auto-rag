@@ -128,7 +128,12 @@ def call_provider(provider,question,evidence,config):
     except (ValueError,TypeError):raise ProviderFailure('JSON_invalido') from None
     if verified:
         from validacion_citas import validate_quoted
-        validate_quoted(answer,{e['id']:e['text'] for e in evidence})
+        try:
+            validate_quoted(answer,{e['id']:e['text'] for e in evidence})
+        except ProviderFailure as error:
+            error.validation_answer=answer
+            error.validation_metadata={'provider':provider,'model':actual_model,'usage':usage,'seconds':time.perf_counter()-start}
+            raise
     else:
         validate_answer(answer,{e['id'] for e in evidence})
     return {'provider':provider,'model':actual_model,'seconds':time.perf_counter()-start,'usage':usage,'answer':answer}
@@ -149,6 +154,7 @@ def generate(question,chunks,config=None,primary=None,fallback=None,caller=call_
     first=primary or config.get('LLM_PRIMARY','openai')
     second=fallback if fallback is not None else config.get('LLM_FALLBACK','gemini')
     attempts=[]
+    rejections=[]
     for provider in dict.fromkeys(p for p in [first,second] if p):
         try:
             result=caller(provider,question,evidence,config)
@@ -158,11 +164,13 @@ def generate(question,chunks,config=None,primary=None,fallback=None,caller=call_
             else:
                 validate_answer(result['answer'],{e['id'] for e in evidence})
             attempts.append({'provider':provider,'status':'ok'})
-            return dict(result,attempts=attempts,sources=[{k:v for k,v in e.items() if k!='text'} for e in evidence])
+            return dict(result,attempts=attempts,validation_rejections=rejections,sources=[{k:v for k,v in e.items() if k!='text'} for e in evidence])
         except ProviderFailure as error:
+            if hasattr(error,'validation_answer'):
+                rejections.append({'reason':error.code,'answer':error.validation_answer,**error.validation_metadata})
             attempts.append({'provider':provider,'status':error.code})
             if not error.retryable:break
-    return {'error':'No he obtenido una respuesta validada.','attempts':attempts,'sources':[]}
+    return {'error':'No he obtenido una respuesta validada.','attempts':attempts,'validation_rejections':rejections,'sources':[]}
 
 
 if __name__=='__main__':

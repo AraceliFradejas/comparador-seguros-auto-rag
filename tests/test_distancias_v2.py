@@ -79,3 +79,31 @@ class ReviewWorkflowTests(unittest.TestCase):
         result=answer_job(job,{},caller=caller)
         self.assertEqual(len(calls),2);self.assertIn('error',result);self.assertNotIn('answer',result)
         self.assertIn('borrador',result)
+
+class BoundedRepairTests(unittest.TestCase):
+    def job(self):
+        return {'producto':'X','documentos':['X'],'pregunta_acotada':'Mi consulta de distancias','hits':[],
+                'diagnostico':{'version_recuperacion':'v3_distancias_clausulas_relacionadas'}}
+    def test_auth_failure_does_not_trigger_content_repair(self):
+        calls=[]
+        def caller(*args,**kwargs):
+            calls.append(1)
+            return {'error':'Fallo técnico','attempts':[{'status':'HTTP_401'}]}
+        result=answer_job(self.job(),{},caller=caller)
+        self.assertEqual(len(calls),1);self.assertNotIn('answer',result)
+    def test_bad_anchor_is_repaired_only_once(self):
+        calls=[]
+        def caller(*args,**kwargs):
+            calls.append(1)
+            return {'error':'Ancla no válida','attempts':[{'status':'ancla_no_literal'}]}
+        result=answer_job(self.job(),{},caller=caller)
+        self.assertEqual(len(calls),2);self.assertIn('reparacion_local',result);self.assertNotIn('answer',result)
+    def test_repair_then_review_preserves_history(self):
+        calls=[]
+        answer={'abstencion':False,'motivo':'','afirmaciones':[{'texto':'mi regla respaldada','evidencias':['E1']}]}
+        def caller(*args,**kwargs):
+            calls.append(1)
+            if len(calls)==1:return {'error':'Ancla','attempts':[{'status':'distancia_sin_ancla'}]}
+            return {'answer':answer}
+        result=answer_job(self.job(),{},caller=caller)
+        self.assertEqual(len(calls),3);self.assertIn('reparacion_local',result['borrador']);self.assertIn('revision',result)
