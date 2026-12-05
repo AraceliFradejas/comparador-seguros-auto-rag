@@ -2,17 +2,17 @@
   "autora": "Araceli Fradejas Muñoz",
   "fecha": "2026-12-05",
   "version_origen": "93dead9cfd8ddcb2acc64d5c652a1b98eabc4920",
-  "paginas": 44,
+  "paginas": 43,
   "memoria_word": {
     "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx",
-    "sha256": "33e40d6ffe2a7ca9773df439ea5dce8ce7b8faa4f549de074314208b3d63baa9"
+    "sha256": "d4367720afb50e72dbe21f3f714357463a6eca9a514829bced068bc1acaa55d9"
   },
   "memoria_pdf": {
     "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf",
-    "sha256": "eca9f6e420d9d2c2cafc7652809db31903daf4f9198e95f500c01222a3ceb90b"
+    "sha256": "9782db9e0fef88734c6373a566364359833443a6024639fb948b99152111f638"
   },
   "fuente_texto": "memoria_comparador_rag.md",
-  "comprobacion": "Revisión editorial asistida de párrafos, listas, títulos y pies de figura. Inspecciono las páginas modificadas y verifico identidad visual con páginas ya revisadas en las restantes, además de la numeración completa. Conservo los resultados experimentales; la revisión personal de autora sigue pendiente.",
+  "comprobacion": "Revisión editorial asistida del relato, decisiones, resultados y aprendizajes. Conservo tablas numéricas, fórmulas y secuencia de figuras. Inspecciono las páginas modificadas y verifico identidad visual con páginas ya revisadas en las restantes, además de la numeración completa. No recalculo los experimentos; la revisión personal de autora sigue pendiente.",
   "capturas_readme": [
     {
       "archivo": "docs/evidencias/correccion_distancias_v2_2026_12_05/01_mutua_v2.png",
@@ -29,8 +29,8 @@
   ],
   "evidencias_colab": {
     "paginas_pdf": [
-      18,
-      19
+      16,
+      17
     ],
     "capturas_originales": 2,
     "detalles_ampliados": 2,

@@ -2,13 +2,13 @@
 
 **Araceli Fradejas Muñoz · Trabajo Fin de Máster · Máster de Data Science con IA, BIG school**
 
-Desarrollo un sistema de consulta de documentación pública de seguros de autos con recuperación de evidencias, respuestas citadas y abstención cuando no dispongo de información suficiente.
+He construido un comparador que permite preguntar qué dicen los condicionados públicos de varios seguros de Autos. La respuesta se presenta por producto, con enlaces a las páginas utilizadas y abstención cuando falta información.
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Mi versión actual — 5 de diciembre de 2026.** He publicado mi demo Streamlit y comprobado 80 pruebas de código. Mi corrección V2 de asistencia en viaje incorpora lectura por columnas, hasta doce páginas relacionadas, citas literales y revisión de Sol tras el borrador de Luna. He repetido la pregunta pública para los seis productos: obtengo seis respuestas sin abstenciones ni incidencias visibles en esa ejecución. Conservo el test reservado V1 de 20 preguntas y su revisión asistida de 17/20; no atribuyo esa métrica a V2. Publico mi memoria completa de **44 páginas en PDF y Word**, con arquitectura, fuentes, capturas y límites. Mantengo pendientes mi revisión personal, una nueva evaluación reservada de V2 y las comprobaciones vectoriales adicionales; no he entregado el TFM.
+**Versión de entrega — 5 de diciembre de 2026.** La demo está publicada en Streamlit y el código cuenta con 80 pruebas comprobadas. La corrección V2 de asistencia incorpora lectura por columnas, hasta doce páginas relacionadas, citas literales y revisión de Sol tras Luna. La demostración pública devuelve seis respuestas; el 17/20 del test reservado sigue asociado a V1. La memoria reúne el método, las evidencias y los límites. Quedan pendientes mi revisión personal, una nueva reserva de V2 y las comprobaciones vectoriales adicionales.
 
-[Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/memoria_comparador_rag.md#6-embeddings-y-recuperación-híbrida) · [Mi piloto de modelos](docs/memoria_comparador_rag.md#qué-función-cumplen-luna-sol-y-gemini) · [Mi generación y fallback](docs/memoria_comparador_rag.md#8-modelos-generativos-y-diseño-de-la-aplicación)
+[Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/memoria_comparador_rag.md#6-embeddings-y-recuperación-híbrida) · [Mi piloto de modelos](docs/memoria_comparador_rag.md#luna-sol-y-gemini) · [Mi generación y fallback](docs/memoria_comparador_rag.md#8-modelos-generativos-y-diseño-de-la-aplicación)
 
 [Memoria completa en PDF](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) · [Memoria editable en Word](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) · [Fuente de la memoria](docs/memoria_comparador_rag.md) · [Mis flujos Mermaid](docs/arquitectura_rag.md) · [Mi corrección de asistencia V2](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública)
 
@@ -19,7 +19,7 @@ Desarrollo un sistema de consulta de documentación pública de seguros de autos
 
 ### Memoria completa y evidencias
 
-Consulto la memoria completa de 44 páginas en [PDF para lectura](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf), [Word editable](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) y conservo su [fuente de texto](docs/memoria_comparador_rag.md). Registro la identidad de ambos archivos en [mi comprobación de publicación](docs/publicacion_memoria.json).
+He reunido el análisis en la memoria de 43 páginas en [PDF para lectura](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf), [Word editable](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) y conservo su [fuente de texto](docs/memoria_comparador_rag.md). Registro la identidad de ambos archivos en [mi comprobación de publicación](docs/publicacion_memoria.json).
 
 La [demostración pública en Streamlit](https://comparador-seguros-auto-araceli.streamlit.app) permite consultar los productos. Conservo capturas reales de la comparación posterior a la corrección. Documento [los seis productos, el antes y el después y los límites](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública), con los originales públicos de contraste. Esta regresión conocida no sustituye una nueva evaluación reservada ni certifica exactitud contractual universal.
 
@@ -51,10 +51,9 @@ He añadido una **demo Streamlit local sencilla**: escribo una pregunta y consul
 
 ### Motivación y trayectoria profesional
 
-Después de más de 27 años en Línea Directa, desde la venta de pólizas hasta el liderazgo de proyectos estratégicos, quiero aplicar IA a una pregunta cercana a mi trayectoria: ¿cómo puedo explicar una cobertura conservando sus condiciones, exclusiones y límites?
+Después de más de 27 años en Línea Directa, desde la venta de pólizas hasta el liderazgo de proyectos estratégicos, quería aplicar IA a una necesidad que conozco: explicar una cobertura sin perder sus condiciones.
 
-Mi experiencia comercial me lleva a plantear preguntas concretas. Mi experiencia en proyectos me lleva a exigir documentos identificados, versiones trazables y evidencia comprobable. Desarrollo este trabajo a título personal y aplico el mismo protocolo a todas las entidades; no atribuyo a mi empresa su aprobación o validación.
-
+Una pregunta como «¿desde qué kilómetro tengo asistencia?» puede cambiar según se refiera al coche, a las personas o al hotel. He construido el comparador para localizar esas diferencias y poder volver al documento. Es un proyecto académico personal con información pública, sin datos internos ni validación de mi empresa.
 
 ### Implementación
 
@@ -83,7 +82,7 @@ La recuperación vectorial sola empeora en esta muestra. La fusión híbrida mej
 | Coste estimado de ocho consultas | Calculo 0,013081 / 0,001315 / 0,031166 USD para anterior / Luna / Sol | Utilizo tarifas de mi registro del 29/11/2026, no una factura. |
 | Revisión asistida de contenido | Registro matices problemáticos en Luna y Sol | No afirmo fidelidad del 100 % ni una revisión ciega independiente. |
 
-Configuro `gpt-6-luna` para uso habitual, dejo `gpt-6.2-sol` como perfil explícito y `gemini-3.5-flash-lite` como alternativa ante fallos transitorios. Conservo el perfil anterior `gpt-5.4-mini-2026-03-17` para comparar. Registro modelos, uso y latencia en [mi piloto](docs/memoria_comparador_rag.md#qué-función-cumplen-luna-sol-y-gemini). La disponibilidad y los precios pueden cambiar.
+Configuro `gpt-6-luna` para uso habitual, dejo `gpt-6.2-sol` como perfil explícito y `gemini-3.5-flash-lite` como alternativa ante fallos transitorios. Conservo el perfil anterior `gpt-5.4-mini-2026-03-17` para comparar. Registro modelos, uso y latencia en [mi piloto](docs/memoria_comparador_rag.md#luna-sol-y-gemini). La disponibilidad y los precios pueden cambiar.
 
 Reúno los resultados y las capturas en la [memoria única](docs/memoria_comparador_rag.md). Conservo la [procedencia de las evidencias](docs/evidencias/README.md) para distinguir las ejecuciones y sus versiones.
 
@@ -172,7 +171,7 @@ Regenero estos gráficos con `python src/graficos_readme.py` después de instala
 | [Recuperación inicial](docs/memoria_comparador_rag.md#5-recuperación-léxica-con-bm25) | Conservo mis decisiones de fragmentación y BM25. |
 | [Comparación vectorial](docs/memoria_comparador_rag.md#6-embeddings-y-recuperación-híbrida) | Comparo métodos sobre las mismas preguntas. |
 | [Evaluación completa](docs/memoria_comparador_rag.md#9-diseño-de-la-evaluación) | Distingo fallos de recuperación, abstención y alcance semántico. |
-| [Piloto generativo](docs/memoria_comparador_rag.md#qué-función-cumplen-luna-sol-y-gemini) | Registro coste, latencia y revisión asistida. |
+| [Piloto generativo](docs/memoria_comparador_rag.md#luna-sol-y-gemini) | Registro coste, latencia y revisión asistida. |
 | `evaluation/`, `src/` y `tests/` | Mantengo preguntas, implementación y verificaciones. |
 
 He preparado mi memoria técnica. Antes de entregar completaré mi revisión personal y las comprobaciones pendientes que detallo en mi estado de validación. He evaluado la ruta actual sobre veinte preguntas reservadas, conservando fallos de recuperación, omisión y ambigüedad; no convierto mi revisión asistida de criterios en una certificación exhaustiva de todas las afirmaciones. No afirmo haber revisado íntegramente las 311 páginas ni haber localizado la versión más reciente de todo el mercado.
@@ -191,9 +190,9 @@ Conecto este trabajo con [mi previsión del mercado de autos para 2027](https://
 ## English version
 
 
-### How I read my complete report
+### Complete report
 
-I provide my complete 44-page report in Spanish as [PDF](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) and [editable Word](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx). I retain the [source narrative](docs/memoria_comparador_rag.md), the generator and the numerical records used to compose it. I show original execution screenshots in [my evidence gallery](#memoria-completa-y-evidencias) and retain their provenance. I keep measured results separate from assumptions and outstanding checks.
+I provide my complete 43-page report in Spanish as [PDF](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) and [editable Word](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx). I retain the [source narrative](docs/memoria_comparador_rag.md), the generator and the numerical records used to compose it. I show original execution screenshots in [my evidence gallery](#memoria-completa-y-evidencias) and retain their provenance. I keep measured results separate from assumptions and outstanding checks.
 
 
 
@@ -235,7 +234,7 @@ I find that vector retrieval alone performs worse on this sample. Hybrid fusion 
 
 I obtain eight structurally valid answers and two expected abstentions per profile. My assisted, non-blind content review records problematic scope nuances in Luna and Sol; I do not claim perfect semantic fidelity. I estimate eight-query costs of USD 0.013081, 0.001315 and 0.031166 respectively, using my recorded 29 November 2026 tariffs rather than an invoice.
 
-I configure `gpt-6-luna` for regular use, retain `gpt-6.2-sol` as an explicit profile and use `gemini-3.5-flash-lite` as a transient-failure fallback. I preserve `gpt-5.4-mini-2026-03-17` as the previous comparison profile. I record versions, usage and latency in [my pilot report](docs/memoria_comparador_rag.md#qué-función-cumplen-luna-sol-y-gemini); availability and pricing may change.
+I configure `gpt-6-luna` for regular use, retain `gpt-6.2-sol` as an explicit profile and use `gemini-3.5-flash-lite` as a transient-failure fallback. I preserve `gpt-5.4-mini-2026-03-17` as the previous comparison profile. I record versions, usage and latency in [my pilot report](docs/memoria_comparador_rag.md#luna-sol-y-gemini); availability and pricing may change.
 
 I validate JSON structure and cited-evidence identifiers, not semantic truth. I allow fallback for transient failures such as timeouts, 429 and 5xx, rather than credential errors, invalid answers or a valid abstention. I have called both providers successfully; I tested the 503 switch with a simulated failure, not a real outage.
 
@@ -295,7 +294,7 @@ I regenerate the README figures with `python src/graficos_readme.py` after insta
 
 I evaluated my V1 per-product route on a frozen reserved set and retain its retrieval, omission and ambiguity failures. I still need to complete my personal review and the additional vector checks listed in my validation status. I do not equate assisted criteria review with exhaustive contractual validation. I do not claim to have reviewed all 311 pages or located the latest version of every product on the market.
 
-I keep my detailed technical documentation in Spanish: [catalogue](docs/catalogo_documental.md), [multiformat ingestion](docs/memoria_comparador_rag.md#3-fuentes-y-preparación-documental), [initial retrieval](docs/memoria_comparador_rag.md#5-recuperación-léxica-con-bm25), [vector comparison](docs/memoria_comparador_rag.md#6-embeddings-y-recuperación-híbrida), [generation and fallback](docs/memoria_comparador_rag.md#8-modelos-generativos-y-diseño-de-la-aplicación), [controlled model pilot](docs/memoria_comparador_rag.md#qué-función-cumplen-luna-sol-y-gemini), [professional background](docs/memoria_comparador_rag.md#1-motivación-y-objetivo). I maintain evaluation cases in `evaluation/`, scripts in `src/` and checks in `tests/`.
+I keep my detailed technical documentation in Spanish: [catalogue](docs/catalogo_documental.md), [multiformat ingestion](docs/memoria_comparador_rag.md#3-fuentes-y-preparación-documental), [initial retrieval](docs/memoria_comparador_rag.md#5-recuperación-léxica-con-bm25), [vector comparison](docs/memoria_comparador_rag.md#6-embeddings-y-recuperación-híbrida), [generation and fallback](docs/memoria_comparador_rag.md#8-modelos-generativos-y-diseño-de-la-aplicación), [controlled model pilot](docs/memoria_comparador_rag.md#luna-sol-y-gemini), [professional background](docs/memoria_comparador_rag.md#1-motivación-y-objetivo). I maintain evaluation cases in `evaluation/`, scripts in `src/` and checks in `tests/`.
 
 ### My authorship and links
 

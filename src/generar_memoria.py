@@ -209,7 +209,8 @@ def build(output):
             match=re.match(r'!\[([^\]]+)\]\(([^)]+)\)',line)
             picture(doc,ROOT/'docs'/match[2],match[1])
         elif line.startswith('- '):
-            prose(doc, line[2:], bullet=True)
+            para = prose(doc, line[2:], bullet=True)
+            para.paragraph_format.keep_with_next = i + 1 < len(lines) and lines[i + 1].strip().startswith('- ')
         elif line.startswith('|'):
             rows=[]
             while i<len(lines) and lines[i].strip().startswith('|'):
