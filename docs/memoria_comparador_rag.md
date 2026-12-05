@@ -10,7 +10,7 @@ Memoria técnica, 5 de diciembre de 2026
 
 Desarrollo un comparador académico que busca documentación pública de seguros de autos, recupera páginas pertinentes y genera una respuesta por producto con referencias verificables. Cuando no encuentra evidencia suficiente, debe abstenerse. Mi aportación combina preparación documental, búsqueda léxica y vectorial, generación estructurada y una evaluación que conserva también sus fallos.
 
-Trabajo con siete PDF, 311 páginas y 811 fragmentos en el entorno de mi evaluación. He preparado cinco formatos de entrada, comparado BM25, embeddings y fusión por rangos, conectado OpenAI y Gemini y construido notebook, consola y aplicación Streamlit. He comprobado 46 pruebas de código. Mi test reservado contiene veinte preguntas, ejecutadas después de congelar código y rúbrica: registro 24 llamadas, recupero todas las páginas de referencia en 15 de 16 preguntas respondibles y obtengo abstención en las cuatro no respondibles.
+Trabajo con siete PDF, 311 páginas y 811 fragmentos en el entorno de mi evaluación. He preparado cinco formatos de entrada, comparado BM25, embeddings y fusión por rangos, conectado OpenAI y Gemini y construido notebook, consola y aplicación Streamlit. He comprobado 50 pruebas de código. Mi test reservado contiene veinte preguntas, ejecutadas después de congelar código y rúbrica: registro 24 llamadas, recupero todas las páginas de referencia en 15 de 16 preguntas respondibles y obtengo abstención en las cuatro no respondibles.
 
 Mi revisión asistida de criterios considera cumplidos 17 de los veinte casos. No interpreto ese recuento como exactitud contractual universal: conservo una condición omitida, una ambigüedad de sujeto y una comparación incompleta por recuperación. Mantengo pendiente mi revisión personal y el contraste exhaustivo de todas las afirmaciones accesorias. Presento un prototipo evaluado y sus límites, sin afirmar un despliegue productivo, equivalencia entre todos los productos o asesoramiento contractual individual.
 
@@ -123,6 +123,18 @@ Esta validación comprueba forma y correspondencia de identificadores, no si la 
 
 Activo el fallback solo ante timeout, conexión, HTTP 429 o 5xx. No cambio de proveedor para esconder credenciales erróneas, HTTP 400/401/403, JSON inválido o una abstención válida. He comprobado llamadas reales a ambos proveedores y simulado el cambio por 503 en las pruebas; no afirmo haber medido una caída real durante mi test reservado.
 
+### Cómo separo mi interfaz, recuperación y proveedores
+
+Construyo la interfaz en Python con Streamlit: recojo la pregunta en un formulario, conservo el resultado en el estado de sesión y presento tarjetas por producto con sus referencias desplegables. Utilizo un tema claro de contraste legible. Mi búsqueda BM25 se ejecuta en el servidor sobre JSONL locales; no envío todo el corpus al modelo ni hago una búsqueda web durante la consulta. La rama experimental de embeddings E5 y Qdrant no forma parte de esta ruta sencilla.
+
+![Represento mi arquitectura de interfaz, recuperación y generación. Elaboro este esquema a partir del código; conservo su flujo Mermaid editable en arquitectura_proveedores.mmd. No es una captura de ejecución.](figures/arquitectura_proveedores.png)
+
+Cuando recupero evidencias envío a OpenAI la pregunta acotada al producto, instrucciones y hasta cinco evidencias identificadas. Configuro gpt-6-luna como modelo habitual; la elección de Sol es manual. Si detecto un fallo transitorio y tengo Gemini configurado, intento gemini-3.5-flash-lite con las mismas evidencias. No consulto simultáneamente ambos para votar una respuesta. Si Gemini falla, informo de la incidencia: no la disfrazo de abstención documental. Una abstención válida no activa la alternativa. La validación JSON y de citas no certifica que una afirmación sea verdadera.
+
+### Cómo preparo mi publicación
+
+Mis capturas de las secciones 13 y 14 documentan Streamlit local: una respuesta con fuente y una abstención. No las presento como evidencia de una URL pública. Preparo un envoltorio cloud_app.py y un transporte verificable del corpus evaluado. El paquete contiene texto público extraído, queda fuera de GitHub y requiere alojamiento controlado. Mantengo claves y URL de acceso en Secrets de Streamlit Community Cloud. Explico los pasos y referencias oficiales en publicacion_streamlit.md. La publicación y comprobación remota siguen pendientes; no cambio la versión de recuperación o generación congelada para mejorar resultados del test.
+
 ## 9. Cómo separo desarrollo, diagnóstico y test
 
 En desarrollo conozco las cláusulas y reutilizo preguntas para estudiar fallos. Conservo una primera evaluación completa de veinte consultas: respondo 14 de 17 respondibles, me abstengo en las tres no respondibles y recupero todas las páginas de referencia en 13 de 17. No convierto veinte JSON válidos en veinte respuestas correctas.
@@ -162,7 +174,7 @@ La revisión asistida de criterios no certifica todas las afirmaciones accesoria
 
 ## 12. Cómo compruebo reproducción y portabilidad
 
-He ejecutado 46 pruebas de código en Python 3.12.16 con Streamlit 1.67.0. Incluyo filtros, normalización, fragmentación, metadatos, selección de productos, validación de JSON y citas, abstención y fallos simulados. Las pruebas no consumen cuota API y no sustituyen las llamadas reales ni la revisión semántica.
+He ejecutado 50 pruebas de código en Python 3.12.16 con Streamlit 1.67.0. Añado cuatro pruebas del transporte del corpus a mis 46 comprobaciones anteriores. Incluyo filtros, normalización, fragmentación, metadatos, selección de productos, validación de JSON y citas, abstención y fallos simulados. Las pruebas no consumen cuota API y no sustituyen las llamadas reales ni la revisión semántica.
 
 En una copia aislada reconstruyo el corpus: seis PDF se redescargan y coinciden con sus hashes. El enlace corporativo de MAPFRE devuelve HTTP 403; verifico la copia pública histórica conservada, sin afirmar una descarga nueva. Con Poppler 26.10.0 obtengo los mismos hashes de páginas y fragmentos del test y ejecuto las trece celdas del notebook sin API ni reconstrucción vectorial.
 
@@ -444,6 +456,10 @@ Identifico las fuentes públicas exactas en mi catálogo y manifiesto. Mantengo 
 [Streamlit y documentación de la biblioteca](https://docs.streamlit.io/)
 
 [Mi primer TFM, previsión y escenarios para 2027](https://github.com/AraceliFradejas/prevision-auto-espana-2027)
+
+[Streamlit Community Cloud: despliegue, configuración y URL](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+
+[Streamlit Community Cloud: gestión de secretos](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management)
 
 ## Anexo C. Cómo identifico mi implementación
 

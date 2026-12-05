@@ -278,3 +278,7 @@ I connect this work with [my 2027 vehicle-market forecast](https://github.com/Ar
 [GitHub](https://github.com/AraceliFradejas) · [LinkedIn](https://www.linkedin.com/in/araceli-fradejas-munoz-transformaciondigital/) · [X](https://x.com/AraceliFradejas) · [Medium](https://medium.com/@araceli.fradejas) · [YouTube](https://www.youtube.com/@aracelifradejasmunoz2758)
 
 *Araceli Fradejas Muñoz · Personal academic project · BIG school · 2026*
+
+### Cómo explico y preparo mi demo pública
+
+Documento mi [arquitectura con Mermaid](docs/arquitectura_rag.md), incluidas las condiciones exactas de la alternativa OpenAI/Gemini. Conservo capturas reales de respuesta y abstención en las secciones 13 y 14 de mi memoria. Preparo el [despliegue en Streamlit Community Cloud](docs/publicacion_streamlit.md) con corpus verificado y secretos fuera de GitHub; la publicación remota sigue pendiente.

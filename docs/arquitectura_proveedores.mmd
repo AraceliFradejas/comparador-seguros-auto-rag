@@ -1,0 +1,17 @@
+flowchart TD
+  U[Escribo mi pregunta en Streamlit] --> P[Identifico productos por alias]
+  P --> B[Recupero localmente con BM25 y equilibro páginas]
+  C[Corpus público versionado: páginas y fragmentos] --> B
+  B --> E{¿Tengo evidencias?}
+  E -->|No| A[Me abstengo localmente sin API]
+  E -->|Sí| O[Envío pregunta e instrucciones y hasta cinco evidencias a OpenAI]
+  O --> T{¿Timeout, conexión, HTTP 429 o 5xx?}
+  T -->|Sí, y Gemini configurado| G[Intento Gemini con las mismas evidencias]
+  T -->|Sí, sin alternativa| X[Muestro incidencia técnica]
+  T -->|No| V[Compruebo respuesta completa, JSON y citas E1 a E5]
+  G --> V
+  G -->|Fallo técnico| X
+  V -->|Inválida o error no transitorio| X
+  V -->|Válida| R[Muestro respuesta o abstención y fuentes citadas]
+  A --> R
+  R --> H[Reviso el respaldo contractual de las afirmaciones]

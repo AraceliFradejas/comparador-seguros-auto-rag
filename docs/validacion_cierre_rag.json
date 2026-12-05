@@ -3,15 +3,15 @@
   "fecha": "2026-12-05",
   "memoria": {
     "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx",
-    "sha256": "926a6970ded7b43392ad5c5aecbbbb2d994bbfd745481e53bb87f28b406d4824",
-    "paginas_renderizadas_e_inspeccionadas": 17,
-    "hipervinculos_externos": 17,
-    "imagenes_con_texto_alternativo": 5,
+    "sha256": "d6718024a6bf4099913d43032ee1ab9a647781a08dd108873baa67e99ca89100",
+    "paginas_renderizadas_e_inspeccionadas": 18,
+    "hipervinculos_externos": 19,
+    "imagenes_con_texto_alternativo": 6,
     "fuente_markdown": "memoria_comparador_rag.md",
     "generador": "src/generar_memoria.py",
     "plantilla": "Adapto el estilo y generador de mi primer TFM, sin depender de su repositorio para componer este documento."
   },
-  "pruebas_codigo": 46,
+  "pruebas_codigo": 50,
   "notebook_local": {
     "celdas_codigo": 13,
     "errores": 0,
@@ -20,5 +20,13 @@
   },
   "colab": "Trece celdas completadas; cargo MAPFRE público histórico verificado ante HTTP 403. La extracción remota de 812 fragmentos no es idéntica al corpus del test local de 811. Registro evidencia y método en docs/evidencias/cierre_2026_12_05/manifest.json.",
   "identidad_codigo_casos_corpus_test": "Compruebo los ocho hashes del registro después de componer la memoria: todos coinciden. No modifico el sistema con las salidas del test.",
-  "pendiente": "Revisión personal de la autora, contraste exhaustivo de afirmaciones accesorias y una instalación completamente nueva con reconstrucción de las dependencias vectoriales en este cierre. No afirmo entrega al campus o despliegue público."
+  "pendiente": "Revisión personal de la autora, contraste exhaustivo de afirmaciones accesorias y una instalación completamente nueva con reconstrucción de las dependencias vectoriales en este cierre. No afirmo entrega al campus o despliegue público.",
+  "preparacion_cloud": {
+    "publicada": false,
+    "restauracion_paquete_real_verificada": true,
+    "interfaz_con_corpus_verificado": true,
+    "mensaje_sin_secrets_comprobado": true,
+    "llamadas_API_en_esta_ampliacion": 0,
+    "pendiente": "Alojamiento controlado del paquete, Secrets y despliegue y comprobación remota en la cuenta de Streamlit."
+  }
 }

@@ -21,3 +21,6 @@ results/
 /docs/primeros_resultados.md
 /docs/cierre_proyecto1.md
 /docs/Memoria_defensa_Araceli_Proyecto1_ENEB.docx
+
+# No publico mis secretos de Streamlit.
+.streamlit/secrets.toml
