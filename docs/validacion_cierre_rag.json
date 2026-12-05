@@ -3,15 +3,15 @@
   "fecha": "2026-12-05",
   "memoria": {
     "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx",
-    "sha256": "d6718024a6bf4099913d43032ee1ab9a647781a08dd108873baa67e99ca89100",
-    "paginas_renderizadas_e_inspeccionadas": 18,
-    "hipervinculos_externos": 19,
-    "imagenes_con_texto_alternativo": 6,
+    "sha256": "56ca314497c74537cdbbf152ddb7455b8e4dd22ff9a2f041dd77e98fbdb4b07d",
+    "paginas_renderizadas_e_inspeccionadas": 33,
+    "hipervinculos_externos": 21,
+    "imagenes_con_texto_alternativo": 28,
     "fuente_markdown": "memoria_comparador_rag.md",
     "generador": "src/generar_memoria.py",
     "plantilla": "Adapto el estilo y generador de mi primer TFM, sin depender de su repositorio para componer este documento."
   },
-  "pruebas_codigo": 50,
+  "pruebas_codigo": 53,
   "notebook_local": {
     "celdas_codigo": 13,
     "errores": 0,
@@ -20,13 +20,23 @@
   },
   "colab": "Trece celdas completadas; cargo MAPFRE público histórico verificado ante HTTP 403. La extracción remota de 812 fragmentos no es idéntica al corpus del test local de 811. Registro evidencia y método en docs/evidencias/cierre_2026_12_05/manifest.json.",
   "identidad_codigo_casos_corpus_test": "Compruebo los ocho hashes del registro después de componer la memoria: todos coinciden. No modifico el sistema con las salidas del test.",
-  "pendiente": "Revisión personal de la autora, contraste exhaustivo de afirmaciones accesorias y una instalación completamente nueva con reconstrucción de las dependencias vectoriales en este cierre. No afirmo entrega al campus o despliegue público.",
+  "pendiente": "Revisión personal de la autora, contraste exhaustivo de afirmaciones accesorias, correcciones de recuperación y generación diagnosticadas y una instalación completamente nueva con reconstrucción de dependencias vectoriales. No afirmo entrega al campus.",
   "preparacion_cloud": {
-    "publicada": false,
+    "publicada": true,
     "restauracion_paquete_real_verificada": true,
     "interfaz_con_corpus_verificado": true,
     "mensaje_sin_secrets_comprobado": true,
-    "llamadas_API_en_esta_ampliacion": 0,
-    "pendiente": "Alojamiento controlado del paquete, Secrets y despliegue y comprobación remota en la cuenta de Streamlit."
+    "pendiente": "No provoco una caída real de OpenAI en Cloud para forzar Gemini; mantengo los límites funcionales detectados en el caso de asistencia.",
+    "url": "https://comparador-seguros-auto-araceli.streamlit.app",
+    "corpus_cifrado": "Fernet, cryptography 47.0.0, verificado por hashes",
+    "acceso_sin_sesion": true,
+    "respuesta_y_abstencion_remotas": true
+  },
+  "demostracion_asistencia_km": {
+    "pregunta_posterior_al_test": true,
+    "productos": 6,
+    "paginas_originales_renderizadas_y_revisadas": 13,
+    "errores_conservados": "Dos abstenciones por recuperación, un error semántico de MAPFRE y respuestas incompletas; no atribuyo nuevas métricas finales a esta demostración.",
+    "manifest": "evidencias/asistencia_km_2026_12_05/manifest.json"
   }
 }

@@ -1,0 +1,521 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-05",
+  "url": "https://comparador-seguros-auto-araceli.streamlit.app",
+  "commit_desplegado": "73f97df",
+  "pregunta": "¿Desde qué kilómetro tengo cobertura de asistencia en viaje? Distingue la asistencia al vehículo y a las personas e indica los requisitos o límites que figuren en el condicionado.",
+  "tipo": "Demostración diagnóstica posterior al test reservado, solicitada durante la publicación; no incorporo sus respuestas al test original ni recalculo sus métricas.",
+  "metodo": "Capturo la aplicación remota real en Safari. Reproduzco localmente solo la selección de páginas, sin llamadas API adicionales, y comparo con trece páginas originales verificadas por SHA-256. Mi revisión es asistida, no externa ni ciega.",
+  "mapfre": "Utilizo la copia pública histórica verificada del corpus ante el bloqueo de descarga 403 ya documentado. No afirmo haber descargado hoy un PDF nuevo.",
+  "casos": [
+    {
+      "producto": "Mutua Madrileña · Todo Riesgo",
+      "estado": "Respuesta incompleta",
+      "document_id": "mutua_todo_riesgo",
+      "pages": [
+        5,
+        18
+      ],
+      "capturas": [
+        "01_mutua_streamlit.png"
+      ],
+      "observado": "Obtengo kilómetro cero para el vehículo, pero no el umbral personal por incidencia del vehículo.",
+      "contraste": "Compruebo kilómetro cero para el coche en el resumen de la página PDF 5. En la página PDF 18 localizo más de 25 km del domicilio, o 10 km en islas, para los servicios a ocupantes por robo, avería o accidente que allí se delimitan. No extiendo esa condición a cualquier asistencia médica o a toda garantía personal.",
+      "diagnostico": "Mi recuperación incluye las páginas 5 y 21, pero no la 18. El resumen no sustituye el desarrollo de cada prestación.",
+      "paginas_recuperadas": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 5
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 4
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 22
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 21
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 28
+        }
+      ],
+      "fuentes_revisadas": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 5,
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "reference": "2605TRI / MG4_007_2605",
+          "source_sha256": "481bbc404952944f8948f69ee8dfa28cbea69a254bc83d0199073703115adf89",
+          "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/mutua_todo_riesgo_p05.png",
+          "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+          "imagen_sha256": "f14676469372748e959514daa99af118817d46b778b0df5da17a2332d7d5b0f9",
+          "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/mutua_todo_riesgo_p05_detalle.png",
+          "detalle_sha256": "9bec7b16f0dad0240f4979af87067a283bec31e7974e1a8a92cc610f6ab870bd",
+          "recorte_pixeles_120dpi": [
+            55,
+            728,
+            1290,
+            205
+          ],
+          "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "reference": "2605TRI / MG4_007_2605",
+          "source_sha256": "481bbc404952944f8948f69ee8dfa28cbea69a254bc83d0199073703115adf89",
+          "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/mutua_todo_riesgo_p18.png",
+          "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+          "imagen_sha256": "c044cda0dd2f4527119155c2f9bb2f8cbb780035ba799aa99664cbe0ee426a06",
+          "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/mutua_todo_riesgo_p18_detalle.png",
+          "detalle_sha256": "81f2d67e1b11214b9865a7bad85160296ddab9644fa8a4f5b25e8060317ba29d",
+          "recorte_pixeles_120dpi": [
+            50,
+            700,
+            640,
+            145
+          ],
+          "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+        }
+      ]
+    },
+    {
+      "producto": "MAPFRE · ME000Q",
+      "estado": "Error semántico",
+      "document_id": "mapfre_corporativo_0900ab44c391e066",
+      "pages": [
+        49
+      ],
+      "capturas": [
+        "02_mapfre_streamlit.png"
+      ],
+      "observado": "Mi respuesta atribuye kilómetro cero al apartado B del artículo 55; esa atribución no coincide con la fuente.",
+      "contraste": "En el artículo 51 de la página PDF 49, impresa 47, compruebo que los artículos 53 y 54 parten del domicilio habitual, kilómetro cero. El artículo 55 se devenga fuera de la población del domicilio habitual y a partir de 15 km. No existe en esa cláusula una excepción que sitúe su apartado B en kilómetro cero.",
+      "diagnostico": "Recupero la página 49 y aun así genero una excepción incorrecta. Distingo las definiciones de asegurado de la página 48 de las reglas territoriales de la 49: citar una página existente no certifica que respalde la frase.",
+      "paginas_recuperadas": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 49
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 15
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 48
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 56
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 42
+        }
+      ],
+      "fuentes_revisadas": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 49,
+          "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+          "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+          "source_sha256": "87b629e8d3a979863835dc39b49e94c37775b7537f0680ccc2e788a077a19416",
+          "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/mapfre_corporativo_0900ab44c391e066_p49.png",
+          "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+          "imagen_sha256": "693e1fb0c4cb046f821a44ecd0c6bb03544e90a7ea71e8e912d26360ecfb144f",
+          "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/mapfre_corporativo_0900ab44c391e066_p49_detalle.png",
+          "detalle_sha256": "53044d2092730010a1561fd1087ec0d502a34b9e22acc73e22923335aaadaff1",
+          "recorte_pixeles_120dpi": [
+            30,
+            40,
+            640,
+            208
+          ],
+          "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+        }
+      ]
+    },
+    {
+      "producto": "Allianz · Auto",
+      "estado": "Abstención por recuperación",
+      "document_id": "allianz_auto",
+      "pages": [
+        9,
+        21
+      ],
+      "capturas": [
+        "03_allianz_streamlit_abstencion.png"
+      ],
+      "observado": "Me abstengo porque las cinco páginas recuperadas no contienen los umbrales solicitados.",
+      "contraste": "En la página PDF 9 compruebo asistencia al vehículo desde km 0 ante avería o accidente. En la página 21 localizo para personas la causa producida más allá de 25 km, o 15 km en las Islas, del domicilio habitual en España; la asistencia sanitaria únicamente se aplica en el extranjero. La asistencia en carretera figura como ampliable u opcional.",
+      "diagnostico": "Mi búsqueda devuelve las páginas 20, 15, 4, 5 y 12, no la 9 ni la 21. La cláusula existe en el corpus: la abstención no equivale a ausencia de cobertura.",
+      "paginas_recuperadas": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 20
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 15
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 4
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 5
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 12
+        }
+      ],
+      "fuentes_revisadas": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 9,
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "reference": "No localizada",
+          "source_sha256": "33f5bada39a377655ef720701c2011bda7d31f8ea58654a5bc56b7acc8e0531f",
+          "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/allianz_auto_p09.png",
+          "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+          "imagen_sha256": "309f46a7cc31f9d7e97baba9873b92b58d869eed1400596b2c5b8e029da81417",
+          "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/allianz_auto_p09_detalle.png",
+          "detalle_sha256": "ad1fb9a05271d6beac8b36989da1bde8056d6a08b78322be4cd4f959e30e2ed7",
+          "recorte_pixeles_120dpi": [
+            55,
+            850,
+            885,
+            425
+          ],
+          "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 21,
+          "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+          "reference": "No localizada",
+          "source_sha256": "33f5bada39a377655ef720701c2011bda7d31f8ea58654a5bc56b7acc8e0531f",
+          "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/allianz_auto_p21.png",
+          "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+          "imagen_sha256": "dace4c997296bab989544ddecd94c97e86b9716f773852c833ae2879ef77c03f",
+          "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/allianz_auto_p21_detalle.png",
+          "detalle_sha256": "a4cc542d8bfd47ef74a343143b86528073b42317215db593d67480b638ff6559",
+          "recorte_pixeles_120dpi": [
+            55,
+            25,
+            885,
+            430
+          ],
+          "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+        }
+      ]
+    },
+    {
+      "producto": "Direct (AXA) · Mi Coche",
+      "estado": "Respuesta incompleta",
+      "document_id": "axa_direct_mi_coche",
+      "pages": [
+        26,
+        28,
+        30,
+        32
+      ],
+      "capturas": [
+        "04_direct_streamlit.png",
+        "04_direct_streamlit_fuentes.png"
+      ],
+      "observado": "Describo kilómetro cero y distingo Estándar y Completa, pero omito distancias específicas de servicios a ocupantes.",
+      "contraste": "En las páginas PDF 26 y 30 compruebo el inicio desde el domicilio habitual, kilómetro cero, para las modalidades Estándar y Completa en España y Andorra. En las páginas 28 y 32, para traslado de ocupantes por robo, localizo el requisito de más de 15 km del domicilio. En Completa, la opción de hotel allí descrita requiere más de 100 km. No convierto el límite general en ausencia de requisitos para todas las prestaciones personales.",
+      "diagnostico": "Recupero 30, 26, 27, 34 y 6; no recupero 28 ni 32. Mi frase de que no hay otro kilometraje en la documentación aportada describe contexto incompleto, no el contrato completo.",
+      "paginas_recuperadas": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 30
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 26
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 27
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 34
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 6
+        }
+      ],
+      "fuentes_revisadas": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 26,
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "reference": "V02/Marzo/2021",
+          "source_sha256": "c1a733f08c2c2edc1452e95efc0a8c0d71c46f383d71b43283c2f05ad36ae9d8",
+          "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p26.png",
+          "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+          "imagen_sha256": "9637ed48f8a4664eee7b53ad796a6a84ab5cd534f49f209a862cc711c1676300",
+          "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p26_detalle.png",
+          "detalle_sha256": "ab1cf65236a5a5352a16cd8762c7aecec106f5c93a679dc45adc540d0555a83b",
+          "recorte_pixeles_120dpi": [
+            225,
+            1030,
+            690,
+            225
+          ],
+          "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 28,
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "reference": "V02/Marzo/2021",
+          "source_sha256": "c1a733f08c2c2edc1452e95efc0a8c0d71c46f383d71b43283c2f05ad36ae9d8",
+          "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p28.png",
+          "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+          "imagen_sha256": "f9a5be65f5cecd3be7f783eeae019d4d8d9bafd3018a4c03e9ca4d324a41456a",
+          "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p28_detalle.png",
+          "detalle_sha256": "2e4ad777094f1fdbe19f09dcafa530a87ca1b0177b99d0b512cc7f362d1f77ed",
+          "recorte_pixeles_120dpi": [
+            225,
+            295,
+            690,
+            145
+          ],
+          "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 30,
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "reference": "V02/Marzo/2021",
+          "source_sha256": "c1a733f08c2c2edc1452e95efc0a8c0d71c46f383d71b43283c2f05ad36ae9d8",
+          "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p30.png",
+          "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+          "imagen_sha256": "65fba306dd48a1b8390a55a061dd3fdb6e613f14c6cda282547d0381daa073dc",
+          "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p30_detalle.png",
+          "detalle_sha256": "ce5836464733018bce0d6e55b21cba32efecddd2225b31c0d9f71f4fcd4cd65a",
+          "recorte_pixeles_120dpi": [
+            225,
+            430,
+            690,
+            225
+          ],
+          "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+          "reference": "V02/Marzo/2021",
+          "source_sha256": "c1a733f08c2c2edc1452e95efc0a8c0d71c46f383d71b43283c2f05ad36ae9d8",
+          "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p32.png",
+          "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+          "imagen_sha256": "95e042dde909d69beb80387dcc57bb42a4b33b62f3aa70bc3bdc8078f32345ef",
+          "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p32_detalle.png",
+          "detalle_sha256": "db45d22338f509a23f5afe19b5987a1db7d2b792da309d3b653cfeb41c88aa68",
+          "recorte_pixeles_120dpi": [
+            225,
+            212,
+            690,
+            222
+          ],
+          "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+        }
+      ]
+    },
+    {
+      "producto": "Génesis (Generali) · Auto",
+      "estado": "Abstención por recuperación",
+      "document_id": "generali_genesis_auto_enero2026",
+      "pages": [
+        21
+      ],
+      "capturas": [
+        "05_genesis_y_linea_directa_streamlit.png"
+      ],
+      "observado": "Me abstengo al no recuperar el contenido del artículo 9.",
+      "contraste": "En la página PDF 21 compruebo desde km 0 para vehículos en España, Europa y países ribereños del Mediterráneo. Para personas se indica todo el mundo desde km 0, con gastos médicos únicamente en el extranjero. Mantengo las definiciones de asegurado y las prestaciones enumeradas, sin confirmar contratación individual.",
+      "diagnostico": "Recupero 4, 5, 16, 20 y 17; la página 21 existe, pero no llega al generador.",
+      "paginas_recuperadas": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 4
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 5
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 16
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 20
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 17
+        }
+      ],
+      "fuentes_revisadas": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 21,
+          "source_url": "https://www.genesis.es/media/9601/download",
+          "reference": "GEYX0126/GEN / GEN52061 01/2026",
+          "source_sha256": "b848f10f3158b75e9d017f9bc648e0936454e389e05a98b23dd40fe52ef229c7",
+          "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/generali_genesis_auto_enero2026_p21.png",
+          "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+          "imagen_sha256": "5e395cfc97a7d44ec0caebb2bb48e68606fa46debb1f098b66fdf79788fc0c8e",
+          "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/generali_genesis_auto_enero2026_p21_detalle.png",
+          "detalle_sha256": "d93fb729b6a022638f9ce799d37cdf79aa4e8d20eb22171eb891e9cb7c8a8a47",
+          "recorte_pixeles_120dpi": [
+            85,
+            390,
+            830,
+            180
+          ],
+          "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+        }
+      ]
+    },
+    {
+      "producto": "Línea Directa · Generales y complementarias",
+      "estado": "Respuesta incompleta",
+      "document_id": "linea_directa_complementarias",
+      "pages": [
+        4,
+        6,
+        7
+      ],
+      "capturas": [
+        "05_genesis_y_linea_directa_streamlit.png"
+      ],
+      "observado": "Respondo desde km 0 para el vehículo y reconozco que no puedo determinar el umbral para personas con las páginas recuperadas.",
+      "contraste": "Compruebo km 0 para el vehículo en la página PDF 4, impresa 6, salvo reglas expresas de prestaciones concretas. En las páginas PDF 6 y 7, impresas 8 y 9, la asistencia a personas comienza a una distancia de 25 km del domicilio habitual del tomador residente en la Península, y de 10 km si reside en Baleares o Canarias. Conservo la advertencia de contratación expresa de coberturas opcionales.",
+      "diagnostico": "Recupero la página 4 de complementarias y su índice, pero no las páginas 6 y 7. El alcance por producto no garantiza recuperar todas las condiciones relacionadas.",
+      "paginas_recuperadas": [
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 21
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 3
+        },
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 23
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4
+        },
+        {
+          "document_id": "linea_directa_generales",
+          "page_pdf": 20
+        }
+      ],
+      "fuentes_revisadas": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "reference": "012 / Marzo2025",
+          "source_sha256": "e4d3a7d3922641bd44ac17f3abb1ac33b2f38c8e80956f90abacb735826f31fe",
+          "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p04.png",
+          "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+          "imagen_sha256": "3bed26fec123ec3f96d1f355fd2d79ea36dbd3328f70c45438e755c3ec3a4966",
+          "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p04_detalle.png",
+          "detalle_sha256": "208f807959920eb4db562130b84d8341e20700a92739ba1707d294611e7cb766",
+          "recorte_pixeles_120dpi": [
+            85,
+            95,
+            580,
+            600
+          ],
+          "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 6,
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "reference": "012 / Marzo2025",
+          "source_sha256": "e4d3a7d3922641bd44ac17f3abb1ac33b2f38c8e80956f90abacb735826f31fe",
+          "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p06.png",
+          "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+          "imagen_sha256": "eb72db7f7071267d9d547829b6375099cb98219b89aba9f3a719bfd4ddaaa729",
+          "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p06_detalle.png",
+          "detalle_sha256": "0f5d967b974d1966ff272d6aa8293864e7f1b6e1c26cdc52c7b1a2753930f676",
+          "recorte_pixeles_120dpi": [
+            380,
+            620,
+            285,
+            325
+          ],
+          "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 7,
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "reference": "012 / Marzo2025",
+          "source_sha256": "e4d3a7d3922641bd44ac17f3abb1ac33b2f38c8e80956f90abacb735826f31fe",
+          "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p07.png",
+          "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+          "imagen_sha256": "8f9ad9927c3e143a8bd24ee6a6867647ecab358067c7b9bf872d8e25d09014ee",
+          "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p07_detalle.png",
+          "detalle_sha256": "1579f45755d470f9828e7e14cdcdea3e60ffb67521c064f592ebad615e0087cb",
+          "recorte_pixeles_120dpi": [
+            85,
+            95,
+            290,
+            68
+          ],
+          "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+        }
+      ]
+    }
+  ],
+  "capturas": [
+    {
+      "archivo": "01_mutua_streamlit.png",
+      "sha256": "fa54a42ce8a67ae441dc08459f8cc4e8b96139322517ea2bb262335633444b8b"
+    },
+    {
+      "archivo": "02_mapfre_streamlit.png",
+      "sha256": "29e65bd3d14c9969f436d0ac9eb3e26f3ec392feb8de83e2329ca6a260831a4b"
+    },
+    {
+      "archivo": "03_allianz_streamlit_abstencion.png",
+      "sha256": "f553c0708cfab4c9731495fa34ef2d30cf5599fa03f3a2c980ea3da6b5fe2e66"
+    },
+    {
+      "archivo": "04_direct_streamlit.png",
+      "sha256": "4604f0782c0d8a9f5c53a8b4893d504deda7d2345f1e292bea50c1c6501af4d3"
+    },
+    {
+      "archivo": "04_direct_streamlit_fuentes.png",
+      "sha256": "f7dbb275e780eb2fc08b43dcbb70ee062c98394b1207cc3a75e521e20eaa5c42"
+    },
+    {
+      "archivo": "05_genesis_y_linea_directa_streamlit.png",
+      "sha256": "7bb916283d56e5293f4bfc33a39e8806b3b7589b92e7e53913c814e908905d10"
+    }
+  ]
+}

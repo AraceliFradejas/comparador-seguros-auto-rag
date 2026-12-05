@@ -78,6 +78,8 @@ def number(value, decimals=3):
 def picture(doc, path, caption):
     width, height = Image.open(path).size
     physical_width = min(6.9, 5.7 * width / height)
+    if path.name in ['linea_directa_complementarias_p06_detalle.png', 'linea_directa_complementarias_p07_detalle.png']:
+        physical_width = min(physical_width, 3.2)
     para = doc.add_paragraph()
     para.alignment = WD_ALIGN_PARAGRAPH.CENTER
     para.paragraph_format.keep_with_next = True
@@ -149,9 +151,9 @@ def build(output):
             doc.add_paragraph(line[2:],style='Title')
         elif line.startswith('## '):
             heading=doc.add_heading(line[3:],level=1)
-            if line.startswith("## Anexo B."): heading.paragraph_format.page_break_before=True
+            if line.startswith(("## Anexo B.", "## Anexo D.", "## 13.")): heading.paragraph_format.page_break_before=True
         elif line.startswith('### '):
-            doc.add_heading(line[4:],level=2)
+            heading=doc.add_heading(line[4:],level=2)
         elif line=='<!-- pagebreak -->':
             doc.add_page_break()
         elif line.startswith('!['):

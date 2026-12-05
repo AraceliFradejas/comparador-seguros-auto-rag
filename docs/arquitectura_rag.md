@@ -62,3 +62,19 @@ flowchart TD
 ```
 
 No uso las salidas del test para ajustar el sistema y seguir presentando esa misma ejecución como prueba final. Si decido corregirlo, necesitaré una nueva reserva antes de medir otra versión final.
+
+## Cómo preparo mi servidor público
+
+```mermaid
+flowchart TD
+  A[Leo mi repositorio main en Streamlit Cloud] --> B[Instalo Streamlit y cryptography]
+  C[Guardo clave de transporte y APIs en Secrets] --> D[Descifro el paquete Fernet en el servidor]
+  B --> D
+  D --> E[Verifico SHA-256 del ZIP y de los dos JSONL]
+  E -->|Correctos| F[Abro cloud_app.py y la interfaz existente]
+  E -->|Incorrectos| G[Detengo la demo sin exponer claves]
+  F --> H[Consulto el corpus local con BM25]
+  H --> I[Genero con OpenAI y alternativa Gemini según el flujo anterior]
+```
+
+He comprobado mi URL pública y acceso sin sesión el 5 de diciembre de 2026. Conservo el paquete en claro y su clave fuera de GitHub. Documento también las respuestas incompletas y abstenciones de mi comparación de kilometraje; publicar el prototipo no acredita exactitud universal.

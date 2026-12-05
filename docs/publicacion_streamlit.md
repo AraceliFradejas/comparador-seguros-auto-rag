@@ -1,6 +1,6 @@
 # Cómo preparo una URL pública para mi demostración
 
-Soy Araceli Fradejas Muñoz. Preparo el despliegue en Streamlit Community Cloud desde mi repositorio `AraceliFradejas/comparador-seguros-auto-rag`, rama `main`, archivo principal `cloud_app.py` y Python 3.12. No afirmo haber publicado todavía la aplicación ni haber reservado una URL.
+Soy Araceli Fradejas Muñoz. Preparo el despliegue en Streamlit Community Cloud desde mi repositorio `AraceliFradejas/comparador-seguros-auto-rag`, rama `main`, archivo principal `cloud_app.py` y Python 3.12. He publicado y comprobado mi aplicación el 5 de diciembre de 2026 en [mi URL pública](https://comparador-seguros-auto-araceli.streamlit.app). Registro capturas y alcance en `docs/evidencias/despliegue_2026_12_05/manifest.json`.
 
 ## Qué dejo preparado
 
@@ -17,9 +17,9 @@ Puedo reconstruir el transporte con `python src/cifrar_corpus.py` después de pr
 1. Accedo a Streamlit Community Cloud y conecto mi GitHub.
 2. Elijo Create app, mi repositorio, `main` y `cloud_app.py`.
 3. En Advanced settings selecciono Python 3.12 y copio como TOML los campos de `.streamlit/secrets.toml.example`, sustituyendo allí las claves de API y RAG_CORPUS_KEY reales. No copio mis secretos en GitHub ni en capturas.
-4. Solicito un subdominio disponible, por ejemplo `comparador-seguros-auto-araceli.streamlit.app`. Ese nombre es una propuesta, no una URL ya publicada.
+4. Solicito un subdominio disponible, por ejemplo `comparador-seguros-auto-araceli.streamlit.app`. He asignado y comprobado ese nombre para esta aplicación.
 5. Pulso Deploy. Compruebo una pregunta con fuente, una abstención y el comportamiento sin configuración. Verifico que las fuentes se abren y que los registros no exponen secretos.
-6. Anoto URL, fecha, commit y captura de la ejecución remota en mi memoria. Hasta entonces mis capturas actuales prueban la ejecución local.
+6. Anoto URL, fecha, commit y captura de la ejecución remota en mi memoria. Conservo las capturas locales originales y añado las remotas con su procedencia.
 
 Las claves del servidor pagan las consultas realizadas por los visitantes. Antes de compartir ampliamente fijo el presupuesto de mis proveedores y decido si mantengo la demo restringida a la evaluación. La ejecución local y el test no sustituyen la comprobación en Cloud.
 
@@ -35,6 +35,6 @@ Verifico SHA-256 del ZIP y de ambos archivos; rechazo nombres inesperados o dupl
 
 [Streamlit: secretos en Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management)
 
-Consulto estas referencias el 5 de diciembre de 2026. Distingo mi preparación local de la publicación y prueba remota pendientes.
+Consulto estas referencias el 5 de diciembre de 2026. Distingo mi preparación local del despliegue remoto comprobado y de las limitaciones funcionales que conservo en mi demo de asistencia en viaje.
 
 [Cryptography: Fernet, cifrado autenticado y gestión de su clave](https://cryptography.io/en/latest/fernet/)

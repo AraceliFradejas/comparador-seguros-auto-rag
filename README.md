@@ -25,7 +25,7 @@ He preparado [mi notebook guiado](notebooks/01_rag_guiado_y_demostracion.ipynb),
 
 He comprobado trece celdas de código localmente y en Colab. En remoto he necesitado cargar la copia pública verificada de MAPFRE ante HTTP 403. Poppler 24.02.0 genera 812 fragmentos frente a los 811 de mi evaluación local con Poppler 26.10.0; mi notebook muestra si coinciden sus hashes. No atribuyo las métricas históricas a un corpus diferente. Registro [mis evidencias y límites](docs/evidencias/cierre_2026_12_05/manifest.json).
 
-He añadido una **demo Streamlit local sencilla**: escribo una pregunta y consulto los productos por separado, con respuestas y fuentes por compañía. Al pulsar el botón genero consultas nuevas y consumo API; conservo ejemplos y evaluación en `demo_detallada.py`. La arranco con `python -m pip install -r requirements-demo.txt` y `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. Documento [el funcionamiento y los límites de mi demo](docs/demo_streamlit.md). No la he desplegado públicamente.
+He añadido una **demo Streamlit local sencilla**: escribo una pregunta y consulto los productos por separado, con respuestas y fuentes por compañía. Al pulsar el botón genero consultas nuevas y consumo API; conservo ejemplos y evaluación en `demo_detallada.py`. La arranco con `python -m pip install -r requirements-demo.txt` y `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. Documento [el funcionamiento y los límites de mi demo](docs/demo_streamlit.md). La he publicado y comprobado en [mi demo pública de Streamlit](https://comparador-seguros-auto-araceli.streamlit.app).
 
 ### Una historia personal
 
@@ -173,7 +173,7 @@ Conecto este trabajo con [mi previsión del mercado de autos para 2027](https://
 
 I provide a [guided executable notebook](notebooks/01_rag_guiado_y_demostracion.ipynb) with Spanish explanations and executable code. I leave shared cell outputs empty; I execute the notebook to display the actual registered results and live lexical retrieval. I run the existing project modules rather than duplicating their calculations. I document setup and verification in [my notebook guide](notebooks/README.md). I have completed the thirteen code cells locally and in Colab, after loading the verified historical public MAPFRE PDF because its download returned HTTP 403. Remote Poppler 24.02.0 produces 812 chunks versus 811 with local Poppler 26.10.0. I explicitly distinguish this demo corpus from the original evaluated corpus; I have not rebuilt all vector dependencies in a completely new environment during this closing check.
 
-I provide a simple local Streamlit demo: I ask one question and receive separate answers and sources for each available insurance product. Submitting calls the configured API. I retain the detailed recorded examples and evaluation in `demo_detallada.py`. I install `requirements-demo.txt` and run `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. I document my [demo usage and limitations](docs/demo_streamlit.md) in Spanish. I have not deployed the app publicly.
+I provide a simple local Streamlit demo: I ask one question and receive separate answers and sources for each available insurance product. Submitting calls the configured API. I retain the detailed recorded examples and evaluation in `demo_detallada.py`. I install `requirements-demo.txt` and run `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. I document my [demo usage and limitations](docs/demo_streamlit.md) in Spanish. I have deployed and checked my [public Streamlit demo](https://comparador-seguros-auto-araceli.streamlit.app).
 
 ### My project and personal motivation
 
@@ -281,4 +281,8 @@ I connect this work with [my 2027 vehicle-market forecast](https://github.com/Ar
 
 ### Cómo explico y preparo mi demo pública
 
-Documento mi [arquitectura con Mermaid](docs/arquitectura_rag.md), incluidas las condiciones exactas de la alternativa OpenAI/Gemini. Conservo capturas reales de respuesta y abstención en las secciones 13 y 14 de mi memoria. Preparo el [despliegue en Streamlit Community Cloud](docs/publicacion_streamlit.md) con corpus verificado y secretos fuera de GitHub; la publicación remota sigue pendiente.
+Documento mi [arquitectura con Mermaid](docs/arquitectura_rag.md), incluidas las condiciones exactas de la alternativa OpenAI/Gemini. Conservo capturas reales de respuesta y abstención en las secciones 13 y 14 de mi memoria. Preparo el [despliegue en Streamlit Community Cloud](docs/publicacion_streamlit.md) con corpus verificado y secretos fuera de GitHub; he comprobado la publicación remota y conservo sus evidencias.
+
+### Cómo contrasto una comparación completa de asistencia
+
+Ejecuto una pregunta sobre el kilometraje para los seis productos y conservo [resultados, capturas y cláusulas originales](docs/demostracion_asistencia_km.md). Documento omisiones, dos abstenciones por recuperación y un error semántico de MAPFRE. No presento esta demostración posterior como un nuevo test reservado ni modifico sus respuestas para ocultar fallos. Integro el contraste en el Anexo D de mi memoria.

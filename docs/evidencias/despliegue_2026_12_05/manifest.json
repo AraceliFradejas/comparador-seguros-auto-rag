@@ -1,0 +1,45 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-05",
+  "url": "https://comparador-seguros-auto-araceli.streamlit.app",
+  "rama": "main",
+  "commit_del_arranque_comprobado": "73f97df",
+  "python_observado_en_registro_cloud": "3.12.16",
+  "streamlit_observado": "1.67.0",
+  "pyarrow_observado_tras_ajuste_plataforma": "24.0.0",
+  "secretos": "Guardo claves de API y clave de transporte en Secrets; no las incluyo en este registro ni en capturas.",
+  "corpus": "Descifro el paquete y verifico SHA-256 de los dos JSONL evaluados. No descargo PDF al arrancar.",
+  "pruebas_remotas": [
+    "Obtengo una respuesta nueva de Allianz con evidencia E1, página PDF 10.",
+    "Abro el enlace citado y veo el PDF público de Allianz.",
+    "Obtengo abstención ante una prima anual individual desconocida.",
+    "Abro el formulario y obtengo otra respuesta en navegación privada, sin sesión iniciada en Streamlit.",
+    "Ejecuto después una pregunta sobre kilometraje para los seis productos; documento sus fallos en otro manifiesto."
+  ],
+  "envios_formulario_remotos": 4,
+  "tarjetas_generadas": 9,
+  "alcance_conteo": "Tres envíos de un producto y un envío de seis productos. No equiparo tarjetas a intentos API, que podrían incluir fallback; no publico tokens remotos no registrados.",
+  "fallback_remoto_forzado": false,
+  "capturas": [
+    {
+      "archivo": "streamlit_cloud_abstencion.png",
+      "sha256": "7802987023d53b64005f321ae09a0e0e9f948921c7168d5da9ab23193bb0d78e"
+    },
+    {
+      "archivo": "streamlit_cloud_abstencion_detalle.png",
+      "sha256": "209a794036027083f4adcb6fef1c57cdb358b25f9792cdc10b519b9a9867a11e"
+    },
+    {
+      "archivo": "streamlit_cloud_acceso_sin_sesion.png",
+      "sha256": "51036df60328b50bc086e3777e702f01ee6f117f7655672274e676640205cb9d"
+    },
+    {
+      "archivo": "streamlit_cloud_respuesta_fuente.png",
+      "sha256": "5a99870997ca156b37250b0bc5f331af1192c3f62ee19a6b99a935209c2d788c"
+    },
+    {
+      "archivo": "streamlit_cloud_visitante_fuente.png",
+      "sha256": "f030bb33ef0a4116615454a776a1636164f45a2de00f822bb0660418f7858d10"
+    }
+  ]
+}

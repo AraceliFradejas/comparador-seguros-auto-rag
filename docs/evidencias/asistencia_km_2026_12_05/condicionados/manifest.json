@@ -1,0 +1,249 @@
+[
+  {
+    "document_id": "mutua_todo_riesgo",
+    "page_pdf": 5,
+    "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+    "reference": "2605TRI / MG4_007_2605",
+    "source_sha256": "481bbc404952944f8948f69ee8dfa28cbea69a254bc83d0199073703115adf89",
+    "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/mutua_todo_riesgo_p05.png",
+    "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+    "imagen_sha256": "f14676469372748e959514daa99af118817d46b778b0df5da17a2332d7d5b0f9",
+    "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/mutua_todo_riesgo_p05_detalle.png",
+    "detalle_sha256": "9bec7b16f0dad0240f4979af87067a283bec31e7974e1a8a92cc610f6ab870bd",
+    "recorte_pixeles_120dpi": [
+      55,
+      728,
+      1290,
+      205
+    ],
+    "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+  },
+  {
+    "document_id": "mutua_todo_riesgo",
+    "page_pdf": 18,
+    "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+    "reference": "2605TRI / MG4_007_2605",
+    "source_sha256": "481bbc404952944f8948f69ee8dfa28cbea69a254bc83d0199073703115adf89",
+    "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/mutua_todo_riesgo_p18.png",
+    "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+    "imagen_sha256": "c044cda0dd2f4527119155c2f9bb2f8cbb780035ba799aa99664cbe0ee426a06",
+    "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/mutua_todo_riesgo_p18_detalle.png",
+    "detalle_sha256": "81f2d67e1b11214b9865a7bad85160296ddab9644fa8a4f5b25e8060317ba29d",
+    "recorte_pixeles_120dpi": [
+      50,
+      700,
+      640,
+      145
+    ],
+    "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+  },
+  {
+    "document_id": "mapfre_corporativo_0900ab44c391e066",
+    "page_pdf": 49,
+    "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+    "reference": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+    "source_sha256": "87b629e8d3a979863835dc39b49e94c37775b7537f0680ccc2e788a077a19416",
+    "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/mapfre_corporativo_0900ab44c391e066_p49.png",
+    "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+    "imagen_sha256": "693e1fb0c4cb046f821a44ecd0c6bb03544e90a7ea71e8e912d26360ecfb144f",
+    "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/mapfre_corporativo_0900ab44c391e066_p49_detalle.png",
+    "detalle_sha256": "53044d2092730010a1561fd1087ec0d502a34b9e22acc73e22923335aaadaff1",
+    "recorte_pixeles_120dpi": [
+      30,
+      40,
+      640,
+      208
+    ],
+    "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+  },
+  {
+    "document_id": "allianz_auto",
+    "page_pdf": 9,
+    "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+    "reference": "No localizada",
+    "source_sha256": "33f5bada39a377655ef720701c2011bda7d31f8ea58654a5bc56b7acc8e0531f",
+    "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/allianz_auto_p09.png",
+    "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+    "imagen_sha256": "309f46a7cc31f9d7e97baba9873b92b58d869eed1400596b2c5b8e029da81417",
+    "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/allianz_auto_p09_detalle.png",
+    "detalle_sha256": "ad1fb9a05271d6beac8b36989da1bde8056d6a08b78322be4cd4f959e30e2ed7",
+    "recorte_pixeles_120dpi": [
+      55,
+      850,
+      885,
+      425
+    ],
+    "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+  },
+  {
+    "document_id": "allianz_auto",
+    "page_pdf": 21,
+    "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+    "reference": "No localizada",
+    "source_sha256": "33f5bada39a377655ef720701c2011bda7d31f8ea58654a5bc56b7acc8e0531f",
+    "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/allianz_auto_p21.png",
+    "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+    "imagen_sha256": "dace4c997296bab989544ddecd94c97e86b9716f773852c833ae2879ef77c03f",
+    "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/allianz_auto_p21_detalle.png",
+    "detalle_sha256": "a4cc542d8bfd47ef74a343143b86528073b42317215db593d67480b638ff6559",
+    "recorte_pixeles_120dpi": [
+      55,
+      25,
+      885,
+      430
+    ],
+    "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+  },
+  {
+    "document_id": "axa_direct_mi_coche",
+    "page_pdf": 26,
+    "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+    "reference": "V02/Marzo/2021",
+    "source_sha256": "c1a733f08c2c2edc1452e95efc0a8c0d71c46f383d71b43283c2f05ad36ae9d8",
+    "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p26.png",
+    "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+    "imagen_sha256": "9637ed48f8a4664eee7b53ad796a6a84ab5cd534f49f209a862cc711c1676300",
+    "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p26_detalle.png",
+    "detalle_sha256": "ab1cf65236a5a5352a16cd8762c7aecec106f5c93a679dc45adc540d0555a83b",
+    "recorte_pixeles_120dpi": [
+      225,
+      1030,
+      690,
+      225
+    ],
+    "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+  },
+  {
+    "document_id": "axa_direct_mi_coche",
+    "page_pdf": 28,
+    "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+    "reference": "V02/Marzo/2021",
+    "source_sha256": "c1a733f08c2c2edc1452e95efc0a8c0d71c46f383d71b43283c2f05ad36ae9d8",
+    "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p28.png",
+    "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+    "imagen_sha256": "f9a5be65f5cecd3be7f783eeae019d4d8d9bafd3018a4c03e9ca4d324a41456a",
+    "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p28_detalle.png",
+    "detalle_sha256": "2e4ad777094f1fdbe19f09dcafa530a87ca1b0177b99d0b512cc7f362d1f77ed",
+    "recorte_pixeles_120dpi": [
+      225,
+      295,
+      690,
+      145
+    ],
+    "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+  },
+  {
+    "document_id": "axa_direct_mi_coche",
+    "page_pdf": 30,
+    "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+    "reference": "V02/Marzo/2021",
+    "source_sha256": "c1a733f08c2c2edc1452e95efc0a8c0d71c46f383d71b43283c2f05ad36ae9d8",
+    "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p30.png",
+    "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+    "imagen_sha256": "65fba306dd48a1b8390a55a061dd3fdb6e613f14c6cda282547d0381daa073dc",
+    "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p30_detalle.png",
+    "detalle_sha256": "ce5836464733018bce0d6e55b21cba32efecddd2225b31c0d9f71f4fcd4cd65a",
+    "recorte_pixeles_120dpi": [
+      225,
+      430,
+      690,
+      225
+    ],
+    "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+  },
+  {
+    "document_id": "axa_direct_mi_coche",
+    "page_pdf": 32,
+    "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+    "reference": "V02/Marzo/2021",
+    "source_sha256": "c1a733f08c2c2edc1452e95efc0a8c0d71c46f383d71b43283c2f05ad36ae9d8",
+    "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p32.png",
+    "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+    "imagen_sha256": "95e042dde909d69beb80387dcc57bb42a4b33b62f3aa70bc3bdc8078f32345ef",
+    "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p32_detalle.png",
+    "detalle_sha256": "db45d22338f509a23f5afe19b5987a1db7d2b792da309d3b653cfeb41c88aa68",
+    "recorte_pixeles_120dpi": [
+      225,
+      212,
+      690,
+      222
+    ],
+    "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+  },
+  {
+    "document_id": "generali_genesis_auto_enero2026",
+    "page_pdf": 21,
+    "source_url": "https://www.genesis.es/media/9601/download",
+    "reference": "GEYX0126/GEN / GEN52061 01/2026",
+    "source_sha256": "b848f10f3158b75e9d017f9bc648e0936454e389e05a98b23dd40fe52ef229c7",
+    "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/generali_genesis_auto_enero2026_p21.png",
+    "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+    "imagen_sha256": "5e395cfc97a7d44ec0caebb2bb48e68606fa46debb1f098b66fdf79788fc0c8e",
+    "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/generali_genesis_auto_enero2026_p21_detalle.png",
+    "detalle_sha256": "d93fb729b6a022638f9ce799d37cdf79aa4e8d20eb22171eb891e9cb7c8a8a47",
+    "recorte_pixeles_120dpi": [
+      85,
+      390,
+      830,
+      180
+    ],
+    "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+  },
+  {
+    "document_id": "linea_directa_complementarias",
+    "page_pdf": 4,
+    "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+    "reference": "012 / Marzo2025",
+    "source_sha256": "e4d3a7d3922641bd44ac17f3abb1ac33b2f38c8e80956f90abacb735826f31fe",
+    "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p04.png",
+    "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+    "imagen_sha256": "3bed26fec123ec3f96d1f355fd2d79ea36dbd3328f70c45438e755c3ec3a4966",
+    "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p04_detalle.png",
+    "detalle_sha256": "208f807959920eb4db562130b84d8341e20700a92739ba1707d294611e7cb766",
+    "recorte_pixeles_120dpi": [
+      85,
+      95,
+      580,
+      600
+    ],
+    "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+  },
+  {
+    "document_id": "linea_directa_complementarias",
+    "page_pdf": 6,
+    "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+    "reference": "012 / Marzo2025",
+    "source_sha256": "e4d3a7d3922641bd44ac17f3abb1ac33b2f38c8e80956f90abacb735826f31fe",
+    "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p06.png",
+    "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+    "imagen_sha256": "eb72db7f7071267d9d547829b6375099cb98219b89aba9f3a719bfd4ddaaa729",
+    "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p06_detalle.png",
+    "detalle_sha256": "0f5d967b974d1966ff272d6aa8293864e7f1b6e1c26cdc52c7b1a2753930f676",
+    "recorte_pixeles_120dpi": [
+      380,
+      620,
+      285,
+      325
+    ],
+    "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+  },
+  {
+    "document_id": "linea_directa_complementarias",
+    "page_pdf": 7,
+    "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+    "reference": "012 / Marzo2025",
+    "source_sha256": "e4d3a7d3922641bd44ac17f3abb1ac33b2f38c8e80956f90abacb735826f31fe",
+    "imagen": "docs/evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p07.png",
+    "metodo": "Renderizo la página PDF original con pdftoppm a 120 dpi, sin reescribir ni resaltar su contenido.",
+    "imagen_sha256": "8f9ad9927c3e143a8bd24ee6a6867647ecab358067c7b9bf872d8e25d09014ee",
+    "detalle": "docs/evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p07_detalle.png",
+    "detalle_sha256": "1579f45755d470f9828e7e14cdcdea3e60ffb67521c064f592ebad615e0087cb",
+    "recorte_pixeles_120dpi": [
+      85,
+      95,
+      290,
+      68
+    ],
+    "metodo_detalle": "Renderizo únicamente esta región de la página PDF mediante pdftoppm; no reescribo texto ni añado resaltados. Conservo además la página completa."
+  }
+]
