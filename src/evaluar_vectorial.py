@@ -42,6 +42,7 @@ def evaluate(model_path):
             'preguntas_sha256':sha(questions_path),'corpus_pdf_sha256':sha(ROOT/'data/processed/fragmentos.jsonl'),
             'limite':'Mido localización de páginas en 14 preguntas dirigidas, sin generación LLM ni test independiente. No mezclo el índice multiformato con esta comparación PDF.'}
     (ROOT/'docs/resultados_vectoriales_v1.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    (ROOT/'results').mkdir(parents=True,exist_ok=True)
     (ROOT/'results/comparacion_vectorial_v1.json').write_text(json.dumps(details,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(report,ensure_ascii=False,indent=2))
 

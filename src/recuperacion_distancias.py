@@ -44,7 +44,12 @@ def distance_pages(index, pages, question, document_ids, max_pages=12, max_words
     def add(key,reason):
         if key in normalized and key not in reasons:
             order.append(key);reasons[key]=reason
-    # Prioridad al ámbito y a la regla explícita; no dependo de su posición en un PDF.
+    # Conservo primero la prestación preguntada aunque su regla use «más próximo»
+    # o «menos recorrido» y no incluya la unidad km. Evito sustituirla por otra garantía.
+    specific=page_index.search(content_query(question),len(selected))
+    specific=[h for h in specific if 'indice' not in tokens(h['text'])[:12] and not re.search(r'\.{6,}',h['text'])]
+    for hit in specific[:3]: add((hit['document_id'],hit['page_pdf']),'consulta_especifica')
+    # Completo con ámbito, distancias y continuaciones sin fijar páginas por compañía.
     for key in seeds: add(key,'distancia_con_asistencia_u_ocupantes')
     # Conservo la continuación inmediata: una condición puede terminar en la página siguiente.
     for key in seeds: add((key[0],key[1]+1),'continuacion_de_regla')

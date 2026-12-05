@@ -1,0 +1,20 @@
+[
+  {
+    "id": "V208",
+    "split": "regresion_desarrollo_postreserva_v3",
+    "question": "En Mutua Todo Riesgo, si el conductor no puede continuar el viaje, ¿cómo influye la distancia del destino frente al domicilio en el traslado de asistencia y qué medios se contemplan?",
+    "sources": [
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 20
+      }
+    ],
+    "abstencion_esperada": false,
+    "criterios_requeridos": [
+      "Medios oportunos incluido conductor profesional cuando el conductor queda incapacitado por enfermedad, accidente, muerte u otra circunstancia.",
+      "Traslado del vehículo y ocupantes al domicilio declarado o al destino si está más próximo.",
+      "No inventa una cantidad fija de kilómetros."
+    ],
+    "tipo": "distancias_v2"
+  }
+]

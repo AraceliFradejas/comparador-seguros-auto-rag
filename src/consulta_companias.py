@@ -89,13 +89,15 @@ def answer_job(job,config,caller=generate):
                  'Esos datos no cambian el inicio general; no los incluyo por aparecer en páginas cercanas. '
                  'Conservo las excepciones expresas de los umbrales que sí describo. ')
         if not re.search(r'\b(?:desde|inicio|empieza|comienza)\b',' '.join(tokens(job['pregunta_acotada']))):
-            focused='Respondo a la distancia concreta preguntada con un máximo de seis afirmaciones breves y conservo sus condiciones. '
+            focused=('Respondo a la prestación y distancia concretas de la pregunta con un máximo de seis afirmaciones breves. '
+                     'No sustituyo esa prestación por otras garantías de traslado ni añado el ámbito general o las reglas de otras modalidades si no resuelven lo preguntado. '
+                     'Distingo proximidad al destino, coste del traslado y radio de remolque. Conservo medios, requisitos y condiciones de la prestación solicitada. ')
         review_question=(job['pregunta_acotada']+
             '\nReviso críticamente el siguiente borrador, que no es una fuente. Devuelvo la respuesta final corregida, con el mismo esquema y anclas literales. '+
             'Compruebo cada remisión a artículos, cada umbral y cada excepción frente a las evidencias originales. No confirmo una frase por el mero hecho de tener cita. '+
             'Si la regla dice artículos X e Y no añado otro apartado. Elimino afirmaciones no respaldadas y conservo todas las distancias relevantes para vehículo y personas. '+
             'Contrasto todos estos candidatos de distancia localizados en las fuentes: '+', '.join(sorted(required))+'. '+
-            'Explico los relevantes para iniciar la asistencia por vehículo y personas, incluyendo restricciones de traslado por robo, hotel y variantes insulares; separo los de otra prestación. '+
+            'Selecciono únicamente los umbrales de la prestación preguntada; separo los correspondientes a otras prestaciones. '+
             'No utilizo una regla de asistencia sanitaria urgente como si fuera el ámbito de toda asistencia a personas. '+
             focused+
             'No omito condiciones de modalidades diferentes. Si no puedo responder con respaldo suficiente, me abstengo. Borrador: '+json.dumps(draft['answer'],ensure_ascii=False))
