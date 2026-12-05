@@ -107,3 +107,18 @@ class BoundedRepairTests(unittest.TestCase):
             return {'answer':answer}
         result=answer_job(self.job(),{},caller=caller)
         self.assertEqual(len(calls),3);self.assertIn('reparacion_local',result['borrador']);self.assertIn('revision',result)
+
+class TypographyAndEllipsisTests(unittest.TestCase):
+    def test_distance_unit_can_be_inherited_in_parentheses(self):
+        self.assertEqual(distances('Asistencia a más de 25 km. (15 en las Islas).'),{'25','15'})
+        self.assertEqual(distances('Prestaciones del artículo 55 a partir de 15 km.'),{'15'})
+    def test_general_spanish_numbers_not_only_observed_thresholds(self):
+        self.assertEqual(distances('Desde cincuenta y dos kilómetros, hasta el kilómetro setenta.'),{'52','70'})
+    def test_ordered_literal_fragments_can_mark_omission(self):
+        source='La asistencia se presta a todos los ocupantes. Hay una condición intermedia. El acceso comienza a partir de 15 km.'
+        quote='La asistencia se presta a todos los ocupantes. [...] El acceso comienza a partir de 15 km.'
+        answer={'abstencion':False,'motivo':'','afirmaciones':[{'texto':'Describo acceso desde 15 km.','evidencias':['E1'],
+                'apoyos':[{'evidencia':'E1','cita_literal':quote}]}]}
+        validate_quoted(answer,{'E1':source})
+        answer['afirmaciones'][0]['apoyos'][0]['cita_literal']='El acceso comienza a partir de 15 km. [...] La asistencia se presta a todos los ocupantes.'
+        with self.assertRaises(ProviderFailure):validate_quoted(answer,{'E1':source})
