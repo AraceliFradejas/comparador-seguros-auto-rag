@@ -1,5 +1,7 @@
 # Cómo preparo y evalúo mi primera recuperación documental
 
+Conservo este documento como registro de su fase y configuración originales. Consulto el alcance actual, la generación conectada y la prueba reservada en [mi estado de validación](estado_validacion.md) y [mi memoria](memoria_comparador_rag.md); no interpreto sus tareas futuras históricas como el estado actual.
+
 He implementado la extracción por páginas, la fragmentación y una búsqueda léxica BM25 local. Esta es mi referencia inicial para comparar después la recuperación vectorial y la generación de respuestas. Todavía no he conectado un modelo generativo ni medido la fidelidad de respuestas automáticas.
 
 ## Qué documentos utilizo en esta primera versión

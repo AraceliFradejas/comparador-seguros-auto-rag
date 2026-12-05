@@ -1,0 +1,187 @@
+"""Compongo mi memoria RAG. Adapto mi generador del primer TFM, de Araceli Fradejas Muñoz.
+
+Necesito python-docx y Pillow. Verifico el documento renderizado antes de entregarlo.
+"""
+import argparse
+import json
+from pathlib import Path
+import re
+
+from docx import Document
+from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Inches, Pt, RGBColor
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def clean(text):
+    return re.sub(r'`([^`]+)`', r'\1', re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text))
+
+
+def table(doc, rows, widths=None, size=10):
+    tab = doc.add_table(rows=0, cols=len(rows[0]))
+    tab.alignment = WD_TABLE_ALIGNMENT.CENTER
+    tab.autofit = False
+    if widths is None:
+        widths = [6.9 / len(rows[0])] * len(rows[0])
+    for column, width in zip(tab.columns, widths):
+        column.width = Inches(width)
+    for i, values in enumerate(rows):
+        row = tab.add_row()
+        props = row._tr.get_or_add_trPr()
+        no_split = OxmlElement('w:cantSplit')
+        props.append(no_split)
+        if i == 0:
+            props.append(OxmlElement('w:tblHeader'))
+        for j, (cell, value) in enumerate(zip(row.cells, values)):
+            cell.width = Inches(widths[j])
+            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+            tcpr = cell._tc.get_or_add_tcPr()
+            borders = OxmlElement('w:tcBorders')
+            for edge in ['top', 'left', 'bottom', 'right']:
+                border = OxmlElement('w:' + edge)
+                for key, val in [('val', 'single'), ('sz', '5'), ('color', 'D9D9D9')]:
+                    border.set(qn('w:' + key), val)
+                borders.append(border)
+            tcpr.append(borders)
+            margins = OxmlElement('w:tcMar')
+            for side in ['top', 'left', 'bottom', 'right']:
+                item = OxmlElement('w:' + side)
+                item.set(qn('w:w'), '55' if side in ['top', 'bottom'] else '85')
+                item.set(qn('w:type'), 'dxa')
+                margins.append(item)
+            tcpr.append(margins)
+            fill = OxmlElement('w:shd')
+            fill.set(qn('w:fill'), '24476A' if i == 0 else ('F0F4F7' if i % 2 == 0 else 'FFFFFF'))
+            tcpr.append(fill)
+            para = cell.paragraphs[0]
+            para.paragraph_format.space_after = Pt(2)
+            para.paragraph_format.space_before = Pt(2)
+            para.paragraph_format.line_spacing = 1.05
+            para.alignment = WD_ALIGN_PARAGRAPH.LEFT if j == 0 else WD_ALIGN_PARAGRAPH.CENTER
+            run = para.add_run(clean(str(value)))
+            run.font.size = Pt(size)
+            run.font.bold = i == 0
+            run.font.color.rgb = RGBColor.from_string('FFFFFF' if i == 0 else '000000')
+    doc.add_paragraph().paragraph_format.space_after = Pt(2)
+    return tab
+
+
+def number(value, decimals=3):
+    return f'{value:,.{decimals}f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
+
+
+def picture(doc, path, caption):
+    width, height = Image.open(path).size
+    physical_width = min(6.9, 5.7 * width / height)
+    para = doc.add_paragraph()
+    para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    para.paragraph_format.keep_with_next = True
+    run = para.add_run()
+    inline = run.add_picture(str(path), width=Inches(physical_width))
+    inline._inline.docPr.set('descr', caption)
+    cap = doc.add_paragraph(caption, style='Caption')
+    cap.paragraph_format.space_after = Pt(10)
+
+
+def add_link(doc, label, url):
+    para = doc.add_paragraph()
+    para.paragraph_format.space_after = Pt(2)
+    relation = doc.part.relate_to(url, 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink', is_external=True)
+    link = OxmlElement('w:hyperlink')
+    link.set(qn('r:id'), relation)
+    run = OxmlElement('w:r')
+    props = OxmlElement('w:rPr')
+    color = OxmlElement('w:color')
+    color.set(qn('w:val'), '24476A')
+    props.append(color)
+    run.append(props)
+    text = OxmlElement('w:t')
+    text.text = label
+    run.append(text)
+    link.append(run)
+    para._p.append(link)
+
+
+def build(output):
+    doc = Document()
+    section = doc.sections[0]
+    section.page_width, section.page_height = Inches(8.5), Inches(11)
+    section.top_margin, section.bottom_margin = Inches(.72), Inches(.72)
+    section.left_margin, section.right_margin = Inches(.8), Inches(.8)
+    normal = doc.styles['Normal']
+    normal.font.name = 'Arial'
+    normal.font.size = Pt(11)
+    normal.font.color.rgb = RGBColor(0, 0, 0)
+    normal.paragraph_format.line_spacing = 1.12
+    normal.paragraph_format.space_after = Pt(6)
+    for name, size in [('Title', 22), ('Subtitle', 12), ('Heading 1', 15), ('Heading 2', 12), ('Caption', 10)]:
+        style = doc.styles[name]
+        style.font.name = 'Arial'
+        style.font.size = Pt(size)
+        style.font.color.rgb = RGBColor(0, 0, 0)
+        style.paragraph_format.space_before = Pt(12 if 'Heading' in name else 0)
+        style.paragraph_format.space_after = Pt(7)
+        if name.startswith('Heading'):
+            style.paragraph_format.keep_with_next = True
+    footer = section.footer.paragraphs[0]
+    footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    run = footer.add_run('Araceli Fradejas Muñoz, ')
+    run.font.size = Pt(9)
+    field = OxmlElement('w:fldSimple')
+    field.set(qn('w:instr'), 'PAGE')
+    footer._p.append(field)
+    doc.core_properties.author = 'Araceli Fradejas Muñoz'
+    doc.core_properties.last_modified_by = 'Araceli Fradejas Muñoz'
+    doc.core_properties.title = 'Cómo comparo documentación pública de seguros de autos mediante RAG'
+    lines = (ROOT / 'docs/memoria_comparador_rag.md').read_text().splitlines()
+    i = 0
+    while i < len(lines):
+        line=lines[i].strip()
+        if not line:
+            i+=1
+            continue
+        if line.startswith('# '):
+            doc.add_paragraph(line[2:],style='Title')
+        elif line.startswith('## '):
+            heading=doc.add_heading(line[3:],level=1)
+            if line.startswith("## Anexo B."): heading.paragraph_format.page_break_before=True
+        elif line.startswith('### '):
+            doc.add_heading(line[4:],level=2)
+        elif line=='<!-- pagebreak -->':
+            doc.add_page_break()
+        elif line.startswith('!['):
+            match=re.match(r'!\[([^\]]+)\]\(([^)]+)\)',line)
+            picture(doc,ROOT/'docs'/match[2],match[1])
+        elif line.startswith('|'):
+            rows=[]
+            while i<len(lines) and lines[i].strip().startswith('|'):
+                cells=[x.strip() for x in lines[i].strip().strip('|').split('|')]
+                if not all(re.match(r'^:?-+:?$',x) for x in cells):rows.append(cells)
+                i+=1
+            widths=[2.5,2.4,2.0] if len(rows[0])==3 else None
+            table(doc,rows,widths,size=10)
+            continue
+        elif line.startswith('['):
+            match=re.match(r'\[([^\]]+)\]\(([^)]+)\)',line)
+            if match:add_link(doc,match[1],match[2])
+            else:doc.add_paragraph(clean(line))
+        else:
+            doc.add_paragraph(clean(line))
+        i+=1
+    for element in list(doc.styles.element.iter(qn('w:pBdr'))) + list(doc._element.iter(qn('w:pBdr'))):
+        element.getparent().remove(element)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    doc.save(output)
+    print(output)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,default=ROOT/'docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx')
+    args=parser.parse_args()
+    build(args.output)

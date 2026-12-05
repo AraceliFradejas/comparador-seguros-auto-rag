@@ -4,6 +4,7 @@ Soy Araceli Fradejas Muñoz. Organizo aquí la lectura de mi prototipo y sus evi
 
 | Qué documento | Dónde lo consulto |
 | --- | --- |
+| Mi memoria técnica | [Word editable](Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) · [Texto y cálculos explicados](memoria_comparador_rag.md) · [Flujos Mermaid](arquitectura_rag.md) |
 | Mi alcance y resultados generales | [README del proyecto](../README.md) |
 | Mis documentos y procedencia | [Catálogo](catalogo_documental.md) · [Registro de fuentes](registro_fuentes.csv) · [Auditoría](auditoria_catalogo.json) |
 | Mi preparación de datos | [Ingesta multiformato](ingesta_multiformato.md) |
@@ -15,4 +16,4 @@ Soy Araceli Fradejas Muñoz. Organizo aquí la lectura de mi prototipo y sus evi
 | Mi reproducción | [Notebook](../notebooks/01_rag_guiado_y_demostracion.ipynb) · [Preparación](../notebooks/README.md) |
 | Mi alcance comprobado | [Estado de validación](estado_validacion.md) |
 
-Conservo los protocolos, casos, revisiones y resultados versionados para identificar qué medí y con qué configuración. No los sustituyo por una única cifra sin procedencia ni presento desarrollo como test independiente. Mantengo pendiente cerrar mi memoria final y las validaciones indicadas en el estado del proyecto.
+Conservo los protocolos, casos, revisiones y resultados versionados para identificar qué medí y con qué configuración. No los sustituyo por una única cifra sin procedencia ni presento desarrollo como test independiente. He preparado mi memoria técnica y mantengo pendientes mi revisión personal y las comprobaciones adicionales indicadas en mi estado de validación.

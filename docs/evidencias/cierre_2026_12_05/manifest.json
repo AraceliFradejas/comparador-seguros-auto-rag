@@ -1,0 +1,66 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-05",
+  "metodo": "Capturo la interfaz real con Chrome mediante control de pantalla. No recreo ni retoco las capturas.",
+  "codigo": "52d6c01, misma ruta congelada d9fc574 para generación y recuperación",
+  "consultas": [
+    {
+      "captura": "streamlit_respuesta_fuentes.png",
+      "pregunta": "En Allianz Auto, ¿qué condiciones menciona la recarga in situ de un eléctrico o híbrido enchufable inmovilizado durante un viaje?",
+      "tipo": "Consulta nueva real por API, caso conocido de desarrollo; no forma parte del test reservado."
+    },
+    {
+      "captura": "streamlit_abstencion.png",
+      "pregunta": "En Allianz Auto, ¿cuál es el precio final exacto de mi seguro anual?",
+      "tipo": "Consulta nueva real por API; compruebo abstención ante prima individual desconocida."
+    }
+  ],
+  "archivos": [
+    {
+      "archivo": "colab_evaluacion_registrada.png",
+      "sha256": "47ca6164680bb0875bc16222a847b29682fe7e5739ac97ed0cc97ffc8a83b4a8"
+    },
+    {
+      "archivo": "streamlit_respuesta_fuentes.png",
+      "sha256": "dd71d0c98c151e7b610ecffd0ab11fb9b2a244eab59343ddf823d41d7da9262a"
+    },
+    {
+      "archivo": "colab_portabilidad_corpus.png",
+      "sha256": "4bd0fa7a147fd6a49649f3f8bc4ba8df8a20e7eb1ed75a1d18001841f8b42cc0"
+    },
+    {
+      "archivo": "streamlit_abstencion.png",
+      "sha256": "707af9fd5dcc169cb1cf679d14f124e81db840ec4c2c3a2361321042ad58b0dd"
+    }
+  ],
+  "colab": {
+    "fecha": "2026-12-05",
+    "python": "3.13.18",
+    "poppler": "24.02.0",
+    "base_github": "52d6c01",
+    "ajuste_local_notebook": "Modifico únicamente la comprobación de identidad del corpus, después incorporada al notebook local; no modifico recuperación ni generación con los resultados del test.",
+    "celdas_codigo_completadas": 13,
+    "contadores_ultima_ejecucion": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "paginas": 311,
+    "fragmentos": 812,
+    "diferencia_local": "Poppler 26.10.0 genera 811 fragmentos. MAPFRE página PDF 53 pasa de dos a tres ventanas en Colab.",
+    "corpus_identico_al_test": false,
+    "mapfre": "HTTP 403; cargo la copia pública histórica y verifico SHA-256 antes de preparar.",
+    "api_en_notebook": false,
+    "embeddings_recalculados": false
+  }
+}

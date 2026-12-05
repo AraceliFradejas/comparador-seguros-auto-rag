@@ -1,5 +1,7 @@
 # Cómo comparo mi búsqueda léxica vectorial e híbrida
 
+Conservo este documento como registro de su fase y configuración originales. Consulto el alcance actual, la generación conectada y la prueba reservada en [mi estado de validación](estado_validacion.md) y [mi memoria](memoria_comparador_rag.md); no interpreto sus tareas futuras históricas como el estado actual.
+
 He incorporado embeddings multilingües y dos índices Qdrant persistentes en local. Uno contiene los 811 fragmentos PDF de mi referencia BM25 y permite una comparación con el mismo corpus. El otro contiene 837 fragmentos multiformato, incluyendo páginas, metadatos, texto HTML y mi guía. No mezclo la evaluación PDF con una búsqueda en el corpus ampliado.
 
 ## Qué modelo utilizo y por qué

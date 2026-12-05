@@ -1,5 +1,7 @@
 # Cómo proceso cinco formatos con su procedencia
 
+Conservo este documento como registro de su fase y configuración originales. Consulto el alcance actual, la generación conectada y la prueba reservada en [mi estado de validación](estado_validacion.md) y [mi memoria](memoria_comparador_rag.md); no interpreto sus tareas futuras históricas como el estado actual.
+
 He preparado lectores para PDF, HTML, JSON, CSV y Markdown. Esta fase normaliza documentos y metadatos; todavía no constituye el asistente RAG multiformato completo que exige el enunciado. Mantengo pendientes embeddings, almacenamiento vectorial, generación y evaluación de respuestas.
 
 | Mi formato | Mi entrada real | Cómo la interpreto |

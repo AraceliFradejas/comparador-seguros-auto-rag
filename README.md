@@ -6,9 +6,11 @@ Desarrollo un sistema de consulta de documentación pública de seguros de autos
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Mi versión actual — 5 de diciembre de 2026.** He implementado un prototipo con notebook, línea de comandos y demo Streamlit, cinco formatos, recuperación BM25, vectorial e híbrida, generación con OpenAI y alternativa técnica con Gemini. He comprobado 46 pruebas de código y un piloto controlado de 24 llamadas y una primera evaluación completa de 20 consultas. He ejecutado además una prueba reservada de 20 preguntas y 24 llamadas, congelada antes de ejecutarla: recupero todas las páginas de referencia en 15/16 preguntas respondibles y me abstengo en las cuatro no respondibles. Mi revisión asistida de criterios obtiene 17/20 y conserva tres fallos. Mantengo pendientes la memoria final, la revisión personal y Colab; no doy el TFM por terminado.
+**Mi versión actual — 5 de diciembre de 2026.** He implementado un prototipo con notebook, línea de comandos y demo Streamlit, cinco formatos, recuperación BM25, vectorial e híbrida, generación con OpenAI y alternativa técnica con Gemini. He comprobado 46 pruebas de código y un piloto controlado de 24 llamadas y una primera evaluación completa de 20 consultas. He ejecutado además una prueba reservada de 20 preguntas y 24 llamadas, congelada antes de ejecutarla: recupero todas las páginas de referencia en 15/16 preguntas respondibles y me abstengo en las cuatro no respondibles. Mi revisión asistida de criterios obtiene 17/20 y conserva tres fallos. He preparado mi memoria técnica y comprobado el recorrido de trece celdas localmente y en Colab. Documento la carga manual del PDF público de MAPFRE y la diferencia de extracción remota de 812 frente a 811 fragmentos. Mantengo pendientes mi revisión personal y las comprobaciones vectoriales adicionales indicadas en mi estado; no doy el TFM por entregado.
 
 [Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/comparacion_vectorial_v1.md) · [Mi piloto de modelos](docs/comparacion_modelos_llm_v1.md) · [Mi generación y fallback](docs/generacion_con_fallback_v1.md)
+
+[Mi memoria técnica](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) · [Mi memoria en texto](docs/memoria_comparador_rag.md) · [Mis flujos Mermaid](docs/arquitectura_rag.md)
 
 [Mi documentación técnica](docs/README.md) · [Mi estado de validación](docs/estado_validacion.md)
 
@@ -21,7 +23,7 @@ He preparado [mi notebook guiado](notebooks/01_rag_guiado_y_demostracion.ipynb),
 
 [![Abro en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AraceliFradejas/comparador-seguros-auto-rag/blob/main/notebooks/01_rag_guiado_y_demostracion.ipynb)
 
-He comprobado el recorrido local; todavía no he ejecutado la rama de Colab. El enlace facilita abrir el cuaderno, no demuestra una ejecución remota verificada.
+He comprobado trece celdas de código localmente y en Colab. En remoto he necesitado cargar la copia pública verificada de MAPFRE ante HTTP 403. Poppler 24.02.0 genera 812 fragmentos frente a los 811 de mi evaluación local con Poppler 26.10.0; mi notebook muestra si coinciden sus hashes. No atribuyo las métricas históricas a un corpus diferente. Registro [mis evidencias y límites](docs/evidencias/cierre_2026_12_05/manifest.json).
 
 He añadido una **demo Streamlit local sencilla**: escribo una pregunta y consulto los productos por separado, con respuestas y fuentes por compañía. Al pulsar el botón genero consultas nuevas y consumo API; conservo ejemplos y evaluación en `demo_detallada.py`. La arranco con `python -m pip install -r requirements-demo.txt` y `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. Documento [el funcionamiento y los límites de mi demo](docs/demo_streamlit.md). No la he desplegado públicamente.
 
@@ -68,7 +70,7 @@ He preparado un [informe HTML local de solo lectura](docs/evidencias/informe_loc
 
 He conectado [mi recuperación mejorada y sus resultados](docs/mejora_rag_v1.md) al notebook, a Streamlit y a la consola. En las mismas preguntas conocidas paso de recuperar todas las páginas en 13/17 a 16/17 casos y de responder 14/17 a 17/17 casos respondibles. No lo interpreto como 17 respuestas correctas: la comparación E16 sigue incompleta y registro omisiones de condiciones.
 
-He comparado ambas versiones con cuarenta llamadas nuevas, sin cambiar el prompt ni inyectar páginas de referencia. El contexto mayor aumenta tokens. Conservo esta comparación histórica de desarrollo por separado de [mi prueba reservada de la ruta actual por producto](docs/evaluacion_test_final_v1.md). Mantengo pendientes la revisión semántica exhaustiva y Colab.
+He comparado ambas versiones con cuarenta llamadas nuevas, sin cambiar el prompt ni inyectar páginas de referencia. El contexto mayor aumenta tokens. Conservo esta comparación histórica de desarrollo por separado de [mi prueba reservada de la ruta actual por producto](docs/evaluacion_test_final_v1.md). Mantengo pendiente la revisión semántica exhaustiva. Documento por separado mi demostración remota y sus diferencias de extracción.
 
 ### Cómo evalúo el recorrido completo
 
@@ -151,7 +153,7 @@ Regenero estos gráficos con `python src/graficos_readme.py` después de instala
 | [Piloto generativo](docs/comparacion_modelos_llm_v1.md) | Registro coste, latencia y revisión asistida. |
 | `evaluation/`, `src/` y `tests/` | Mantengo preguntas, implementación y verificaciones. |
 
-Antes del cierre completaré la memoria, la revisión personal y las comprobaciones pendientes que detallo en mi estado de validación. He evaluado la ruta actual sobre veinte preguntas reservadas, conservando fallos de recuperación, omisión y ambigüedad; no convierto mi revisión asistida de criterios en una certificación exhaustiva de todas las afirmaciones. No afirmo haber revisado íntegramente las 311 páginas ni haber localizado la versión más reciente de todo el mercado.
+He preparado mi memoria técnica. Antes de entregar completaré mi revisión personal y las comprobaciones pendientes que detallo en mi estado de validación. He evaluado la ruta actual sobre veinte preguntas reservadas, conservando fallos de recuperación, omisión y ambigüedad; no convierto mi revisión asistida de criterios en una certificación exhaustiva de todas las afirmaciones. No afirmo haber revisado íntegramente las 311 páginas ni haber localizado la versión más reciente de todo el mercado.
 
 ### Mi autoría, fuentes y continuidad
 
@@ -169,7 +171,7 @@ Conecto este trabajo con [mi previsión del mercado de autos para 2027](https://
 
 ### How I demonstrate and learn the process
 
-I provide a [guided executable notebook](notebooks/01_rag_guiado_y_demostracion.ipynb) with Spanish explanations and executable code. I leave shared cell outputs empty; I execute the notebook to display the actual registered results and live lexical retrieval. I run the existing project modules rather than duplicating their calculations. I document setup and verification in [my notebook guide](notebooks/README.md). I have not executed the Colab branch or verified a fresh installation; I distinguish the opening link from a verified remote run.
+I provide a [guided executable notebook](notebooks/01_rag_guiado_y_demostracion.ipynb) with Spanish explanations and executable code. I leave shared cell outputs empty; I execute the notebook to display the actual registered results and live lexical retrieval. I run the existing project modules rather than duplicating their calculations. I document setup and verification in [my notebook guide](notebooks/README.md). I have completed the thirteen code cells locally and in Colab, after loading the verified historical public MAPFRE PDF because its download returned HTTP 403. Remote Poppler 24.02.0 produces 812 chunks versus 811 with local Poppler 26.10.0. I explicitly distinguish this demo corpus from the original evaluated corpus; I have not rebuilt all vector dependencies in a completely new environment during this closing check.
 
 I provide a simple local Streamlit demo: I ask one question and receive separate answers and sources for each available insurance product. Submitting calls the configured API. I retain the detailed recorded examples and evaluation in `demo_detallada.py`. I install `requirements-demo.txt` and run `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. I document my [demo usage and limitations](docs/demo_streamlit.md) in Spanish. I have not deployed the app publicly.
 
@@ -179,7 +181,7 @@ I develop a retrieval-augmented generation system for consulting public motor-in
 
 After more than 27 years at Línea Directa, from selling policies to leading strategic projects, I want to apply AI to explaining coverage, exclusions and limits. I bring a commercial perspective to the questions and a project-management perspective to provenance and evaluation. I undertake this project personally, apply the same protocol to each entity and do not claim employer endorsement or validation.
 
-I have implemented a command-line prototype with five formats, BM25, vector and hybrid retrieval, OpenAI generation and a Gemini fallback. I have checked 46 code tests and a controlled 24-call pilot and a first 20-query end-to-end development evaluation. I have also run a frozen reserved evaluation of 20 questions and 24 API calls: I retrieve every reference page for 15/16 answerable questions and abstain on all four unanswerable questions. My assisted criteria review records 17/20 and retains three failures. I still need to finish my report, personal review and Colab verification. I do not consider the TFM finished or present it as a deployed web application.
+I have implemented a command-line prototype with five formats, BM25, vector and hybrid retrieval, OpenAI generation and a Gemini fallback. I have checked 46 code tests and a controlled 24-call pilot and a first 20-query end-to-end development evaluation. I have also run a frozen reserved evaluation of 20 questions and 24 API calls: I retrieve every reference page for 15/16 answerable questions and abstain on all four unanswerable questions. My assisted criteria review records 17/20 and retains three failures. I have prepared my technical report and checked the local and remote notebooks with the documented extraction limits. My personal review remains pending. I do not consider the TFM finished or present it as a deployed web application.
 
 ### What I built
 
@@ -215,7 +217,7 @@ I provide a [local read-only HTML report](docs/evidencias/informe_local.html) an
 
 I connect [my improved retrieval](docs/mejora_rag_v1.md) to the notebook, Streamlit and CLI. On known development questions I increase full reference-page retrieval from 13/17 to 16/17 and answerable-case responses from 14/17 to 17/17. I do not interpret those counts as semantic correctness: E16 remains an incomplete comparison and I record omitted conditions.
 
-I compare both versions with forty new calls, using the same prompt and no injected reference pages. The larger context increases input tokens. I retain this historical development comparison separately from [my reserved evaluation of the current per-product route](docs/evaluacion_test_final_v1.md). Exhaustive semantic review and Colab verification remain pending.
+I compare both versions with forty new calls, using the same prompt and no injected reference pages. The larger context increases input tokens. I retain this historical development comparison separately from [my reserved evaluation of the current per-product route](docs/evaluacion_test_final_v1.md). Exhaustive semantic review remains pending. I document the remote notebook run and its extraction differences separately.
 
 ### How I evaluate the full pipeline
 
@@ -262,7 +264,7 @@ I regenerate the README figures with `python src/graficos_readme.py` after insta
 
 ### My remaining work and documentation
 
-I have evaluated the current per-product route on a frozen reserved set and retain its retrieval, omission and ambiguity failures. I still need to complete my report, personal review and the checks listed in my validation status. I do not equate assisted criteria review with exhaustive contractual validation. I do not claim to have reviewed all 311 pages or located the latest version of every product on the market.
+I have evaluated the current per-product route on a frozen reserved set and retain its retrieval, omission and ambiguity failures. I still need to complete my personal review and the additional vector checks listed in my validation status. I do not equate assisted criteria review with exhaustive contractual validation. I do not claim to have reviewed all 311 pages or located the latest version of every product on the market.
 
 I keep my detailed technical documentation in Spanish: [catalogue](docs/catalogo_documental.md), [multiformat ingestion](docs/ingesta_multiformato.md), [initial retrieval](docs/recuperacion_y_evaluacion_v1.md), [vector comparison](docs/comparacion_vectorial_v1.md), [generation and fallback](docs/generacion_con_fallback_v1.md), [controlled model pilot](docs/comparacion_modelos_llm_v1.md), [professional background](docs/mi_trayectoria_y_defensa.md) and [ENEB learning connections](docs/conexiones_eneb.md). I maintain evaluation cases in `evaluation/`, scripts in `src/` and checks in `tests/`.
 
