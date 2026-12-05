@@ -6,13 +6,14 @@ Desarrollo un sistema de consulta de documentación pública de seguros de autos
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Mi versión actual — 29 de noviembre de 2026.** He implementado un prototipo por línea de comandos con cinco formatos, recuperación BM25, vectorial e híbrida, generación con OpenAI y alternativa técnica con Gemini. He comprobado 42 pruebas de código y un piloto controlado de 24 llamadas y una primera evaluación completa de 20 consultas. Mantengo pendientes la selección documental comparable, una evaluación más amplia y un test independiente; no doy el TFM por terminado.
+**Mi versión actual — 5 de diciembre de 2026.** He implementado un prototipo con notebook, línea de comandos y demo Streamlit, cinco formatos, recuperación BM25, vectorial e híbrida, generación con OpenAI y alternativa técnica con Gemini. He comprobado 42 pruebas de código y un piloto controlado de 24 llamadas y una primera evaluación completa de 20 consultas. Mantengo pendientes la selección documental comparable, una evaluación más amplia y un test independiente; no doy el TFM por terminado.
 
 [Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/comparacion_vectorial_v1.md) · [Mi piloto de modelos](docs/comparacion_modelos_llm_v1.md) · [Mi generación y fallback](docs/generacion_con_fallback_v1.md)
 
+[Mi documentación técnica](docs/README.md) · [Mi estado de validación](docs/estado_validacion.md)
+
 ## Versión en castellano
 
-[Mi presentación editable en Canva](docs/presentacion_canva.md) · 26 diapositivas ampliadas con notas para mi vídeo; versión de trabajo pendiente de mi revisión personal.
 
 ### Cómo lo ejecuto y lo explico paso a paso
 
@@ -22,7 +23,7 @@ He preparado [mi notebook guiado](notebooks/01_rag_guiado_y_demostracion.ipynb),
 
 He comprobado el recorrido local; todavía no he ejecutado la rama de Colab. El enlace facilita abrir el cuaderno, no demuestra una ejecución remota verificada.
 
-He añadido una **demo Streamlit local sencilla**: escribo una pregunta y consulto los productos por separado, con respuestas y fuentes por compañía. Al pulsar el botón genero consultas nuevas y consumo API; conservo ejemplos y evaluación en `demo_detallada.py`. La arranco con `python -m pip install -r requirements-demo.txt` y `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. Conservo [mi guion de demostración y sus límites](docs/demo_y_guion_defensa.md). No la he desplegado públicamente.
+He añadido una **demo Streamlit local sencilla**: escribo una pregunta y consulto los productos por separado, con respuestas y fuentes por compañía. Al pulsar el botón genero consultas nuevas y consumo API; conservo ejemplos y evaluación en `demo_detallada.py`. La arranco con `python -m pip install -r requirements-demo.txt` y `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. Documento [el funcionamiento y los límites de mi demo](docs/demo_streamlit.md). No la he desplegado públicamente.
 
 ### Una historia personal
 
@@ -67,7 +68,7 @@ He preparado un [informe HTML local de solo lectura](docs/evidencias/informe_loc
 
 He conectado [mi recuperación mejorada y sus resultados](docs/mejora_rag_v1.md) al notebook, a Streamlit y a la consola. En las mismas preguntas conocidas paso de recuperar todas las páginas en 13/17 a 16/17 casos y de responder 14/17 a 17/17 casos respondibles. No lo interpreto como 17 respuestas correctas: la comparación E16 sigue incompleta y registro omisiones de condiciones.
 
-He comparado ambas versiones con cuarenta llamadas nuevas, sin cambiar el prompt ni inyectar páginas de referencia. El contexto mayor aumenta tokens. Mantengo pendientes revisión semántica completa, test independiente y Colab. Conservo [mi plan para entregar el 13 de diciembre](docs/plan_entrega_diciembre.md).
+He comparado ambas versiones con cuarenta llamadas nuevas, sin cambiar el prompt ni inyectar páginas de referencia. El contexto mayor aumenta tokens. Mantengo pendientes revisión semántica completa, test independiente y Colab.
 
 ### Cómo evalúo el recorrido completo
 
@@ -159,13 +160,12 @@ Conecto este trabajo con [mi previsión del mercado de autos para 2027](https://
 
 ## English version
 
-I provide an [editable Canva presentation](docs/presentacion_canva.md) with 26 expanded slides and Spanish speaker notes for my video. I still need my personal review, rehearsal and recording.
 
 ### How I demonstrate and learn the process
 
 I provide a [guided executable notebook](notebooks/01_rag_guiado_y_demostracion.ipynb) with Spanish explanations, defence questions and real outputs from a full local execution. I run the existing project modules rather than duplicating their calculations. I document setup and verification in [my notebook guide](notebooks/README.md). I have not executed the Colab branch or verified a fresh installation; I distinguish the opening link from a verified remote run.
 
-I provide a simple local Streamlit demo: I ask one question and receive separate answers and sources for each available insurance product. Submitting calls the configured API. I retain the detailed recorded examples and evaluation in `demo_detallada.py`. I install `requirements-demo.txt` and run `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. I describe my [demo and defence rehearsal](docs/demo_y_guion_defensa.md) in Spanish. I have not deployed the app publicly.
+I provide a simple local Streamlit demo: I ask one question and receive separate answers and sources for each available insurance product. Submitting calls the configured API. I retain the detailed recorded examples and evaluation in `demo_detallada.py`. I install `requirements-demo.txt` and run `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. I document my [demo usage and limitations](docs/demo_streamlit.md) in Spanish. I have not deployed the app publicly.
 
 ### My project and personal motivation
 
@@ -209,7 +209,7 @@ I provide a [local read-only HTML report](docs/evidencias/informe_local.html) an
 
 I connect [my improved retrieval](docs/mejora_rag_v1.md) to the notebook, Streamlit and CLI. On known development questions I increase full reference-page retrieval from 13/17 to 16/17 and answerable-case responses from 14/17 to 17/17. I do not interpret those counts as semantic correctness: E16 remains an incomplete comparison and I record omitted conditions.
 
-I compare both versions with forty new calls, using the same prompt and no injected reference pages. The larger context increases input tokens. Full semantic review, an independent test and Colab verification remain pending. I record my [personal submission plan](docs/plan_entrega_diciembre.md), targeting 13 December.
+I compare both versions with forty new calls, using the same prompt and no injected reference pages. The larger context increases input tokens. Full semantic review, an independent test and Colab verification remain pending.
 
 ### How I evaluate the full pipeline
 

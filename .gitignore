@@ -10,3 +10,14 @@ data/raw/
 data/processed/
 data/index/
 results/
+
+# Mantengo fuera de Git mis guiones y materiales de preparación de la defensa.
+/docs/video_defensa_conjunta/
+/docs/fondos_synthesia/
+/docs/presentacion_canva*
+/docs/*guion*
+/docs/plan_entrega_diciembre.md
+/docs/retomar_proyecto.md
+/docs/primeros_resultados.md
+/docs/cierre_proyecto1.md
+/docs/Memoria_defensa_Araceli_Proyecto1_ENEB.docx

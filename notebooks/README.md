@@ -8,4 +8,4 @@ En el recorrido principal no consumo API ni reconstruyo embeddings: ejecuto BM25
 
 He ejecutado el recorrido principal en un kernel local nuevo y he guardado sus salidas. No afirmo haber comprobado una instalación desde cero ni la rama Colab. `ipykernel` instala el kernel; utilizo Jupyter o un editor de notebooks por separado.
 
-Conecto este cuaderno con mi [demo Streamlit y guion de defensa](../docs/demo_y_guion_defensa.md). No redistribuyo PDF completos ni texto contractual completo en las salidas. Mantengo mis claves fuera de Git y utilizo exclusivamente información pública.
+Conecto este cuaderno con mi [demo Streamlit y sus límites](../docs/demo_streamlit.md). No redistribuyo PDF completos ni texto contractual completo en las salidas. Mantengo mis claves fuera de Git y utilizo exclusivamente información pública.
