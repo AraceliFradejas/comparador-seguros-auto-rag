@@ -4,7 +4,7 @@ import sys,unittest,importlib.util
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
-from consulta_companias import select_products,answer_job
+from consulta_companias import select_products,answer_job,product_question
 
 class CompanyQueryTests(unittest.TestCase):
     def test_generic_question_selects_six_products(self):
@@ -19,9 +19,15 @@ class CompanyQueryTests(unittest.TestCase):
     def test_backend_passes_only_one_products_evidence(self):
         def caller(question,chunks,**kwargs):
             self.assertEqual(question,'mi pregunta acotada');self.assertEqual(chunks,[{'document_id':'A'}])
+            self.assertEqual(kwargs['config']['RAG_PRODUCT_SCOPE'],'Mi producto')
             return {'answer':{'abstencion':True,'motivo':'Sin datos','afirmaciones':[]}}
         result=answer_job({'producto':'Mi producto','documentos':['A'],'pregunta_acotada':'mi pregunta acotada','hits':[{'document_id':'A'}]}, {},caller=caller)
         self.assertEqual(result['producto'],'Mi producto')
+
+    def test_scoped_question_removes_other_products_and_keeps_limits(self):
+        q=product_question('Compara Allianz Auto y MAPFRE ME000Q: ¿se excluye el coste de 1.500 euros en ambos documentos?', 'Allianz Auto')
+        self.assertNotIn('MAPFRE',q);self.assertNotIn('ME000Q',q)
+        self.assertIn('excluye',q);self.assertIn('1.500',q)
 
 @unittest.skipUnless(importlib.util.find_spec('streamlit'),'Necesito requirements-demo.txt')
 class SimpleInterfaceTests(unittest.TestCase):

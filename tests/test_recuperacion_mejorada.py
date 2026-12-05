@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from recuperacion import BM25
-from recuperacion_mejorada import detect_documents,balanced_pages
+from recuperacion_mejorada import detect_documents,balanced_pages,content_query
 
 class ImprovedRetrievalTests(unittest.TestCase):
     def fixture(self):
@@ -38,5 +38,21 @@ class ImprovedRetrievalTests(unittest.TestCase):
         index,pages=self.fixture()
         hits,meta=balanced_pages(index,pages,'recambio',2)
         self.assertTrue(hits);self.assertTrue(meta['sin_producto_reconocido'])
+
+    def test_company_names_do_not_promote_a_cover_page(self):
+        chunks=[{'chunk_id':'cover','document_id':'allianz_auto','page_pdf':1,'text':'Allianz Allianz Auto Allianz'},
+                {'chunk_id':'clause','document_id':'allianz_auto','page_pdf':8,'text':'reparacion piezas mano obra'}]
+        pages={(c['document_id'],c['page_pdf']):c for c in chunks}
+        hits,_=balanced_pages(BM25(chunks),pages,'En Allianz Auto, ¿qué piezas paga la reparación?',1)
+        self.assertEqual(hits[0]['page_pdf'],8)
+
+    def test_query_without_a_coverage_topic_does_not_invent_relevance(self):
+        index,pages=self.fixture()
+        hits,_=balanced_pages(index,pages,'Allianz y MAPFRE')
+        self.assertEqual(hits,[])
+
+    def test_meaningful_exclusion_terms_are_preserved(self):
+        query=content_query('Allianz Auto: robo, franquicia, exclusión y kilómetro cero')
+        self.assertIn('exclusion',query);self.assertIn('franquicia',query)
 
 if __name__=='__main__':unittest.main()

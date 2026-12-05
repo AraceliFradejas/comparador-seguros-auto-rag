@@ -1,9 +1,10 @@
 """Organizo una pregunta en respuestas separadas por los productos públicos de mi corpus."""
 from concurrent.futures import ThreadPoolExecutor,as_completed
 import re
+import unicodedata
 from generacion import generate
 from recuperacion import tokens
-from recuperacion_mejorada import balanced_pages,detect_documents
+from recuperacion_mejorada import balanced_pages,detect_documents,ALIASES
 
 PRODUCTS=[
     ('Mutua Madrileña · Todo Riesgo',['mutua_todo_riesgo']),
@@ -13,6 +14,20 @@ PRODUCTS=[
     ('Génesis (Generali) · Auto',['generali_genesis_auto_enero2026']),
     ('Línea Directa · Generales y complementarias',['linea_directa_generales','linea_directa_complementarias']),
 ]
+
+
+def product_question(question,label):
+    """Separo el ámbito de producto del enunciado de comparación, sin cambiar sus cifras."""
+    text=''.join(c for c in unicodedata.normalize('NFKD',question) if not unicodedata.combining(c))
+    aliases=[a for values in ALIASES.values() for a in values]
+    aliases+=['linea directa','mapfre me000q','axa','generali']
+    for alias in sorted(set(aliases),key=len,reverse=True):
+        text=re.sub(r'(?<!\w)'+re.escape(alias)+r'(?!\w)','',text,flags=re.IGNORECASE)
+    text=re.sub(r'\bcompar(?:a|ar|acion)\b','consulta',text,flags=re.IGNORECASE)
+    text=re.sub(r'\b(?:ambos|ambas)\s+(?:documentos|productos|companias)\b','este producto',text,flags=re.IGNORECASE)
+    text=re.sub(r'\s+',' ',text).strip()
+    return ('Consulto exclusivamente '+label+'. Mi cuestión documental es: '+text+
+            '\nIndico la respuesta y conservo las condiciones, excepciones y remisiones de la misma cláusula que limitan su alcance. No describo otras compañías.')
 
 
 def select_products(question):
@@ -28,15 +43,13 @@ def prepare_queries(index,pages,question):
     jobs=[]
     for label,docs in select_products(question):
         hits,diagnostic=balanced_pages(index,pages,question,document_ids=docs)
-        scoped=('Respondo exclusivamente para el producto '+label+'. Si la pregunta solicita comparar compañías, '
-                'explico solo el caso de este producto, sin inventar el de las otras. Mantengo las condiciones y límites '
-                'de la prestación preguntada y no la sustituyo por otra similar. Las otras compañías se consultan por separado: '
-                'no comento su ausencia ni las incluyo en esta respuesta. Pregunta: '+question)
+        scoped=product_question(question,label)
         jobs.append({'producto':label,'documentos':docs,'pregunta_acotada':scoped,'hits':hits,'diagnostico':diagnostic})
     return jobs
 
 
 def answer_job(job,config,caller=generate):
-    result=caller(job['pregunta_acotada'],job['hits'],config=config,primary=config.get('LLM_PRIMARY','openai'),
+    scoped_config=dict(config,RAG_PRODUCT_SCOPE=job['producto'])
+    result=caller(job['pregunta_acotada'],job['hits'],config=scoped_config,primary=config.get('LLM_PRIMARY','openai'),
                   fallback=config.get('LLM_FALLBACK','gemini') if config.get('GEMINI_API_KEY') else '')
     return {'producto':job['producto'],'documentos':job['documentos'],**result}

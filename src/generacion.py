@@ -21,7 +21,13 @@ No añado conocimiento externo ni invento cifras. Cada afirmación debe citar un
 Distingo producto, versión, entidad y marca. No confundo que una garantía figure en un documento con que esté contratada.
 Las guías y los metadatos solo sirven para metodología o identificación; no son cláusulas que demuestren coberturas.
 No hago recomendaciones personalizadas ni calculo primas sin datos. Si no encuentro evidencia suficiente para responder, marco abstencion=true, explico el motivo y dejo afirmaciones vacías.
-Si respondo, marco abstencion=false y redacto pocas afirmaciones breves, parafraseadas, con sus condiciones y límites. Devuelvo únicamente el JSON solicitado.'''
+Si respondo, marco abstencion=false y redacto afirmaciones parafraseadas, claras y suficientes para conservar la prestación y todas sus condiciones relevantes.
+Evito iniciar la respuesta con un «sí» o «no» aislado: expreso directamente quién asume el coste o cuál es la regla, para no contradecir la explicación al reformular una comparación. Limito la respuesta a la prestación preguntada y no añado exclusiones de supuestos distintos por aparecer en páginas cercanas.
+Antes de responder identifico la prestación exacta preguntada: una cláusula de envío de recambios, traslado o préstamo no sustituye a una de reparación en el lugar, aunque comparta palabras. No mezclo sujetos, personas y vehículo, ni ámbitos geográficos de garantías distintas.
+Conservo excepciones expresas, requisitos, remisiones a condiciones particulares y límites del mismo supuesto cuando son relevantes para la pregunta. No omito una salvedad por resumir ni presupongo contratación de garantías opcionales.
+Cuando describo una indemnización y su misma cláusula remite la cuantía a condiciones particulares, conservo esa remisión expresamente. Cuando describo un ámbito territorial o kilometraje y su cláusula prevé excepciones expresas, conservo esa salvedad. No sustituyo condiciones específicas por una advertencia genérica.
+No afirmo que un importe, condición o exclusión no existe en el contrato porque no aparezca en el contexto. Si esa ausencia impide responder, me abstengo; si puedo responder parcialmente, delimito expresamente qué evidencia sí tengo sin generalizar su ausencia.
+No atribuyo una afirmación a una página que solo menciona un concepto parecido. Si no puedo identificar la prestación solicitada en las evidencias, me abstengo. Devuelvo únicamente el JSON solicitado.'''
 
 
 class ProviderFailure(Exception):
@@ -88,11 +94,15 @@ def call_provider(provider,question,evidence,config):
     if provider not in ['openai','gemini'] or not key or not model:raise ProviderFailure('configuracion_incompleta')
     if not re.fullmatch(r'[a-zA-Z0-9._-]+',model):raise ProviderFailure('nombre_modelo_invalido')
     prompt=json.dumps({'pregunta':question,'evidencias':evidence},ensure_ascii=False)
+    instructions=SYSTEM
+    scope=config.get('RAG_PRODUCT_SCOPE')
+    if scope:
+        instructions+='\nMi tarea está acotada al producto '+scope+'. Aunque la pregunta original compare compañías, respondo SOLO el caso de este producto. Las otras respuestas se obtienen en llamadas separadas. No me abstengo por faltar otras compañías y no las describo. Me abstengo únicamente si no tengo evidencia suficiente para el caso de este producto. Mantengo las condiciones concretas de su cláusula.'
     start=time.perf_counter()
     if provider=='openai':
         effort,limit=model_options(config,model)
         data=http_json('https://api.openai.com/v1/responses',{
-            'model':model,'store':False,'input':[{'role':'system','content':SYSTEM},{'role':'user','content':prompt}],
+            'model':model,'store':False,'input':[{'role':'system','content':instructions},{'role':'user','content':prompt}],
             'reasoning':{'effort':effort},'max_output_tokens':limit,
             'text':{'format':{'type':'json_schema','name':'respuesta_documental','strict':True,'schema':SCHEMA}}},
             {'Authorization':'Bearer '+key})
@@ -101,7 +111,7 @@ def call_provider(provider,question,evidence,config):
         usage=data.get('usage',{});actual_model=data.get('model',model)
     else:
         data=http_json(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',{
-            'systemInstruction':{'parts':[{'text':SYSTEM}]},'contents':[{'role':'user','parts':[{'text':prompt}]}],
+            'systemInstruction':{'parts':[{'text':instructions}]},'contents':[{'role':'user','parts':[{'text':prompt}]}],
             'generationConfig':{'maxOutputTokens':1600,'responseMimeType':'application/json','responseJsonSchema':SCHEMA}},
             {'x-goog-api-key':key})
         candidates=data.get('candidates',[])
