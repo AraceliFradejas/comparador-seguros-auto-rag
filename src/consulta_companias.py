@@ -84,6 +84,10 @@ def answer_job(job,config,caller=generate):
     result=checked_request(job['pregunta_acotada'])
     if verified and 'answer' in result and not result['answer']['abstencion']:
         draft=result
+        focused=('Me ciño al kilometraje de inicio de la asistencia: vehículo, personas, islas, modalidades y requisitos específicos de traslado por robo u hotel. '
+                 'Respondo con un máximo de seis afirmaciones breves. No desarrollo radios de remolque, elección de taller, recambios, llaves, importes, duraciones ni incompatibilidades de otras prestaciones. '
+                 'Esos datos no cambian el inicio general; no los incluyo por aparecer en páginas cercanas. '
+                 'Conservo las excepciones expresas de los umbrales que sí describo. ')
         review_question=(job['pregunta_acotada']+
             '\nReviso críticamente el siguiente borrador, que no es una fuente. Devuelvo la respuesta final corregida, con el mismo esquema y anclas literales. '+
             'Compruebo cada remisión a artículos, cada umbral y cada excepción frente a las evidencias originales. No confirmo una frase por el mero hecho de tener cita. '+
@@ -91,6 +95,7 @@ def answer_job(job,config,caller=generate):
             'Contrasto todos estos candidatos de distancia localizados en las fuentes: '+', '.join(sorted(required))+'. '+
             'Explico los relevantes para iniciar la asistencia por vehículo y personas, incluyendo restricciones de traslado por robo, hotel y variantes insulares; separo los de otra prestación. '+
             'No utilizo una regla de asistencia sanitaria urgente como si fuera el ámbito de toda asistencia a personas. '+
+            focused+
             'No omito condiciones de modalidades diferentes. Si no puedo responder con respaldo suficiente, me abstengo. Borrador: '+json.dumps(draft['answer'],ensure_ascii=False))
         scoped_config=dict(scoped_config,OPENAI_MODEL=config.get('OPENAI_REVIEW_MODEL','gpt-6.2-sol'),OPENAI_REASONING_EFFORT='low',OPENAI_MAX_OUTPUT_TOKENS='6000')
         result=checked_request(review_question)
