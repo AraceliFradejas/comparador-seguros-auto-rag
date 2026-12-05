@@ -60,16 +60,30 @@ def answer_job(job,config,caller=generate):
     def request(question):
         return caller(question,job['hits'],config=scoped_config,primary=config.get('LLM_PRIMARY','openai'),
                       fallback=config.get('LLM_FALLBACK','gemini') if config.get('GEMINI_API_KEY') else '')
+    from validacion_citas import minimum_distances,distances
+    required=minimum_distances([h['text'] for h in job['hits']]) if verified else set()
+    def completeness(result):
+        answer=result.get('answer')
+        if verified and answer and not answer['abstencion']:
+            described=distances(' '.join(c['texto'] for c in answer['afirmaciones']))
+            missing=required-described
+            if missing:
+                return {'error':'Faltan umbrales presentes en el contexto.',
+                        'attempts':[{'status':'umbrales_sin_describir'}],
+                        'validation_rejections':[{'reason':'umbrales_sin_describir','answer':answer,
+                            'umbrales_pendientes':sorted(missing)}], 'respuesta_rechazada':result}
+        return result
     def checked_request(question):
-        result=request(question)
-        codes={'ancla_invalida','ancla_no_literal','cita_sin_ancla','distancia_sin_ancla','apoyos_ausentes'}
+        result=completeness(request(question))
+        codes={'ancla_invalida','ancla_no_literal','cita_sin_ancla','distancia_sin_ancla','apoyos_ausentes','umbrales_sin_describir'}
         statuses={a.get('status') for a in result.get('attempts',[])}
         if verified and 'error' in result and statuses & codes:
             rejected=result
             payload=json.dumps(result.get('validation_rejections',[]),ensure_ascii=False)
-            result=request(question+'\nMi comprobación local ha rechazado el borrador por '+', '.join(sorted(statuses & codes))+
+            result=completeness(request(question+'\nMi comprobación local ha rechazado el borrador por '+', '.join(sorted(statuses & codes))+
                            '. Corrijo una sola vez: copio las citas literalmente de cada evidencia, asocio todos y solo los identificadores apoyados y no añado distancias sin ancla. '+
-                           'Reviso estas salidas rechazadas como borradores, no como fuentes: '+payload)
+                           'Contrasto también estos candidatos de umbral detectados en el contexto, sin atribuirlos a otra prestación: '+', '.join(sorted(required))+'. '+
+                           'Reviso estas salidas rechazadas como borradores, no como fuentes: '+payload))
             result=dict(result,reparacion_local=rejected)
         return result
     result=checked_request(job['pregunta_acotada'])

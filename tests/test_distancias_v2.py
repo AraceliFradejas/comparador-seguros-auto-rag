@@ -122,3 +122,41 @@ class TypographyAndEllipsisTests(unittest.TestCase):
         validate_quoted(answer,{'E1':source})
         answer['afirmaciones'][0]['apoyos'][0]['cita_literal']='El acceso comienza a partir de 15 km. [...] La asistencia se presta a todos los ocupantes.'
         with self.assertRaises(ProviderFailure):validate_quoted(answer,{'E1':source})
+
+class ClauseBoundaryTests(unittest.TestCase):
+    def test_minimums_and_island_ellipsis_not_negated_maximum(self):
+        from validacion_citas import minimum_distances
+        self.assertEqual(minimum_distances(['Desde el km 0. Para personas a más de 25 km. (15 en las Islas).']),{'0','25','15'})
+        self.assertEqual(minimum_distances(['Taller elegido siempre que no esté a una distancia superior a 100 km.']),set())
+    def test_threshold_split_across_adjacent_pages_gets_both_sources(self):
+        from validacion_citas import resolve_anchors
+        a='La cobertura se presta a partir de una distancia de 25 km del domicilio habitual del'
+        b='tomador cuando resida en la Península, y de 10 km en el caso de las islas.'
+        answer={'abstencion':False,'motivo':'','afirmaciones':[{'texto':'Para personas indico 25 km y 10 km en islas.',
+            'evidencias':['E2'],'apoyos':[{'evidencia':'E2','cita_literal':a+' '+b}]}]}
+        evidence=[dict(id='E1',document_id='A',page_pdf=14,text=a+' Pie de página'),
+                  dict(id='E2',document_id='A',page_pdf=15,text='Encabezado '+b)]
+        answer,changes=resolve_anchors(answer,evidence)
+        self.assertTrue(changes);self.assertEqual(set(answer['afirmaciones'][0]['evidencias']),{'E1','E2'})
+        validate_quoted(answer,{e['id']:e['text'] for e in evidence})
+    def test_no_splicing_non_adjacent_pages(self):
+        from validacion_citas import resolve_anchors
+        a='La cobertura se presta a partir de una distancia de 25 km del domicilio habitual del'
+        b='tomador cuando resida en la Península, y de 10 km en el caso de las islas.'
+        answer={'abstencion':False,'motivo':'','afirmaciones':[{'texto':'Indico 25 km y 10 km.',
+            'evidencias':['E2'],'apoyos':[{'evidencia':'E2','cita_literal':a+' '+b}]}]}
+        evidence=[dict(id='E1',document_id='A',page_pdf=14,text=a),dict(id='E2',document_id='A',page_pdf=18,text=b)]
+        answer,changes=resolve_anchors(answer,evidence)
+        self.assertFalse(changes)
+        with self.assertRaises(ProviderFailure):validate_quoted(answer,{e['id']:e['text'] for e in evidence})
+    def test_incomplete_response_does_not_pass_for_complete(self):
+        calls=[]
+        evidence=[dict(document_id='X',page_pdf=7,text='La asistencia parte desde el km 0. Para personas se presta a más de 37 km.')]
+        job={'producto':'X','documentos':['X'],'pregunta_acotada':'Mi consulta de distancias','hits':evidence,
+             'diagnostico':{'version_recuperacion':'v3_distancias_clausulas_relacionadas'}}
+        def caller(*args,**kwargs):
+            calls.append(1)
+            return {'answer':{'abstencion':False,'motivo':'','afirmaciones':[{'texto':'Desde km 0.','evidencias':['E1']}]}}
+        result=answer_job(job,{},caller=caller)
+        self.assertEqual(len(calls),2);self.assertNotIn('answer',result)
+        self.assertIn('37',result['validation_rejections'][0]['umbrales_pendientes'])

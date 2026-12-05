@@ -81,3 +81,69 @@ def validate_quoted(answer,evidence):
         if not distances(claim['texto'])<=distances(' '.join(quotes)):
             raise ProviderFailure('distancia_sin_ancla')
     return answer
+
+def minimum_distances(evidence):
+    """Detecto candidatos mínimos por lenguaje, sin confundir radios máximos con acceso."""
+    found=set()
+    unit=r'(?:km\.?|kilometros?)'
+    number=r'(?:\d+(?:[.,]\d+)?|[a-z]+(?: y [a-z]+)?)'
+    mention=rf'(?:\b{unit}\s+{number}\b|\b{number}\s*{unit}\b)'
+    prefix=r'(?:desde|a partir|mas(?: alla)? de|mayor a|superior a|y de)(?:\s+(?:el|de|del|una|distancia|domicilio|habitual|declarado|en|poliza|a|los|partir|asegurado)){0,10}\s*\(?$'
+    for raw in evidence:
+        text=normalize(raw)
+        matches=[m for pat in [rf'\b{unit}\s+{number}\b',rf'\b{number}\s*{unit}\b'] for m in re.finditer(pat,text)]
+        for match in matches:
+            before=text[max(0,match.start()-120):match.start()]
+            trigger=re.search(prefix,before)
+            if not trigger:continue
+            # «No esté a una distancia superior a» expresa un máximo, no un mínimo.
+            if re.search(r'\bno\b[^.;]{0,80}(?:superior|mayor) a\s*$',before):continue
+            phrase=match.group()
+            tail=text[match.end():match.end()+110]
+            parent=re.search(r'\(\s*\d+(?:[.,]\d+)?\s*(?:(?:km\.?|kilometros?)\s*)?(?:en|para)\b[^)]{0,80}\)',tail)
+            if parent:phrase+=parent.group()
+            found.update(distances(phrase))
+    return found
+
+
+def resolve_anchors(answer,evidence):
+    """Reasocio solo coincidencias literales, incluido un salto entre páginas contiguas."""
+    changes=[]
+    if not isinstance(answer,dict):return answer,changes
+    by_id={e['id']:e for e in evidence}
+    for claim in answer.get('afirmaciones',[]):
+        if not isinstance(claim,dict) or not isinstance(claim.get('apoyos'),list):continue
+        resolved=[];before_changes=len(changes)
+        for support in claim['apoyos']:
+            if not isinstance(support,dict) or not isinstance(support.get('cita_literal'),str):
+                resolved.append(support);continue
+            key=support.get('evidencia');quote=normalize(support['cita_literal'])
+            if key in by_id and quote in normalize(by_id[key]['text']):
+                resolved.append(support);continue
+            # Primero busco la misma cita completa en otra evidencia del mismo producto recuperado.
+            matches=[e for e in evidence if quote in normalize(e['text'])]
+            if len(matches)==1:
+                resolved.append(dict(support,evidencia=matches[0]['id']))
+                changes.append({'de':key,'a':[matches[0]['id']],'tipo':'coincidencia_literal_unica'})
+                continue
+            split=None;words=quote.split()
+            for left in evidence:
+                for right in evidence:
+                    if left['document_id']!=right['document_id'] or right.get('page_pdf')!=left.get('page_pdf',0)+1:continue
+                    ltext,rtext=normalize(left['text']),normalize(right['text'])
+                    for cut in range(6,len(words)-5):
+                        a,b=' '.join(words[:cut]),' '.join(words[cut:])
+                        start=ltext.find(a);end=rtext.find(b)
+                        if start>=0 and end>=0 and start+len(a)>=len(ltext)-350 and end<=350:
+                            split=[{'evidencia':left['id'],'cita_literal':a},{'evidencia':right['id'],'cita_literal':b}]
+                            break
+                    if split:break
+                if split:break
+            if split:
+                resolved.extend(split);changes.append({'de':key,'a':[p['evidencia'] for p in split],'tipo':'literal_dividida_entre_paginas_contiguas'})
+            else:resolved.append(support)
+        claim['apoyos']=resolved
+        # No añado fuentes ajenas al contexto ni acepto citas inventadas.
+        if len(changes)>before_changes and all(isinstance(a,dict) and 'evidencia' in a for a in resolved):
+            claim['evidencias']=list(dict.fromkeys(a['evidencia'] for a in resolved))
+    return answer,changes

@@ -127,7 +127,8 @@ def call_provider(provider,question,evidence,config):
     try:answer=json.loads(text)
     except (ValueError,TypeError):raise ProviderFailure('JSON_invalido') from None
     if verified:
-        from validacion_citas import validate_quoted
+        from validacion_citas import validate_quoted,resolve_anchors
+        answer,anchor_changes=resolve_anchors(answer,evidence)
         try:
             validate_quoted(answer,{e['id']:e['text'] for e in evidence})
         except ProviderFailure as error:
@@ -136,7 +137,8 @@ def call_provider(provider,question,evidence,config):
             raise
     else:
         validate_answer(answer,{e['id'] for e in evidence})
-    return {'provider':provider,'model':actual_model,'seconds':time.perf_counter()-start,'usage':usage,'answer':answer}
+    return {'provider':provider,'model':actual_model,'seconds':time.perf_counter()-start,'usage':usage,'answer':answer,
+            'anchor_adjustments':anchor_changes if verified else []}
 
 
 def generate(question,chunks,config=None,primary=None,fallback=None,caller=call_provider):
