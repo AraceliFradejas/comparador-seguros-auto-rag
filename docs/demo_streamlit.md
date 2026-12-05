@@ -2,7 +2,7 @@
 
 Soy Araceli Fradejas Muñoz. Mi interfaz principal permite escribir una pregunta y consultar por separado los productos documentados. Si nombro compañías concretas, consulto las reconocidas; si no, consulto los seis productos disponibles. Identifico producto y modalidad y despliego las fuentes de cada respuesta.
 
-Cada producto tiene su propia búsqueda y llamada de generación, con un máximo de dos consultas concurrentes. El fallback puede añadir un intento alternativo ante un fallo técnico transitorio. Mi selector de nombres está limitado a mi corpus; no presupongo una interpretación general de negaciones o formulaciones complejas.
+Cada producto tiene su propia búsqueda y proceso de generación, con un máximo de dos productos concurrentes. Para preguntas de kilometraje, V2 prepara un borrador de Luna, valida las citas literales y solicita la revisión de Sol cuando procede; puede reparar una vez cada fase ante un rechazo local. El fallback puede añadir un intento alternativo ante un fallo técnico transitorio. Mi selector de nombres está limitado a mi corpus; no presupongo una interpretación general de negaciones o formulaciones complejas.
 
 ## Cómo preparo y abro la interfaz
 
@@ -27,4 +27,4 @@ En la vista detallada puedo consultar ejemplos históricos sin corpus ni claves.
 
 Consulto las fuentes y verifico la prestación, su ámbito, condiciones y límites. No interpreto una abstención como ausencia de cobertura ni un fallo técnico como una conclusión contractual. Las modalidades no son necesariamente equivalentes y no puedo confirmar garantías contratadas por una persona.
 
-He comprobado recorridos de interfaz y observado una consulta en navegador para dos productos. No interpreto esa comprobación funcional como evaluación semántica. Documento el estado y los errores pendientes en [mi estado de validación](estado_validacion.md). No he desplegado esta demo públicamente.
+He publicado y comprobado [la demo pública](https://comparador-seguros-auto-araceli.streamlit.app). En la comparación de asistencia posterior a la corrección V2 obtengo seis respuestas sin abstenciones ni incidencias visibles en esa ejecución. Documento el método, las capturas y sus límites en el [Anexo E de la memoria](memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública). Las métricas del test reservado pertenecen a V1 y no las traslado a esta regresión conocida.

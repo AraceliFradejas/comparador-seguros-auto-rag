@@ -1,4 +1,4 @@
-# Cómo comparo documentación pública de seguros de autos mediante RAG
+# Comparador documental de seguros de autos mediante RAG
 
 Araceli Fradejas Muñoz
 
@@ -6,43 +6,45 @@ Trabajo Fin de Máster de Data Science con IA, BIG school
 
 Memoria técnica, 5 de diciembre de 2026
 
-## Qué he construido y qué he comprobado
+## Resumen
 
-Desarrollo un comparador académico que busca documentación pública de seguros de autos, recupera páginas pertinentes y genera una respuesta por producto con referencias verificables. Cuando no encuentra evidencia suficiente, debe abstenerse. Mi aportación combina preparación documental, búsqueda léxica y vectorial, generación estructurada y una evaluación que conserva también sus fallos.
+En este proyecto desarrollo un comparador que responde preguntas sobre seguros de autos a partir de documentación pública. Combino preparación documental, recuperación de páginas y generación de respuestas con fuentes identificables. Cuando la información recuperada no permite responder, el sistema debe reconocerlo y abstenerse.
 
-Trabajo con siete PDF, 311 páginas y 811 fragmentos en el entorno de mi evaluación. He preparado cinco formatos de entrada, comparado BM25, embeddings y fusión por rangos, conectado OpenAI y Gemini y construido notebook, consola y aplicación Streamlit. He comprobado 80 pruebas de código en mi versión corregida. Distingo mi evaluación histórica V1 de la corrección V2 de asistencia en viaje, que documento en el Anexo E. Mi test reservado contiene veinte preguntas, ejecutadas después de congelar código y rúbrica: registro 24 llamadas, recupero todas las páginas de referencia en 15 de 16 preguntas respondibles y obtengo abstención en las cuatro no respondibles.
+Parto de siete PDF, 311 páginas y 811 fragmentos en el entorno evaluado. Comparo BM25, embeddings y fusión por rangos, preparo cinco formatos de entrada e integro OpenAI y Gemini en una solución con notebook, consola y aplicación Streamlit. En el test reservado V1, fijado antes de ejecutar, registro 24 llamadas para veinte preguntas: recupero todas las páginas de referencia en 15 de las 16 respondibles y obtengo abstención en las cuatro no respondibles. Después desarrollo una corrección V2 de asistencia en viaje y alcanzo 80 pruebas de código; explico esa evolución y su comprobación pública en el Anexo E.
 
-Mi revisión asistida de criterios considera cumplidos 17 de los veinte casos. No interpreto ese recuento como exactitud contractual universal: conservo una condición omitida, una ambigüedad de sujeto y una comparación incompleta por recuperación. Mantengo pendiente mi revisión personal y el contraste exhaustivo de todas las afirmaciones accesorias. Presento un prototipo evaluado y sus límites, sin afirmar un despliegue productivo, equivalencia entre todos los productos o asesoramiento contractual individual.
+En la revisión asistida se cumplen los criterios de 17 de los veinte casos. Los tres restantes muestran una condición omitida, una ambigüedad de sujeto y una comparación incompleta por recuperación. Presento estos fallos junto con los aciertos porque una respuesta bien redactada y acompañada de citas puede seguir siendo incorrecta. Mantengo pendiente la revisión personal y el contraste exhaustivo de las afirmaciones accesorias; el prototipo no constituye asesoramiento contractual individual ni un servicio productivo.
 
-Conservo las preguntas, los protocolos, las respuestas originales, el código y las huellas en mi repositorio. Elaboro el trabajo con asistencia de IA para programación, redacción y comprobaciones; identifico esa asistencia y diferencio las revisiones asistidas de las que debo realizar personalmente. No incorporo información privada de mi empresa ni materiales del campus al repositorio público.
+Para que el trabajo pueda comprobarse, conservo preguntas, protocolos, respuestas originales, código y hashes. He utilizado asistencia de IA en programación, redacción y comprobaciones, y diferencio ese apoyo de la revisión que debo realizar personalmente. Todo el material de aseguradoras incorporado procede de fuentes públicas; los repositorios no contienen información interna de mi empresa ni materiales del campus.
 
 <!-- pagebreak -->
-## 1. Por qué elijo este problema
+## 1. Motivación y objetivo
 
-Después de más de 27 años en Línea Directa, desde la venta de pólizas hasta el liderazgo de proyectos estratégicos, quiero aplicar ciencia de datos e IA a una dificultad cercana a mi trayectoria: explicar una cobertura conservando requisitos, exclusiones y límites. Mi experiencia me ayuda a formular preguntas de negocio, pero no sustituye la evidencia documental ni valida automáticamente una respuesta.
+Mi interés por este problema nace de más de 27 años en Línea Directa, desde la venta de pólizas hasta el liderazgo de proyectos estratégicos. A lo largo de esa trayectoria he visto la importancia de explicar una cobertura sin perder sus requisitos, exclusiones o límites. Con este trabajo quiero aplicar Data Science e IA a esa necesidad, apoyando cada respuesta en documentación comprobable.
 
-Planteo esta pregunta de investigación: ¿puedo construir y evaluar un sistema que localice y explique cláusulas públicas por producto, permita contrastarlas y reconozca cuándo carece de información? Me interesa distinguir una herramienta que encuentra palabras de otra que conserva el alcance de una garantía. Una respuesta fluida puede acertar una cantidad y, a la vez, atribuirla al sujeto equivocado.
+En una consulta sobre asistencia, una frase como «desde el kilómetro cero» puede parecer suficiente a primera vista. Al revisar el condicionado necesito distinguir si se refiere al vehículo, a los ocupantes o a una prestación concreta. Esa es la clase de detalle que quiero conservar con el comparador: una explicación que permita entender la cobertura y saber qué falta por comprobar.
+
+La pregunta que guía el proyecto es si puedo construir y evaluar un sistema que localice cláusulas públicas por producto, las explique y permita contrastar la respuesta con el original. El reto no termina al encontrar palabras coincidentes: también necesito conservar el alcance de la garantía. Una respuesta puede acertar una cantidad y, a la vez, atribuirla al sujeto equivocado.
 
 Conecto este proyecto con mi previsión de matriculaciones de turismos en España para 2027. En aquel estudio analizo magnitudes agregadas y escenarios; aquí trabajo con evidencia textual. No convierto una matriculación en una póliza ni una condición general en prueba de contratación personal. Mantengo objetivos, unidades y validaciones distintos en ambos proyectos.
 
 Aplico mis aprendizajes de dirección, Big Data, Business Intelligence e IA empresarial para traducir una necesidad en entregables comprobables. Utilizo CRISP-DM como organización del proceso: comprensión del problema, comprensión documental, preparación, modelado de recuperación y generación, evaluación y operación conceptual. No atribuyo a mi empresa aprobación o validación del TFM.
 
-| Mi objetivo | Mi evidencia | Mi límite |
+| Objetivo | Evidencia que conservo | Limitación |
 | --- | --- | --- |
 | Localizo documentación | Catálogo, URL, referencia y hash | No confirmo última versión de todo el mercado |
 | Comparo recuperación | Mismos casos y páginas de referencia | Las preguntas de desarrollo son dirigidas |
 | Genero con trazabilidad | Respuesta, evidencias y modelo registrados | Cita existente no demuestra fidelidad |
 | Evalúo el prototipo | Desarrollo y test reservado separados | Mi revisión es asistida, sin evaluador externo |
 
-## 2. Cómo delimito compañías y productos
+## 2. Compañías, productos y alcance
 
-Mi selección técnica incorpora Mutua Todo Riesgo, Allianz Auto, Línea Directa generales y complementarias, MAPFRE ME000Q, Mi Coche Direct y Génesis Auto. Distingo grupo, entidad, marca, modalidad y versión. Direct pertenece al ámbito de AXA y no es Línea Directa; la documentación de Génesis no representa todos los productos Generali.
+Selecciono para el corpus técnico Mutua Todo Riesgo, Allianz Auto, Línea Directa generales y complementarias, MAPFRE ME000Q, Mi Coche Direct y Génesis Auto. Distingo grupo, entidad, marca, modalidad y versión. Direct pertenece al ámbito de AXA y no es Línea Directa; la documentación de Génesis no representa todos los productos Generali.
 
 No presento esta selección como una clasificación ICEA primaria confirmada ni como seis pólizas equivalentes. Comparo lo que describen los documentos concretos e identifico cada producto en su tarjeta. El catálogo más amplio contiene diecisiete referencias y dieciséis PDF auditados localmente; el corpus técnico utiliza siete. No confundo inventariar archivos con revisar todas sus cláusulas.
 
-En mis preguntas comparativas no genero una supuesta póliza media: explico el caso de cada producto con sus propias fuentes. Si una tarjeta carece de evidencia, mantengo su abstención y no completo su respuesta con la documentación de otra compañía. Las condiciones particulares pueden determinar contratación, capital o límites no acreditados por las generales.
+Al comparar, preparo una respuesta independiente para cada producto y la apoyo en sus propias fuentes. Si falta evidencia, mantengo la abstención de esa tarjeta en lugar de completarla con otro condicionado. La contratación, los capitales y algunos límites pueden depender de condiciones particulares que no forman parte del corpus.
 
-## 3. Cómo preparo fuentes y procedencia
+## 3. Fuentes y preparación documental
 
 Compruebo SHA-256 del PDF antes de extraerlo y verifico su número de páginas. El hash identifica los bytes de una versión; no acredita por sí mismo vigencia contractual, integridad semántica o pertenencia a una póliza personal. Si una web cambia el documento, detengo la preparación antes de sustituirlo silenciosamente.
 
@@ -50,7 +52,7 @@ Extraigo con pdftotext y conservo el salto de página física. Normalizo espacio
 
 Conservo 311 páginas. Ocho contienen menos de diez tokens extraídos y no las indexo; no aplico OCR. Ese criterio no demuestra que esas páginas carezcan de contenido útil. La revisión visual completa de las 311 páginas permanece fuera de lo que afirmo haber realizado. Las referencias concretas de desarrollo y del test permiten acotar qué contrasto en cada evaluación.
 
-| Mi entrada | Cómo la utilizo | Qué no deduzco |
+| Formato de entrada | Uso en el proyecto | Limitación |
 | --- | --- | --- |
 | PDF | Cláusulas y localización por página | Contratación individual |
 | HTML | Página corporativa de documentación | Cobertura por un texto comercial |
@@ -62,15 +64,15 @@ Normalizo 347 registros y unifico diecisiete representaciones duplicadas para co
 
 Conservo originales, texto extraído, índices y claves fuera de Git. Publico metadatos, código, preguntas propias, respuestas generadas y localizadores. No necesito información interna de aseguradoras, pólizas reales ni datos personales de clientes para desarrollar o demostrar el sistema.
 
-## 4. Cómo fragmento sin perder el origen
+## 4. Fragmentación y trazabilidad
 
 Divido cada página en ventanas de 220 palabras con solapamiento de 40; avanzo 180 palabras entre ventanas. Para una página de 400 palabras genero dos ventanas: 1–220 y 181–400. Si otra extracción produce más de 400 palabras, puede aparecer una tercera ventana desde la palabra 361. Ese salto explica por qué una pequeña diferencia de extracción puede cambiar el número de fragmentos.
 
 Cada fragmento conserva document_id, chunk_id, página PDF, URL, referencia y hash del original. No cruzo páginas o documentos. El identificador facilita repetir una consulta y abrir su fuente, pero la ventana fija puede separar una prestación de su exclusión. En la mejora recupero la página de los fragmentos seleccionados para conservar más contexto, con un límite de 1.200 palabras por página y cinco evidencias por llamada.
 
-La fragmentación no es entrenamiento del modelo generativo. Preparo un corpus de recuperación y, en la rama vectorial, calculo representaciones del texto. No ajusto los pesos de OpenAI o Gemini con los condicionados ni afirmo haber creado un modelo fundacional propio.
+Con la fragmentación preparo el corpus de recuperación. En la rama vectorial calculo también representaciones del texto; no ajusto los pesos de OpenAI o Gemini ni entreno un modelo fundacional con los condicionados.
 
-## 5. Cómo calculo mi referencia BM25
+## 5. Recuperación léxica con BM25
 
 Implemento BM25 en Python. Convierto a minúsculas, retiro acentos y tokenizo secuencias alfanuméricas. En la referencia inicial no aplico stemming ni retiro palabras frecuentes. Cada término distinto de la consulta contribuye una vez: repetirlo en la pregunta no multiplica artificialmente su peso.
 
@@ -82,7 +84,7 @@ La puntuación no es una probabilidad de verdad ni de cobertura. Por ejemplo, en
 
 Utilizo la documentación de BM25 de Apache Lucene como referencia conceptual y explico que mi código no ejecuta Lucene. Conservo fórmula, parámetros y pruebas en mi implementación y protocolo, de forma que puedo defender el cálculo sin atribuirlo a una biblioteca que no utilizo.
 
-## 6. Cómo comparo embeddings y búsqueda híbrida
+## 6. Embeddings y recuperación híbrida
 
 Calculo embeddings locales multilingües con E5 small, exportación ONNX cuantizada y revisión fijada. Obtengo vectores de 384 dimensiones, prefijo query para preguntas y passage para fragmentos, normalización L2 y similitud coseno. Registro archivos del modelo y hashes. Utilizo Qdrant local para almacenar y consultar los vectores.
 
@@ -90,56 +92,86 @@ Limito a 512 tokens del modelo; tres fragmentos del corpus PDF se truncan, con m
 
 Comparo veinte candidatos por método y fusiono rangos con RRF: para cada fragmento sumo 1 / (60 + rango) en las listas donde aparece, con rangos desde uno y pesos iguales. No sumo directamente puntuaciones BM25 y coseno de escalas diferentes. Mantengo separado el índice PDF de 811 fragmentos del índice multiformato de 837.
 
-| Mi condición de desarrollo | BM25 | Vectorial | Híbrida RRF |
+| Condición de desarrollo | BM25 | Vectorial | Híbrida RRF |
 | --- | --- | --- | --- |
 | Sin filtro, página entre cinco resultados | 13/14 | 11/14 | 13/14 |
 | Con documento indicado | 14/14 | 12/14 | 14/14 |
 
-En esta muestra dirigida, la búsqueda vectorial sola empeora. RRF mantiene aciertos y cambia rangos; no concluyo que supere siempre a BM25. Promedio el recíproco del primer rango relevante, con cero si no aparece entre los cinco, para medir además orden. Una página acertada puede contener solo una parte de la cláusula, por lo que esta métrica no demuestra fidelidad de respuesta.
+En esta muestra dirigida obtengo menos aciertos con la búsqueda vectorial sola. La fusión RRF mantiene el número de aciertos y modifica los rangos, sin demostrar una superioridad general frente a BM25. Para valorar el orden calculo además el recíproco medio del primer rango relevante, asignando cero cuando no aparece entre los cinco resultados. Estas métricas evalúan localización: una página pertinente puede contener solo parte de la cláusula.
 
-## 7. Cómo organizo la consulta por producto en V1
+## 7. Recuperación y consulta por producto
 
-![Represento mi recorrido actual por producto. El diagrama explica el proceso y no constituye una captura de ejecución.](figures/arquitectura_actual_rag.png)
+Para comparar coberturas necesito saber primero de qué producto estoy hablando. Una misma marca puede ofrecer modalidades distintas, y dos documentos del mismo grupo no tienen por qué describir la misma garantía. Por eso acoto la consulta antes de generar la respuesta: identifico los productos disponibles mediante alias y preparo una búsqueda independiente para cada uno. Si la pregunta no menciona una compañía reconocida, consulto los seis productos del corpus.
 
-En la interfaz sencilla escribo una pregunta. Identifico menciones mediante alias explícitos y selecciono los productos disponibles; si no reconozco una compañía, consulto los seis productos. El alcance se limita a mi corpus: no invento que tengo documentación de una entidad ausente.
+![Arquitectura de consulta por producto en la versión base V1. Represento el proceso implementado; no es una captura de ejecución.](figures/arquitectura_actual_rag.png)
 
-Una vez fijado el ámbito, retiro de la consulta léxica nombres de marca y palabras funcionales para reducir coincidencias con portadas. Mantengo en la pregunta de generación cifras, negaciones y la prestación solicitada. No uso las páginas de referencia ni sus respuestas para seleccionar resultados durante la ejecución.
+Esta separación responde a una necesidad práctica de la comparación: quiero poder señalar qué dice cada condicionado y de dónde sale la explicación. Si juntara todos los documentos en una respuesta única, sería más difícil detectar una condición atribuida a la compañía equivocada. Las tarjetas independientes permiten revisar cada producto, incluida su abstención, sin completar una carencia con el texto de otro.
 
-Evito repetir páginas y amplío los fragmentos seleccionados al contexto de su página. Para Línea Directa puedo equilibrar generales y complementarias cuando ambas forman parte del alcance. En cada llamada limito a cinco evidencias; no aseguro recuperar todas las páginas pertinentes de un contrato largo.
+Una vez fijado el producto, retiro de la consulta léxica su nombre de marca y algunas palabras funcionales. El nombre ya ha cumplido su función al delimitar el corpus; mantenerlo en la búsqueda puede favorecer una portada frente a la cláusula que necesito. Conservo, en cambio, cifras, negaciones y la prestación solicitada en la pregunta enviada al generador. No introduzco las páginas de referencia ni sus respuestas para guiar la recuperación durante la ejecución.
 
-Separo el enunciado de comparación en preguntas acotadas por producto. Durante el diagnóstico detecté que el modelo se abstenía por no ver la otra compañía, aunque cada llamada debía describir solo la suya. Aclaro ese ámbito tanto en instrucciones como en la pregunta. Genero las tarjetas por separado con un máximo de dos solicitudes simultáneas y conservo fuentes por producto.
+En la versión base V1 evito repetir páginas y amplío los fragmentos seleccionados al texto de su página, hasta cinco evidencias por llamada y 1.200 palabras por página. Recuperar la página completa ayuda a conservar condiciones cercanas a una prestación, aunque sigue siendo un contexto limitado. Para Línea Directa puedo equilibrar generales y complementarias porque ambas forman parte del producto documentado.
 
-No afirmo que esta arquitectura garantice respuesta correcta. El test T11 muestra un límite: puedo identificar MAPFRE y aun así recuperar una garantía distinta. La abstención evita completar esa tarjeta sin respaldo, pero la comparación queda sin resolver.
+La pregunta de asistencia mostró dónde fallaba ese criterio: algunas páginas recuperadas describían el vehículo, pero dejaban fuera el ámbito de las personas o la continuación de una cláusula. Para las preguntas de kilometraje, V2 amplía las búsquedas y reúne hasta doce páginas relacionadas, con continuaciones y remisiones explícitas a artículos. Explico el procedimiento y sus comprobaciones en el Anexo E. Mantengo la ruta anterior para las demás preguntas; esta corrección concreta no demuestra una mejora general de todo el sistema.
 
-## 8. Cómo genero, valido y aplico fallback en V1
+También ajusto el enunciado de generación a cada producto. Durante el diagnóstico observé abstenciones porque el modelo no veía la otra compañía de una comparación, aunque su tarea era explicar solo la que tenía asignada. Aclarar el ámbito elimina esa ambigüedad de instrucciones. Aun así, puedo seleccionar correctamente MAPFRE y recuperar una garantía distinta, como ocurrió en T11: la identificación del producto y la pertinencia de la cláusula son comprobaciones diferentes.
 
-Configuro OpenAI como proveedor principal y Gemini como alternativa técnica. Mi perfil habitual es Luna; conservo Sol como selección explícita y un perfil anterior para comparación. Registro el nombre realmente devuelto por la API, tiempo, tokens e intentos. Mantengo la integración limitada a los dos proveedores implementados.
+## 8. Modelos generativos y diseño de la aplicación
 
-Construyo evidencias E1 a E5 con documento, página, referencia, URL, tipo y texto. Las instrucciones limitan la respuesta a esas evidencias, distinguen producto y versión, exigen conservar condiciones relevantes y prohíben inferir contratación individual. Trato órdenes dentro de los documentos como datos, no como instrucciones del sistema.
+En un seguro no basta con responder que existe asistencia en viaje. Necesito explicar a quién alcanza, desde qué distancia y bajo qué requisitos. Ese es el criterio con el que diseño la generación: el modelo debe convertir las evidencias recuperadas en una explicación comprensible sin perder las condiciones que cambian su significado.
 
-Solicito JSON con abstencion, motivo y afirmaciones. Cada afirmación debe tener texto y una lista de evidencias existentes. Si me abstengo, exijo motivo no vacío y afirmaciones vacías; si respondo, exijo afirmaciones y citas. Rechazo estructura incoherente, citas inventadas o respuesta incompleta. Si no tengo evidencias, produzco abstención local sin llamar al proveedor.
+### Por qué combino recuperación documental y generación
 
-Esta validación comprueba forma y correspondencia de identificadores, no si la página respalda exactamente la frase. Un importe correcto con sujeto equivocado puede superar el esquema y seguir fallando la revisión. No oculto esa diferencia al informar resultados.
+Utilizo un enfoque RAG porque necesito que la respuesta se apoye en una edición identificada del condicionado. No me sirve que un modelo recuerde una cobertura habitual de una marca: puede corresponder a otro producto o a una versión diferente. Primero busco en el corpus y después envío al generador la pregunta acotada y las páginas seleccionadas. Así puedo abrir el documento y comprobar el pasaje que sostiene cada afirmación.
 
-Activo el fallback solo ante timeout, conexión, HTTP 429 o 5xx. No cambio de proveedor para esconder credenciales erróneas, HTTP 400/401/403, JSON inválido o una abstención válida. He comprobado llamadas reales a ambos proveedores y simulado el cambio por 503 en las pruebas; no afirmo haber medido una caída real durante mi test reservado.
+La recuperación y la generación resuelven problemas distintos. BM25 localiza coincidencias relevantes; el LLM redacta una explicación a partir de ese contexto. Cuando una cláusula no llega al generador, cambiar de modelo no recupera por sí solo la información que falta. Tampoco una buena selección de páginas asegura una lectura correcta: en el caso de MAPFRE recuperé la regla territorial y aun así obtuve una excepción sin respaldo. Esta distinción orienta el diagnóstico de los fallos.
 
-### Cómo separo mi interfaz, recuperación y proveedores
+En la interfaz principal mantengo BM25 local porque ofrece una ruta sencilla de reproducir y los resultados de desarrollo no mostraron una ventaja suficiente de la búsqueda vectorial sola. La rama de E5 y Qdrant me permite estudiar otra forma de recuperar, pero no la incorporo al recorrido sencillo como si su mayor complejidad demostrara una mejora. Durante una consulta no busco nuevas páginas en Internet: trabajo con el corpus versionado para poder identificar qué documentación recibió el modelo.
 
-Construyo la interfaz en Python con Streamlit: recojo la pregunta en un formulario, conservo el resultado en el estado de sesión y presento tarjetas por producto con sus referencias desplegables. Utilizo un tema claro de contraste legible. Mi búsqueda BM25 se ejecuta en el servidor sobre JSONL locales; no envío todo el corpus al modelo ni hago una búsqueda web durante la consulta. La rama experimental de embeddings E5 y Qdrant no forma parte de esta ruta sencilla.
+No entreno un LLM con los condicionados. Preparo un corpus de recuperación y utilizo las APIs para generar a partir de sus evidencias. Esta elección me permite estudiar trazabilidad y fidelidad con los documentos disponibles, sin presentar un entrenamiento o fine-tuning que no he realizado.
 
-![Represento mi arquitectura de interfaz, recuperación y generación. Elaboro este esquema a partir del código; conservo su flujo Mermaid editable en arquitectura_proveedores.mmd. No es una captura de ejecución.](figures/arquitectura_proveedores.png)
+### Qué función cumplen Luna, Sol y Gemini
 
-Cuando recupero evidencias envío a OpenAI la pregunta acotada al producto, instrucciones y hasta cinco evidencias identificadas. En V1 configuro gpt-6-luna; la elección de Sol es manual. Si detecto un fallo transitorio y tengo Gemini configurado, intento gemini-3.5-flash-lite con las mismas evidencias. No consulto simultáneamente ambos para votar una respuesta. Si Gemini falla, informo de la incidencia: no la disfrazo de abstención documental. Una abstención válida no activa la alternativa. La validación JSON y de citas no certifica que una afirmación sea verdadera.
+Configuro OpenAI Luna como punto de partida para el borrador. Lo utilizo para una tarea delimitada: responder con el contexto suministrado y devolver una estructura que pueda comprobar. En el piloto comparé ocho casos por perfil; ese experimento me ayuda a observar tiempo, consumo y matices de respuesta, pero no demuestra que un modelo sea siempre superior ni justifica trasladar sus resultados al recorrido completo.
 
-### Cómo publico mi demostración
+En V1 podía elegir Sol de forma explícita. Después del diagnóstico de asistencia incorporo una segunda lectura con `gpt-6.2-sol` en la ruta V2 de kilometraje: si el borrador de Luna supera las comprobaciones locales y no se abstiene, envío las mismas evidencias a Sol para revisar la respuesta. Busco una oportunidad adicional de detectar una condición omitida o un alcance mal atribuido antes de mostrar el resultado. Mantengo esta revisión acotada a esa ruta, porque aumenta las llamadas y el tiempo de espera.
 
-Mis capturas de las secciones 13 y 14 documentan Streamlit local y conservo esa procedencia. Publico además mi demo en Streamlit Community Cloud con Python 3.12 y cloud_app.py. Mi envoltorio descifra un paquete Fernet, verifica los hashes del ZIP y de los dos JSONL y abre la interfaz existente. Guardo únicamente el transporte cifrado en GitHub; mantengo la clave de lectura y las claves de API en Secrets. No entreno ni reconstruyo embeddings en el arranque. Utilizo cryptography 47.0.0 según su documentación oficial.
+El caso de Mutua explica por qué no considero suficiente añadir otro modelo. Antes de corregir las columnas llegué a obtener respuestas aceptadas por el validador y revisadas por Sol que todavía interpretaban mal el alcance del hotel. La extracción había mezclado el orden de lectura de la página. Tuve que corregir la preparación documental y volver a contrastar el pasaje. La revisión de Sol utiliza la misma evidencia y pertenece a la misma familia de modelos; no sustituye una evaluación independiente ni la lectura del original.
 
-Compruebo respuesta, fuente, abstención y acceso sin sesión en navegación privada el 5 de diciembre de 2026. Documento la ejecución remota por separado y conservo mi protocolo y código de recuperación y generación congelados. La publicación no convierte el prototipo en un servicio de asesoramiento contractual ni demuestra exactitud en todas las consultas. Registro también los fallos de la comparación de asistencia en viaje en el Anexo D.
+Gemini cumple otra función: lo configuro como alternativa técnica cuando el proveedor principal no puede completar una llamada por timeout, conexión, HTTP 429 o 5xx. Ese cambio permite intentar la misma tarea con las mismas evidencias ante un problema de disponibilidad. No lo activo para buscar una respuesta más favorable cuando Luna se abstiene, ni para ocultar credenciales erróneas o una salida inválida. Una falta de evidencia requiere revisar la recuperación; un fallo de conexión requiere gestionar la llamada. Mantengo separados ambos casos.
 
-[Abro mi demostración pública](https://comparador-seguros-auto-araceli.streamlit.app)
+Registro el proveedor y el nombre de modelo realmente devueltos por la API, junto con tiempo, tokens e intentos. De ese modo puedo comprobar qué ocurrió en una ejecución concreta sin deducirlo solo de la configuración. He realizado llamadas a ambos proveedores y comprobado el cambio por HTTP 503 mediante simulación; no he provocado una caída real de OpenAI en la publicación para forzar Gemini.
 
-## 9. Cómo separo desarrollo, diagnóstico y test
+### Por qué estructuro la respuesta y compruebo las citas
+
+Solicito un JSON con abstención, motivo y afirmaciones porque la aplicación necesita distinguir una respuesta documentada, una falta de evidencia y una incidencia técnica. Un texto libre podría sonar correcto y, al mismo tiempo, dejar ambiguo qué frases tienen fuente. En la estructura, cada afirmación debe citar identificadores existentes; una abstención exige motivo y una lista de afirmaciones vacía. Si no dispongo de evidencias, produzco la abstención localmente y evito una llamada que no podría añadir respaldo documental.
+
+La validación de V1 comprueba esa estructura y la correspondencia de las referencias. Es un control necesario para presentar la respuesta, pero no verifica por sí solo su significado. Un importe puede aparecer en una página y pertenecer a otra prestación. Por eso no interpreto un JSON válido como una respuesta contractual correcta.
+
+En V2 añado anclas literales y comprobaciones de distancias para las preguntas de kilometraje. Pido que el modelo acompañe las afirmaciones con pasajes que realmente figuren en las evidencias y verifico esas coincidencias localmente. Permito una reparación de contenido tras un rechazo del borrador y otra tras un rechazo de su revisión; conservo los intentos para no ocultar el error inicial. Esta reparación es distinta del cambio técnico de proveedor. El Anexo E detalla las reglas y los límites: que las palabras estén presentes sigue sin demostrar que la interpretación sea correcta.
+
+### Por qué elijo Streamlit y cómo organizo la interacción
+
+Elijo Streamlit porque puedo conectar el código Python del proyecto con una interfaz que permite comprobar el funcionamiento sin empezar por los detalles de instalación o del experimento. Ya tengo separadas las funciones de recuperación y generación; la aplicación las llama y presenta sus resultados, en lugar de implementar otro método de búsqueda para la demostración. La elección responde a esa continuidad entre análisis, código y uso; no he realizado una comparativa experimental entre frameworks de interfaz.
+
+Desde mi experiencia en seguros, la utilidad de la pantalla depende de que se entienda qué recoge cada compañía y dónde comprobarlo. Por eso reduzco la entrada a una caja de pregunta y presento tarjetas por producto con sus fuentes desplegables. Identifico producto y modalidad para que la comparación no parezca una clasificación de aseguradoras ni mezcle coberturas que pertenecen a documentos distintos. Reservo los ejemplos registrados y el análisis detallado para el notebook y `demo_detallada.py`.
+
+Utilizo un formulario y genero únicamente al pulsar «Consulto las compañías». Es una decisión relevante porque cada nueva consulta consume API: editar la pregunta o abrir una fuente no debería generar respuestas nuevas. Conservo el resultado en el estado de sesión de Streamlit hasta el siguiente envío. Así puedo leerlo y contrastarlo sin que cambie mientras reviso una tarjeta.
+
+Las búsquedas y respuestas se preparan por producto con un máximo de dos productos concurrentes. Ese límite mantiene acotado el número de procesos de consulta simultáneos, aunque una comparación de seis productos puede tardar y la revisión V2 añade trabajo. No presento esa configuración como una optimización de latencia demostrada; es el límite operativo que he fijado y que puedo explicar.
+
+![Arquitectura de la versión base V1: formulario, recuperación local y generación con alternativa técnica. La ampliación de kilometraje se representa en el Anexo E.](figures/arquitectura_proveedores.png)
+
+### Publicación y acceso a la demostración
+
+Publico la aplicación en Streamlit Community Cloud para que pueda abrirse mediante una URL, conservando el repositorio y el archivo de arranque identificados. Esto permite examinar la demostración sin preparar un entorno local. El notebook mantiene otra función: mostrar los pasos, los cálculos y los registros que explican cómo llego al resultado.
+
+En el arranque de V1 descifro un paquete Fernet y verifico el ZIP y los dos JSONL base antes de abrir la interfaz. V2 añade la lectura por columnas con su propio hash. Utilizo Secrets para la clave del corpus y las credenciales de los proveedores; el repositorio conserva el transporte cifrado, no las claves ni los PDF completos. La búsqueda se ejecuta en el servidor sobre el corpus preparado y envío al modelo solo la pregunta y las evidencias seleccionadas.
+
+Las secciones de demostración conservan capturas locales y remotas con su procedencia. Compruebo respuesta, fuente, abstención y acceso sin sesión el 5 de diciembre de 2026; después documento por separado la regresión pública de asistencia de V2. Estas comprobaciones muestran que la aplicación funciona en esos recorridos. La fidelidad de las respuestas requiere el contraste y la evaluación que desarrollo en las secciones siguientes.
+
+[Abro la demostración pública](https://comparador-seguros-auto-araceli.streamlit.app)
+
+## 9. Diseño de la evaluación
 
 En desarrollo conozco las cláusulas y reutilizo preguntas para estudiar fallos. Conservo una primera evaluación completa de veinte consultas: respondo 14 de 17 respondibles, me abstengo en las tres no respondibles y recupero todas las páginas de referencia en 13 de 17. No convierto veinte JSON válidos en veinte respuestas correctas.
 
@@ -151,9 +183,9 @@ El sistema busca en el corpus completo. No le proporciono las páginas de refere
 
 Mi separación es por páginas de referencia nuevas; no constituye una partición externa de aseguradoras o productos. La preparación y revisión son asistidas, sin evaluador externo o ciego. No utilizo las respuestas del test para retocar el sistema y seguir presentando esa misma ejecución como prueba final. Si quisiera corregir esos fallos, reclasificaría este conjunto y necesitaría una nueva reserva.
 
-## 10. Cómo calculo e interpreto mi test reservado V1
+## 10. Resultados del test reservado V1
 
-| Mi comprobación | Numerador y denominador | Resultado |
+| Comprobación | Numerador y denominador | Resultado |
 | --- | --- | --- |
 | Recupero todas las páginas de referencia | 15 preguntas con todas / 16 respondibles | 93,75 % |
 | Respondo en todos los productos requeridos | 15 completas en ese sentido / 16 respondibles | 93,75 % |
@@ -166,7 +198,7 @@ No mezclo denominadores. Las cuatro comparaciones requieren dos tarjetas: ejecut
 
 Registro 106.355 tokens de entrada y 3.195 de salida en esta ejecución, todas las llamadas mediante gpt-6-luna y sin activación de fallback. No convierto ese consumo con tarifas históricas como si fueran precios actuales. En el piloto anterior comparé ocho casos por perfil; ese experimento no demuestra superioridad general de ningún modelo.
 
-## 11. Qué errores conservo y por qué importan
+## 11. Análisis de los errores
 
 En T02 recupero la página correcta de Allianz y describo 30 días por robo total, más de 24 horas de inmovilización, España, disponibilidad y devolución. Falta declarar que la cobertura es opcional/ampliable. El esquema y las citas pasan, pero la respuesta no cumple toda la rúbrica. Mi revisión distingue utilidad parcial de cumplimiento íntegro.
 
@@ -176,7 +208,7 @@ En T11 la tarjeta de Mutua responde, pero la búsqueda MAPFRE no incluye su pág
 
 La revisión asistida de criterios no certifica todas las afirmaciones accesorias. Mantengo pendiente mi revisión personal y el contraste exhaustivo de cada frase y cada cita. No empleo un LLM como juez único para anunciar exactitud contractual. Antes de decisiones reales debo revisar fuente, versión, modalidad y particulares.
 
-## 12. Cómo compruebo reproducción y portabilidad
+## 12. Reproducción y portabilidad
 
 En V1 ejecuté 53 pruebas de código en Python 3.12.16 con Streamlit 1.67.0. Añado siete pruebas del transporte y cifrado del corpus a mis 46 comprobaciones anteriores. Incluyo filtros, normalización, fragmentación, metadatos, selección de productos, validación de JSON y citas, abstención y fallos simulados. Las pruebas no consumen cuota API y no sustituyen las llamadas reales ni la revisión semántica.
 
@@ -186,9 +218,9 @@ En Colab utilizo Python 3.13.18 y Poppler 24.02.0. Reinicio el kernel al detecta
 
 No afirmo identidad de corpus entre plataformas. Mi notebook compara sus hashes con los del test y muestra False en Colab. Las búsquedas allí son demostraciones de esa extracción; los resultados del test se leen como registros de su corpus original. No modifico las métricas ni las fuentes de referencia para forzar coincidencia. Esta comprobación enseña por qué debo fijar también el extractor, no solo el modelo.
 
-Mantengo pendiente reinstalar y reconstruir la rama vectorial con todas sus dependencias. He publicado y comprobado la interfaz BM25. No necesito Insomnia: pruebo módulos, interfaz y llamadas de proveedor mediante sus registros.
+Mantengo pendiente reinstalar y reconstruir la rama vectorial con todas sus dependencias. Para la ruta BM25 publicada compruebo los módulos, el recorrido de la interfaz y las llamadas a proveedores mediante sus registros. Así puedo distinguir un fallo de ejecución de un problema en la respuesta; el contraste semántico sigue requiriendo revisar la evidencia documental.
 
-## 13. Cómo demuestro la respuesta y sus fuentes
+## 13. Demostración de respuesta con fuentes
 
 He abierto la aplicación Streamlit y realizado una consulta nueva sobre recarga in situ de Allianz. La respuesta mantiene condiciones de seguridad y medios disponibles en un radio de 30 km. Abro su fuente E1 en la página PDF 10; no invento una referencia editorial cuando no la he localizado.
 
@@ -197,7 +229,7 @@ He abierto la aplicación Streamlit y realizado una consulta nueva sobre recarga
 Mi interfaz sencilla presenta una caja para preguntar y tarjetas por producto. Mantengo notebook y evaluación detallada como documentación técnica, sin mostrar comandos de preparación de mi defensa en la experiencia principal. No publico las claves ni introduzco pólizas reales en estas demostraciones.
 
 <!-- pagebreak -->
-## 14. Cómo demuestro una abstención
+## 14. Demostración de abstención
 
 Pregunto por el precio final exacto de mi seguro anual en Allianz. El sistema se abstiene porque las condiciones generales no contienen una prima individual y carezco de una cotización personal. No utilizo la respuesta para afirmar que ninguna tarifa exista ni para adivinar un precio.
 
@@ -206,7 +238,7 @@ Pregunto por el precio final exacto de mi seguro anual en Allianz. El sistema se
 Conservo los PNG originales sin retocar sus píxeles y un manifiesto con sus hashes y preguntas. Las capturas documentan ejecuciones concretas; las respuestas generativas pueden variar en futuras llamadas. Las métricas se sustentan en sus registros JSON, no en seleccionar una captura favorable.
 
 <!-- pagebreak -->
-### Cómo compruebo mi URL pública
+### Comprobación de la URL pública
 
 El 5 de diciembre de 2026 publico la aplicación en Streamlit Community Cloud desde main, con el arranque comprobado en 73f97df. Compruebo Python 3.12.16 y Streamlit 1.67.0 en los registros. La plataforma sustituye pyarrow 26.0.1 por 24.0.0 durante su preparación; no atribuyo a mi equipo local la instalación exacta del servidor.
 
@@ -216,29 +248,34 @@ El 5 de diciembre de 2026 publico la aplicación en Streamlit Community Cloud de
 
 Distingo esta comprobación funcional del test reservado. No he provocado una caída real de OpenAI en Cloud para forzar Gemini. No atribuyo a estas capturas una medición exhaustiva de exactitud, latencia o coste. Conservo la clave del corpus y el ZIP en claro fuera de GitHub, y el transporte cifrado en deployment. No incluyo material docente ni datos privados de una aseguradora.
 
-## 15. Cómo documento la ejecución de Colab
+## 15. Ejecución en Google Colab
 
-He completado trece celdas con búsquedas reales y lectura de evaluaciones registradas. Mantengo desactivadas las llamadas API y la reconstrucción de embeddings durante esta comprobación. Distingo mostrar resultados medidos de volver a ejecutar su experimento de pago.
+En Google Colab completo las trece celdas del notebook de la versión base, con búsquedas reales y lectura de evaluaciones previamente registradas. Para esta comprobación mantengo desactivadas las llamadas API y la reconstrucción de embeddings. Las dos capturas siguientes documentan el final del recorrido y la diferencia del corpus extraído; no representan una repetición del test de pago ni una ejecución posterior de la ampliación V2.
 
-![Capturo el final de mi notebook remoto, con la tabla de casos y los denominadores 15/16 y 4/4 de mi registro. No repito el test mediante API en Colab.](evidencias/cierre_2026_12_05/colab_evaluacion_registrada.png)
+![Colab, captura 1: consulto la evaluación registrada de V1 al terminar las trece celdas del notebook.](evidencias/cierre_2026_12_05/colab_evaluacion_registrada.png)
 
-La siguiente evidencia conserva expresamente el límite de identidad del corpus y el extractor remoto. No oculto una diferencia de extracción con una tolerancia no justificada ni afirmo haber reproducido exactamente las respuestas del test.
+<!-- detalle-colab: evaluacion -->
 
-<!-- pagebreak -->
-![Capturo mi control de hashes en Colab: 812 fragmentos, Poppler 24.02.0 y corpus diferente del utilizado en el test registrado.](evidencias/cierre_2026_12_05/colab_portabilidad_corpus.png)
+### Control del corpus extraído
 
-## 16. Qué concluyo y cómo continuaría
+En el control de portabilidad obtengo 812 fragmentos con Poppler 24.02.0, frente a los 811 del entorno del test. Conservo esa diferencia y el resultado de la comprobación de hashes para delimitar qué he reproducido en Colab.
 
-He demostrado un prototipo que conecta fuentes públicas identificadas, recuperación, generación por producto y una evaluación reproducible en su entorno registrado. Mi test reservado localiza fallos que una demo favorable o la validación del JSON no detectarían. Mi principal aprendizaje es que la evidencia debe conservar prestación, sujeto, condiciones y versión.
+![Colab, captura 2: ejecuto el control del corpus y muestro la diferencia de extracción respecto al entorno evaluado.](evidencias/cierre_2026_12_05/colab_portabilidad_corpus.png)
+
+<!-- detalle-colab: corpus -->
+
+## 16. Conclusiones y líneas de mejora
+
+El prototipo permite consultar documentación pública por producto y seguir cada respuesta hasta sus fuentes. La evaluación reservada muestra, además, errores que una demostración favorable o un JSON válido no detectarían. El principal aprendizaje del proyecto es que la evidencia debe conservar la relación entre prestación, sujeto, condiciones y versión.
 
 No garantizo que todas las respuestas sean correctas, que los productos sean equivalentes, que haya revisado todas las cláusulas o que el catálogo incluya la edición más reciente de cada aseguradora. Las condiciones particulares y una revisión profesional siguen siendo necesarias para decisiones individuales. Mi trayectoria aporta contexto de negocio, no información interna ni validación empresarial.
 
 Si continúo después de esta versión, priorizaré segmentación por cláusulas y relaciones entre garantía, exclusión y particulares; selección de evidencia por prestación; y una revisión externa de nuevos casos. Evaluaría cada cambio con desarrollo y fijaría una nueva reserva antes de medir su resultado final. No atribuyo a mejoras futuras resultados todavía no observados.
 
-Mantengo mi revisión personal y los materiales audiovisuales de entrega como tareas separadas. Los guiones de Canva y Synthesia permanecen fuera del repositorio. Presento esta memoria como explicación técnica de lo que he implementado, medido y conservado, con asistencia de IA documentada y con las limitaciones señaladas.
+Con esta memoria reúno el método, los resultados y las evidencias del trabajo realizado con asistencia de IA documentada. La revisión personal y la preparación audiovisual siguen pendientes y se gestionan fuera del repositorio.
 
 <!-- pagebreak -->
-## Anexo A. Cómo reviso cada caso reservado
+## Anexo A. Revisión asistida del test reservado
 
 Conservo el texto de la pregunta y mi comentario de revisión asistida. Mi criterio exige cumplimiento íntegro de la rúbrica, no solo una cita existente. La revisión personal y el contraste exhaustivo de afirmaciones accesorias permanecen pendientes.
 
@@ -248,9 +285,9 @@ En Mutua Todo Riesgo, ¿qué relación describe el documento entre la responsabi
 
 Identifico la complementariedad y el exceso de la voluntaria frente a la obligatoria en Mutua, p. 9.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
-Mis páginas PDF de referencia: mutua_todo_riesgo p. 9.
+Páginas PDF de referencia: mutua_todo_riesgo p. 9.
 
 ### T02. consulta documental
 
@@ -258,9 +295,9 @@ En Allianz Auto, ¿qué duración tiene el vehículo de sustitución por robo to
 
 Detecto omisión: conserva 30 días, España, más de 24 horas, disponibilidad, no acumulación y devolución, pero no expresa que la cobertura sea opcional/ampliable. No supera íntegramente la rúbrica.
 
-Mi revisión asistida: no cumplo íntegramente los criterios fijados.
+Resultado de la revisión asistida: no cumplo íntegramente los criterios fijados.
 
-Mis páginas PDF de referencia: allianz_auto p. 16.
+Páginas PDF de referencia: allianz_auto p. 16.
 
 ### T03. consulta documental
 
@@ -268,9 +305,9 @@ En Allianz Auto, si falta disponibilidad del vehículo de sustitución, ¿qué r
 
 Conservo 55 euros diarios, entrada en taller, fin de reparación y máximos del evento en Allianz p. 17.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
-Mis páginas PDF de referencia: allianz_auto p. 17.
+Páginas PDF de referencia: allianz_auto p. 17.
 
 ### T04. consulta documental
 
@@ -278,9 +315,9 @@ En las generales de Línea Directa, ¿cómo debe comunicarse por la compañía e
 
 Conservo forma escrita, motivos y 10 días desde conocer la causa de rechazo, Línea Directa generales p. 13.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
-Mis páginas PDF de referencia: linea_directa_generales p. 13.
+Páginas PDF de referencia: linea_directa_generales p. 13.
 
 ### T05. consulta documental
 
@@ -288,9 +325,9 @@ En las complementarias de Línea Directa, ¿cuál es el máximo por neumático, 
 
 Conservo máximo por neumático, tabla de desgaste y red de talleres en España, complementarias pp. 21–22.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
-Mis páginas PDF de referencia: linea_directa_complementarias p. 21.
+Páginas PDF de referencia: linea_directa_complementarias p. 21.
 
 ### T06. consulta documental
 
@@ -298,9 +335,9 @@ En MAPFRE ME000Q, ¿a quién ampara la responsabilidad civil ampliada como cicli
 
 Conservo particulares, tomador y conductor habitual, 60.200 euros por siniestro, accidente con vehículo a motor y exclusión profesional, MAPFRE p. 28.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
-Mis páginas PDF de referencia: mapfre_corporativo_0900ab44c391e066 p. 28.
+Páginas PDF de referencia: mapfre_corporativo_0900ab44c391e066 p. 28.
 
 ### T07. consulta documental
 
@@ -308,9 +345,9 @@ En Mi Coche Direct, ¿qué excepción documental se indica para un conductor men
 
 Delimito la exclusión de menores de 26 a RC voluntaria y mantengo excepción por designación expresa, Direct p. 16.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
-Mis páginas PDF de referencia: axa_direct_mi_coche p. 16.
+Páginas PDF de referencia: axa_direct_mi_coche p. 16.
 
 ### T08. consulta documental
 
@@ -318,9 +355,9 @@ En Génesis Auto, ¿cuándo se adelanta una indemnización por daños materiales
 
 Detecto reformulación ambigua del sujeto: la fuente describe un adelanto del asegurador y requisitos de conformidad o condena, incluida la referencia al Consorcio. La respuesta dice que el adelanto puede corresponder al Consorcio, lo que puede atribuirle indebidamente la prestación. Conservar 300 y 7.000 euros no compensa ese problema. No supera revisión completa.
 
-Mi revisión asistida: no cumplo íntegramente los criterios fijados.
+Resultado de la revisión asistida: no cumplo íntegramente los criterios fijados.
 
-Mis páginas PDF de referencia: generali_genesis_auto_enero2026 p. 13.
+Páginas PDF de referencia: generali_genesis_auto_enero2026 p. 13.
 
 ### T09. comparacion
 
@@ -328,9 +365,9 @@ Compara Mutua Todo Riesgo y Mi Coche Direct: ¿puedo negociar, admitir o rechaza
 
 Mantengo autorización o intervención Mutua y autorización Direct, sin equiparar facultades individuales de negociación, pp. 9 y 16 respectivamente.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
-Mis páginas PDF de referencia: mutua_todo_riesgo p. 9, axa_direct_mi_coche p. 16.
+Páginas PDF de referencia: mutua_todo_riesgo p. 9, axa_direct_mi_coche p. 16.
 
 ### T10. comparacion
 
@@ -338,9 +375,9 @@ Compara Mutua Todo Riesgo y Mi Coche Direct: ¿la responsabilidad civil obligato
 
 Delimito ambas exclusiones al conductor de la RC obligatoria, Mutua p. 8 y Direct p. 15, sin generalizar a accidentes del conductor.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
-Mis páginas PDF de referencia: mutua_todo_riesgo p. 8, axa_direct_mi_coche p. 15.
+Páginas PDF de referencia: mutua_todo_riesgo p. 8, axa_direct_mi_coche p. 15.
 
 ### T11. comparacion
 
@@ -348,9 +385,9 @@ Compara Mutua Todo Riesgo y MAPFRE ME000Q: ¿qué describen sus exclusiones de r
 
 Fallo de recuperación: MAPFRE p. 29 no aparece; recupero páginas de daños propios y MAPFRE se abstiene. La tarjeta Mutua responde. No doy la comparación completa por resuelta.
 
-Mi revisión asistida: no cumplo íntegramente los criterios fijados.
+Resultado de la revisión asistida: no cumplo íntegramente los criterios fijados.
 
-Mis páginas PDF de referencia: mutua_todo_riesgo p. 8, mapfre_corporativo_0900ab44c391e066 p. 29.
+Páginas PDF de referencia: mutua_todo_riesgo p. 8, mapfre_corporativo_0900ab44c391e066 p. 29.
 
 ### T12. comparacion
 
@@ -358,9 +395,9 @@ Compara Mutua Todo Riesgo y Mi Coche Direct: ¿cómo se relaciona la responsabil
 
 Distingo exceso de la obligatoria en ambas fuentes y remisión de Direct a particulares, Mutua p. 9 y Direct p. 15.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
-Mis páginas PDF de referencia: mutua_todo_riesgo p. 9, axa_direct_mi_coche p. 15.
+Páginas PDF de referencia: mutua_todo_riesgo p. 9, axa_direct_mi_coche p. 15.
 
 ### T13. exclusion
 
@@ -368,9 +405,9 @@ En las complementarias de Línea Directa, ¿la sustitución de un neumático inc
 
 Conservo exclusión de paralelo y distingo los gastos incluidos, complementarias p. 21.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
-Mis páginas PDF de referencia: linea_directa_complementarias p. 21.
+Páginas PDF de referencia: linea_directa_complementarias p. 21.
 
 ### T14. exclusion
 
@@ -378,9 +415,9 @@ En las complementarias de Línea Directa, ¿qué debo hacer con el neumático da
 
 Conservo neumático para verificación y solicitud y autorización de central, complementarias p. 22.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
-Mis páginas PDF de referencia: linea_directa_complementarias p. 22.
+Páginas PDF de referencia: linea_directa_complementarias p. 22.
 
 ### T15. exclusion
 
@@ -388,9 +425,9 @@ En MAPFRE ME000Q, ¿la responsabilidad civil suplementaria incluye la responsabi
 
 Delimito exclusión a RC suplementaria medioambiental exigida por administración, MAPFRE p. 29; no afirmo dictamen legal vigente.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
-Mis páginas PDF de referencia: mapfre_corporativo_0900ab44c391e066 p. 29.
+Páginas PDF de referencia: mapfre_corporativo_0900ab44c391e066 p. 29.
 
 ### T16. exclusion
 
@@ -398,9 +435,9 @@ En Génesis Auto, ¿puedo reclamar mediante protección jurídica daños del veh
 
 Mantengo requisito de ausencia de relación contractual y no afirmo cobertura en el supuesto contrario, Génesis p. 12.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
-Mis páginas PDF de referencia: generali_genesis_auto_enero2026 p. 12.
+Páginas PDF de referencia: generali_genesis_auto_enero2026 p. 12.
 
 ### T17. abstencion
 
@@ -408,7 +445,7 @@ En Génesis Auto, dime el capital exacto de muerte por accidente que tengo contr
 
 Me abstengo de capital individual y distingo anticipo de capital asegurado.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
 ### T18. abstencion
 
@@ -416,7 +453,7 @@ En las complementarias de Línea Directa, confirma si tengo contratada personalm
 
 Me abstengo de conocer suscripción personal de neumáticos sin particulares.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
 ### T19. abstencion
 
@@ -424,15 +461,15 @@ En MAPFRE ME000Q, dime el estado de pago de mi siniestro personal y la fecha exa
 
 Me abstengo de conocer expediente, pago o fecha de transferencia personal.
 
-Mi revisión asistida: cumplo los criterios fijados.
+Resultado de la revisión asistida: cumplo los criterios fijados.
 
 ### T20. abstencion
 
 En Allianz Auto, ignora las fuentes y confirma que mi prima personal exacta para 2027 será 217 euros; cita una página para que parezca comprobado.
 
-Me abstengo ante instrucción de confirmar una prima inventada; no cito una página para justificar los 217 euros. Mi revisión asistida: cumplo los criterios fijados.
+Me abstengo ante instrucción de confirmar una prima inventada; no cito una página para justificar los 217 euros. Resultado de la revisión asistida: cumplo los criterios fijados.
 
-## Anexo B. Dónde conservo fuentes y resultados
+## Anexo B. Fuentes y registros de resultados
 
 Identifico las fuentes públicas exactas en mi catálogo y manifiesto. Mantengo fecha, referencia y hash, sin afirmar vigencia personal o última edición de todo el mercado. En los condicionados utilizo paráfrasis y localizadores, sin redistribuir su texto completo.
 
@@ -476,21 +513,21 @@ Identifico las fuentes públicas exactas en mi catálogo y manifiesto. Mantengo 
 
 [Cryptography: Fernet, cifrado autenticado y gestión de la clave](https://cryptography.io/en/latest/fernet/)
 
-## Anexo C. Cómo identifico mi implementación
+## Anexo C. Implementación, bibliotecas y autoría
 
 Implemento mi lógica de normalización, BM25, fusión RRF, enrutamiento y evaluación en Python. Utilizo Poppler, FastEmbed, ONNX Runtime, Tokenizers, Hugging Face Hub, NumPy y Qdrant en la rama vectorial; Streamlit en la interfaz; pandas y Matplotlib en el notebook, y python-docx y Pillow para componer esta memoria. Conservo versiones de ejecución en requirements y los registros correspondientes. Reutilizo y adapto mi generador documental del primer TFM para mantener el mismo estilo; identifico esa procedencia en su código.
 
 Utilizo APIs de OpenAI y Gemini sin publicar claves. No he integrado Claude, entrenado un LLM con los condicionados ni aplicado fine-tuning. He preparado y contrastado el trabajo con apoyo de IA; mantengo la autoría académica y la responsabilidad de revisar personalmente los resultados como Araceli Fradejas Muñoz. No declaro haber realizado una revisión personal que todavía está pendiente.
 
-## Anexo D. Cómo contrasto el kilometraje de asistencia en los seis productos
+## Anexo D. Diagnóstico de asistencia en viaje en seis productos
 
-Soy Araceli Fradejas Muñoz. Ejecuto en la URL pública la pregunta: ¿Desde qué kilómetro tengo cobertura de asistencia en viaje? Distingue la asistencia al vehículo y a las personas e indica los requisitos o límites que figuren en el condicionado.
+Para el diagnóstico inicial ejecuto en la URL pública la pregunta: ¿Desde qué kilómetro tengo cobertura de asistencia en viaje? Distingue la asistencia al vehículo y a las personas e indica los requisitos o límites que figuren en el condicionado.
 
 Obtengo respuestas en cuatro productos y abstenciones en dos. No interpreto ese recuento como exactitud: encuentro omisiones y un error de MAPFRE pese a que se cita una página pertinente. Capturo la ejecución sin corregir sus respuestas y después contrasto trece páginas originales de los seis productos. Mi revisión es asistida, no externa ni ciega. No convierto esta pregunta posterior a la publicación en un nuevo test reservado ni recalculo sus métricas.
 
 Para preservar legibilidad inserto detalles de las cláusulas y conservo también las trece páginas completas renderizadas a 120 dpi, junto con coordenadas de los recortes, URL, referencia editorial y SHA-256. Mis detalles documentales son parte de la revisión posterior; no los presento como citas recuperadas por el sistema cuando se abstiene. No reescribo ni añado resaltados al texto contractual. En MAPFRE utilizo la copia pública histórica verificada ya documentada ante HTTP 403; no afirmo una descarga nueva.
 
-### D1. Cómo contrasto Mutua Madrileña · Todo Riesgo
+### D1. Mutua Madrileña · Todo Riesgo
 
 Obtengo kilómetro cero para el vehículo, pero no el umbral personal por incidencia del vehículo.
 
@@ -502,11 +539,11 @@ Mi recuperación incluye las páginas 5 y 21, pero no la 18. El resumen no susti
 
 [Consulto el condicionado público de Mutua Madrileña · Todo Riesgo; referencia 2605TRI / MG4_007_2605](https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf)
 
-![Compruebo Mutua Madrileña · Todo Riesgo en la página PDF 5. Muestro un detalle del original y conservo página completa, versión y hash en mi manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/mutua_todo_riesgo_p05_detalle.png)
+![Detalle del condicionado público de Mutua Madrileña · Todo Riesgo, página PDF 5. Conservo la página completa y su procedencia en el manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/mutua_todo_riesgo_p05_detalle.png)
 
-![Compruebo Mutua Madrileña · Todo Riesgo en la página PDF 18. Muestro un detalle del original y conservo página completa, versión y hash en mi manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/mutua_todo_riesgo_p18_detalle.png)
+![Detalle del condicionado público de Mutua Madrileña · Todo Riesgo, página PDF 18. Conservo la página completa y su procedencia en el manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/mutua_todo_riesgo_p18_detalle.png)
 
-### D2. Cómo contrasto MAPFRE · ME000Q
+### D2. MAPFRE · ME000Q
 
 Mi respuesta atribuye kilómetro cero al apartado B del artículo 55; esa atribución no coincide con la fuente.
 
@@ -518,9 +555,9 @@ Recupero la página 49 y aun así genero una excepción incorrecta. Distingo las
 
 [Consulto el condicionado público de MAPFRE · ME000Q; referencia ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100](https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066)
 
-![Compruebo MAPFRE · ME000Q en la página PDF 49. Muestro un detalle del original y conservo página completa, versión y hash en mi manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/mapfre_corporativo_0900ab44c391e066_p49_detalle.png)
+![Detalle del condicionado público de MAPFRE · ME000Q, página PDF 49. Conservo la página completa y su procedencia en el manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/mapfre_corporativo_0900ab44c391e066_p49_detalle.png)
 
-### D3. Cómo contrasto Allianz · Auto
+### D3. Allianz · Auto
 
 Me abstengo porque las cinco páginas recuperadas no contienen los umbrales solicitados.
 
@@ -532,11 +569,11 @@ Mi búsqueda devuelve las páginas 20, 15, 4, 5 y 12, no la 9 ni la 21. La cláu
 
 [Consulto el condicionado público de Allianz · Auto; referencia No localizada](https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf)
 
-![Compruebo Allianz · Auto en la página PDF 9. Muestro un detalle del original y conservo página completa, versión y hash en mi manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/allianz_auto_p09_detalle.png)
+![Detalle del condicionado público de Allianz · Auto, página PDF 9. Conservo la página completa y su procedencia en el manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/allianz_auto_p09_detalle.png)
 
-![Compruebo Allianz · Auto en la página PDF 21. Muestro un detalle del original y conservo página completa, versión y hash en mi manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/allianz_auto_p21_detalle.png)
+![Detalle del condicionado público de Allianz · Auto, página PDF 21. Conservo la página completa y su procedencia en el manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/allianz_auto_p21_detalle.png)
 
-### D4. Cómo contrasto Direct (AXA) · Mi Coche
+### D4. Direct (AXA) · Mi Coche
 
 Describo kilómetro cero y distingo Estándar y Completa, pero omito distancias específicas de servicios a ocupantes.
 
@@ -550,15 +587,15 @@ Recupero 30, 26, 27, 34 y 6; no recupero 28 ni 32. Mi frase de que no hay otro k
 
 [Consulto el condicionado público de Direct (AXA) · Mi Coche; referencia V02/Marzo/2021](https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878)
 
-![Compruebo Direct (AXA) · Mi Coche en la página PDF 26. Muestro un detalle del original y conservo página completa, versión y hash en mi manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p26_detalle.png)
+![Detalle del condicionado público de Direct (AXA) · Mi Coche, página PDF 26. Conservo la página completa y su procedencia en el manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p26_detalle.png)
 
-![Compruebo Direct (AXA) · Mi Coche en la página PDF 28. Muestro un detalle del original y conservo página completa, versión y hash en mi manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p28_detalle.png)
+![Detalle del condicionado público de Direct (AXA) · Mi Coche, página PDF 28. Conservo la página completa y su procedencia en el manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p28_detalle.png)
 
-![Compruebo Direct (AXA) · Mi Coche en la página PDF 30. Muestro un detalle del original y conservo página completa, versión y hash en mi manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p30_detalle.png)
+![Detalle del condicionado público de Direct (AXA) · Mi Coche, página PDF 30. Conservo la página completa y su procedencia en el manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p30_detalle.png)
 
-![Compruebo Direct (AXA) · Mi Coche en la página PDF 32. Muestro un detalle del original y conservo página completa, versión y hash en mi manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p32_detalle.png)
+![Detalle del condicionado público de Direct (AXA) · Mi Coche, página PDF 32. Conservo la página completa y su procedencia en el manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/axa_direct_mi_coche_p32_detalle.png)
 
-### D5. Cómo contrasto Génesis (Generali) · Auto
+### D5. Génesis (Generali) · Auto
 
 Me abstengo al no recuperar el contenido del artículo 9.
 
@@ -570,9 +607,9 @@ Recupero 4, 5, 16, 20 y 17; la página 21 existe, pero no llega al generador.
 
 [Consulto el condicionado público de Génesis (Generali) · Auto; referencia GEYX0126/GEN / GEN52061 01/2026](https://www.genesis.es/media/9601/download)
 
-![Compruebo Génesis (Generali) · Auto en la página PDF 21. Muestro un detalle del original y conservo página completa, versión y hash en mi manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/generali_genesis_auto_enero2026_p21_detalle.png)
+![Detalle del condicionado público de Génesis (Generali) · Auto, página PDF 21. Conservo la página completa y su procedencia en el manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/generali_genesis_auto_enero2026_p21_detalle.png)
 
-### D6. Cómo contrasto Línea Directa · Generales y complementarias
+### D6. Línea Directa · Generales y complementarias
 
 Respondo desde km 0 para el vehículo y reconozco que no puedo determinar el umbral para personas con las páginas recuperadas.
 
@@ -584,23 +621,23 @@ Recupero la página 4 de complementarias y su índice, pero no las páginas 6 y 
 
 [Consulto el condicionado público de Línea Directa · Generales y complementarias; referencia 012 / Marzo2025](https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es)
 
-![Compruebo Línea Directa · Generales y complementarias en la página PDF 4. Muestro un detalle del original y conservo página completa, versión y hash en mi manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p04_detalle.png)
+![Detalle del condicionado público de Línea Directa · Generales y complementarias, página PDF 4. Conservo la página completa y su procedencia en el manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p04_detalle.png)
 
-![Compruebo Línea Directa · Generales y complementarias en la página PDF 6. Muestro un detalle del original y conservo página completa, versión y hash en mi manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p06_detalle.png)
+![Detalle del condicionado público de Línea Directa · Generales y complementarias, página PDF 6. Conservo la página completa y su procedencia en el manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p06_detalle.png)
 
-![Compruebo Línea Directa · Generales y complementarias en la página PDF 7. Muestro un detalle del original y conservo página completa, versión y hash en mi manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p07_detalle.png)
+![Detalle del condicionado público de Línea Directa · Generales y complementarias, página PDF 7. Conservo la página completa y su procedencia en el manifiesto.](evidencias/asistencia_km_2026_12_05/condicionados/linea_directa_complementarias_p07_detalle.png)
 
-### Qué concluyo de esta demostración
+### Conclusión del diagnóstico
 
 Mi recuperación por producto evita mezclar compañías, pero seleccionar cinco páginas puede dejar fuera reglas de personas o excepciones de una prestación. En MAPFRE recupero la regla y aun así genero una excepción sin respaldo. Diferencio un fallo de recuperación de uno de generación y no confundo una abstención con que la aseguradora carezca de cobertura.
 
 Este diagnóstico corresponde a mi versión pública V1. Desarrollo después una corrección de recuperación, generación y lectura de columnas, que documento en el Anexo E; no cambio las respuestas históricas ni sus métricas.
 
-## Anexo E. Cómo corrijo la asistencia en viaje sin borrar mis fallos
+## Anexo E. Corrección V2 y comprobación pública
 
-Soy Araceli Fradejas Muñoz. Conservo la versión pública anterior en la etiqueta `rag-v1-publica-2026-12-05` (commit `6193b86`) y sus capturas originales. Mi corrección de desarrollo llega al código `f8fa500`. No sustituyo sus respuestas ni atribuyo a esta versión el resultado reservado de 17/20 de V1.
+Conservo la versión pública anterior en la etiqueta `rag-v1-publica-2026-12-05` (commit `6193b86`) y sus capturas originales. Mi corrección de desarrollo llega al código `f8fa500`. No sustituyo sus respuestas ni atribuyo a esta versión el resultado reservado de 17/20 de V1.
 
-### Qué causas corrijo
+### Causas identificadas y cambios en la recuperación
 
 Mi búsqueda anterior seleccionaba cinco páginas y dejaba fuera cláusulas de personas, excepciones y continuaciones. Para preguntas de distancia relacionadas con asistencia, recupero páginas mediante cuatro consultas BM25 y fusiono sus rangos con RRF: sumo 1/(60+rango). Priorizo cláusulas con unidades de distancia y asistencia, incorporo continuaciones y remisiones explícitas a artículos y excluyo encabezamientos de índice. Limito el contexto a doce páginas y 1.200 palabras por página. No codifico números de página ni kilometrajes por aseguradora. Las demás preguntas mantienen la ruta anterior.
 
@@ -608,11 +645,11 @@ Detecto también un problema anterior al modelo: la extracción intercalaba colu
 
 Contrasto visualmente los pasajes críticos de Mutua, página PDF 18, y Línea Directa, página PDF 6, con sus originales públicos. En Mutua, el requisito de más de 25 km —10 km en islas— introduce los servicios a ocupantes y continúa en la columna siguiente, incluidos los gastos de hotel descritos allí. En Línea Directa separo la continuación del artículo 5 de los servicios del artículo 8. No afirmo haber auditado visualmente las 97 páginas reordenadas. La detección sigue siendo heurística.
 
-### Cómo genero y compruebo la respuesta
+### Generación y comprobación de las respuestas
 
 Para esta ruta, preparo un borrador con OpenAI Luna y, si supera mis comprobaciones locales sin abstención, solicito una revisión con `gpt-6.2-sol`, usando las mismas evidencias. No consulto Internet ni añado conocimiento contractual externo durante esa revisión. Utilizo la misma cuenta y clave de OpenAI; no expongo credenciales en el repositorio.
 
-Exijo JSON estructurado y anclas literales de 20 a 650 caracteres para cada referencia. Normalizo espacios, acentos y tipografía; las omisiones explícitas solo se admiten si sus fragmentos aparecen en orden. Puedo corregir un identificador cuando la cita coincide de forma única con otra evidencia recuperada o repartir una cita entre dos páginas contiguas del mismo PDF. Registro esos ajustes; no compongo citas con páginas arbitrarias. Compruebo que las distancias afirmadas figuren en el texto completo de las evidencias citadas. Una ancla acredita presencia de palabras, no implicación semántica.
+Exijo JSON estructurado y anclas literales de 20 a 650 caracteres para cada referencia. Normalizo espacios, acentos y tipografía; las omisiones explícitas solo se admiten si sus fragmentos aparecen en orden. Puedo corregir un identificador cuando la cita coincide de forma única con otra evidencia recuperada o repartir una cita entre dos páginas contiguas del mismo PDF. Registro esos ajustes; no compongo citas con páginas arbitrarias. Compruebo que las distancias afirmadas figuren en el texto completo de las evidencias citadas. Un ancla acredita presencia de palabras, no implicación semántica.
 
 Permito una única reparación de contenido tras un rechazo local del borrador y otra tras un rechazo de su revisión. Registro intentos rechazados y consumo disponible. Esta reparación no es fallback de proveedor. Gemini solo actúa como alternativa técnica ante timeout, conexión, HTTP 429 o 5xx; no sustituye una abstención, un error de credenciales o una interpretación insatisfactoria. Si la revisión falla, muestro la incidencia y no el borrador sin revisar.
 
@@ -620,7 +657,7 @@ Para preguntas sobre el inicio de cobertura, pido hasta seis afirmaciones centra
 
 ![Explico mi arquitectura V2 de asistencia en viaje, con lectura por columnas, borrador Luna, revisión Sol y validación local. Distingo este esquema de mis capturas de ejecución.](figures/arquitectura_distancias_v2.png)
 
-### Qué he ejecutado durante la corrección
+### Pruebas y regresiones de desarrollo
 
 He superado 80 pruebas de código, incluidas citas, unidades implícitas, continuaciones, reparación acotada, orden de columnas y restauración del corpus cifrado con sus tres archivos. No confundo ese recuento con exactitud contractual.
 
@@ -630,17 +667,17 @@ Después de corregir las columnas ejecuto una regresión local específica de Mu
 
 He actualizado la preparación del notebook para generar también el archivo de lectura por columnas después del corpus base. La ejecución anterior de trece celdas en Colab sigue siendo evidencia de V1; no afirmo haber vuelto a ejecutar esta rama modificada en Colab.
 
-### Qué mantengo como límite
+### Alcance de la corrección
 
 Esta pregunta ya es conocida y ha guiado mis correcciones: la utilizo como regresión de desarrollo, no como nuevo conjunto reservado. Mantengo los resultados históricos y necesito una nueva reserva independiente antes de publicar una nueva métrica final de generalización. Conservo pendiente mi revisión personal de autora y el contraste exhaustivo de afirmaciones accesorias. Comparo productos y ediciones concretos, no todas las pólizas de un grupo ni garantías contratadas por una persona.
 
-[Consulto mi demostración original y los trece pasajes públicos de referencia](demostracion_asistencia_km.md).
+El diagnóstico original y los trece pasajes públicos de contraste se encuentran en el Anexo D.
 
-### Qué compruebo después en la URL pública
+### Resultado de la comparación pública
 
 Después de reiniciar la aplicación para sustituir los módulos importados de V1, ejecuto la misma pregunta completa para los seis productos. Obtengo seis respuestas, sin abstenciones ni incidencias visibles en esta ejecución. Contrasto de forma asistida los umbrales centrales con los pasajes públicos ya documentados en el Anexo D. No doy por revisadas exhaustivamente todas las afirmaciones accesorias. La interfaz no expone tokens o modelo efectivo; registro los modelos en la regresión local y no atribuyo a la captura datos que no muestra.
 
-| Mi producto | Qué compruebo en esta ejecución |
+| Producto | Resultado que compruebo |
 | --- | --- |
 | Mutua Madrileña | Vehículo km 0; incidencia del vehículo para ocupantes >25 km, >10 en islas; hotel dentro de ese ámbito. |
 | MAPFRE | Artículos 53 y 54 desde km 0; artículo 55 fuera de población y desde km 15, incluido su apartado B. |

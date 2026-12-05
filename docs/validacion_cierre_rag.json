@@ -3,10 +3,10 @@
   "fecha": "2026-12-05",
   "memoria": {
     "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx",
-    "sha256": "7cdf9544063650aa6bc17248cfc7a3f6550c1c4fa3db6dc6c79b21ce3e9bda4b",
-    "paginas_renderizadas_e_inspeccionadas": 40,
-    "hipervinculos_externos": 22,
-    "imagenes_con_texto_alternativo": 36,
+    "sha256": "a18eb8a1eb46d47e911188151d01643bbc2017813ad205adda5b7e47b4224655",
+    "paginas_renderizadas_e_inspeccionadas": 43,
+    "hipervinculos_externos": 21,
+    "imagenes_con_texto_alternativo": 38,
     "fuente_markdown": "memoria_comparador_rag.md",
     "generador": "src/generar_memoria.py",
     "plantilla": "Adapto el estilo y generador de mi primer TFM, sin depender de su repositorio para componer este documento."
@@ -50,5 +50,6 @@
     "incidencias_visibles_cloud": 0,
     "capturas_nuevas": 7,
     "limite": "Caso conocido de desarrollo y revisión asistida de umbrales centrales; no nueva métrica reservada o fidelidad universal."
-  }
+  },
+  "revision_editorial": "Amplío las razones de la recuperación, Luna, Sol, Gemini, validación y Streamlit; consolido los informes explicativos en la memoria. Conservo los registros experimentales originales. Revisión asistida, no aprobación personal de autora."
 }

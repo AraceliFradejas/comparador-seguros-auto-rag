@@ -2,17 +2,17 @@
   "autora": "Araceli Fradejas Muñoz",
   "fecha": "2026-12-05",
   "version_origen": "93dead9cfd8ddcb2acc64d5c652a1b98eabc4920",
-  "paginas": 40,
+  "paginas": 43,
   "memoria_word": {
     "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx",
-    "sha256": "7cdf9544063650aa6bc17248cfc7a3f6550c1c4fa3db6dc6c79b21ce3e9bda4b"
+    "sha256": "a18eb8a1eb46d47e911188151d01643bbc2017813ad205adda5b7e47b4224655"
   },
   "memoria_pdf": {
     "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf",
-    "sha256": "06cf2bfbaef130a157af337634a84c6a63851b711691c5caffe97c35ad1f6db5"
+    "sha256": "cda431abf2155e6eb942f4f2fc7493d62f2b1a5ecf9b54d442fdb4c08456193a"
   },
   "fuente_texto": "memoria_comparador_rag.md",
-  "comprobacion": "Exporto el Word completo actual. Las imágenes de todas las páginas coinciden por SHA-256 con el render previamente revisado; compruebo además portada y última página de esta exportación. No modifico el contenido de la memoria ni las métricas históricas.",
+  "comprobacion": "Reviso visualmente las páginas con contenido o maquetación nuevos. Para las demás compruebo identidad de píxeles del cuerpo con páginas ya revisadas y verifico la numeración de todos los pies en el PDF. Conservo tablas numéricas y secuencia de figuras; no modifico modelos ni recalculo sus métricas.",
   "capturas_readme": [
     {
       "archivo": "docs/evidencias/correccion_distancias_v2_2026_12_05/01_mutua_v2.png",
@@ -26,5 +26,40 @@
       "archivo": "docs/evidencias/correccion_distancias_v2_2026_12_05/06_linea_directa_v2.png",
       "sha256": "da4d69c318d9ae0f2509aa53a881a210b218f14f25b6771e8ee5a34642d98c3e"
     }
-  ]
+  ],
+  "revision_editorial": {
+    "fecha": "2026-12-05",
+    "tipo": "Revisión editorial asistida; mantengo pendiente la revisión personal de autora.",
+    "criterio": "Desarrollo el problema práctico, la decisión técnica, su justificación y las consecuencias para interpretar los resultados. Mantengo la primera persona sin repetirla en cada título y tomo mis trabajos previos únicamente como referencia de estilo.",
+    "documentos_auxiliares_retirados": [
+      "docs/mi_trayectoria_y_defensa.md",
+      "docs/conexiones_eneb.md",
+      "docs/demostracion_asistencia_km.md",
+      "docs/correccion_distancias_v2.md",
+      "docs/estado_validacion.md",
+      "docs/evidencias/informe_local.html",
+      "docs/ingesta_multiformato.md",
+      "docs/recuperacion_y_evaluacion_v1.md",
+      "docs/comparacion_vectorial_v1.md",
+      "docs/generacion_con_fallback_v1.md",
+      "docs/comparacion_modelos_llm_v1.md",
+      "docs/evaluacion_e2e_desarrollo_v1.md",
+      "docs/mejora_rag_v1.md",
+      "docs/evaluacion_test_final_v1.md"
+    ],
+    "conservacion": "Guardo copias fuera de los repositorios públicos y mantengo protocolos, rúbricas, resultados, respuestas originales y fuentes necesarios para reproducir los experimentos.",
+    "memoria_unica": "Conservo un único documento en PDF y Word; el Markdown, el generador y los JSON son sus fuentes de composición, no memorias alternativas.",
+    "imagenes_con_texto_alternativo": 38,
+    "hipervinculos_externos": 21
+  },
+  "evidencias_colab": {
+    "paginas_pdf": [
+      16,
+      17
+    ],
+    "capturas_originales": 2,
+    "detalles_ampliados": 2,
+    "metodo": "Amplío áreas mediante recorte nativo de Word y conservo los PNG completos sin alterar.",
+    "alcance": "Ejecución del notebook base sin repetir las llamadas API del test; no atribuyo estas capturas a una ejecución posterior de la ampliación V2."
+  }
 }

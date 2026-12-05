@@ -24,3 +24,6 @@ results/
 
 # No publico mis secretos de Streamlit.
 .streamlit/secrets.toml
+
+# Conservo los informes auxiliares antiguos solo en local.
+docs/evidencias/informe_local.html

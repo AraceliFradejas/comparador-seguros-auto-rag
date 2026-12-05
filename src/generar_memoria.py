@@ -90,6 +90,30 @@ def picture(doc, path, caption):
     cap.paragraph_format.space_after = Pt(10)
 
 
+def colab_detail(doc, name):
+    """Amplío un área mediante recorte nativo de Word; conservo el PNG original."""
+    choices = {
+        'evaluacion': ('colab_evaluacion_registrada.png', (280, 1430, 2010, 2010), 'Detalle ampliado de la captura de Colab: consulto 15/16 páginas de referencia y 4/4 abstenciones del test registrado; no vuelvo a llamar a la API.'),
+        'corpus': ('colab_portabilidad_corpus.png', (300, 1140, 1820, 1320), 'Detalle ampliado de la captura de Colab: obtengo 812 fragmentos con Poppler 24.02.0 y el control de identidad del corpus devuelve False.'),
+    }
+    filename, bounds, caption = choices[name]
+    path = ROOT / 'docs/evidencias/cierre_2026_12_05' / filename
+    width, height = Image.open(path).size
+    left, top, right, bottom = bounds
+    visible_width, visible_height = right-left, bottom-top
+    para = doc.add_paragraph()
+    para.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    para.paragraph_format.keep_with_next = True
+    shape = para.add_run().add_picture(str(path), width=Inches(6.9), height=Inches(6.9*visible_height/visible_width))
+    fill = shape._inline.xpath('.//pic:blipFill')[0]
+    crop = OxmlElement('a:srcRect')
+    for key, value in [('l',left/width),('t',top/height),('r',1-right/width),('b',1-bottom/height)]:
+        crop.set(key,str(round(value*100000)))
+    fill.insert(1,crop)
+    shape._inline.docPr.set('descr',caption)
+    doc.add_paragraph(caption,style='Caption')
+
+
 def add_link(doc, label, url):
     para = doc.add_paragraph()
     para.paragraph_format.space_after = Pt(2)
@@ -139,7 +163,7 @@ def build(output):
     footer._p.append(field)
     doc.core_properties.author = 'Araceli Fradejas Muñoz'
     doc.core_properties.last_modified_by = 'Araceli Fradejas Muñoz'
-    doc.core_properties.title = 'Cómo comparo documentación pública de seguros de autos mediante RAG'
+    doc.core_properties.title = 'Comparador documental de seguros de autos mediante RAG'
     lines = (ROOT / 'docs/memoria_comparador_rag.md').read_text().splitlines()
     i = 0
     while i < len(lines):
@@ -151,9 +175,12 @@ def build(output):
             doc.add_paragraph(line[2:],style='Title')
         elif line.startswith('## '):
             heading=doc.add_heading(line[3:],level=1)
-            if line.startswith(("## Anexo B.", "## Anexo D.", "## Anexo E.", "## 13.")): heading.paragraph_format.page_break_before=True
+            if line.startswith(("## Anexo B.", "## Anexo D.", "## Anexo E.", "## 13.", "## 15.", "## 16.")): heading.paragraph_format.page_break_before=True
         elif line.startswith('### '):
             heading=doc.add_heading(line[4:],level=2)
+            if line == "### Control del corpus extraído": heading.paragraph_format.page_break_before=True
+        elif line.startswith('<!-- detalle-colab:'):
+            colab_detail(doc,line.split(':')[1].split()[0])
         elif line=='<!-- pagebreak -->':
             doc.add_page_break()
         elif line.startswith('!['):

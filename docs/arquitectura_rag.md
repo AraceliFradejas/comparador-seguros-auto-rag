@@ -100,4 +100,4 @@ flowchart TD
  L --> G
 ```
 
-Mi flujo representa la secuencia principal. Valido también la salida de Gemini en la fase correspondiente; no vuelvo de una revisión fallida a un borrador sin revisar. Una abstención válida puede finalizar sin revisión. La revisión de Sol no es independiente, las anclas no certifican interpretación y los umbrales no resumidos son avisos de diagnóstico. Detallo límites e intentos en [mi corrección V2](correccion_distancias_v2.md).
+Mi flujo representa la secuencia principal. Valido también la salida de Gemini en la fase correspondiente; no vuelvo de una revisión fallida a un borrador sin revisar. Una abstención válida puede finalizar sin revisión. La revisión de Sol no es independiente, las anclas no certifican interpretación y los umbrales no resumidos son avisos de diagnóstico. Detallo límites e intentos en [mi corrección V2](memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública).

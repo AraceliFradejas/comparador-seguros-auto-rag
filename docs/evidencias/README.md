@@ -1,9 +1,12 @@
-# Mis evidencias para el README
+# Evidencias del comparador RAG
 
-He preparado el 29 de noviembre de 2026 un informe HTML local de solo lectura con mis resultados versionados. No lo presento como una aplicación desplegada ni como una captura de pantalla.
+Conservo las capturas originales y sus hashes, con la procedencia separada por ejecución. Integro su explicación en la memoria única.
 
-Regenero el informe desde la raíz del repositorio con `python src/generar_informe_readme.py` y abro `docs/evidencias/informe_local.html` en mi navegador. Conservo las figuras relativas en `docs/figures/`; necesito mantener ambas carpetas al mover el informe.
+| Ejecución | Registro |
+| --- | --- |
+| Colab y demostración local de la versión base | [Manifiesto](cierre_2026_12_05/manifest.json) |
+| Publicación y acceso sin sesión | [Manifiesto](despliegue_2026_12_05/manifest.json) |
+| Diagnóstico inicial de asistencia y páginas originales | [Manifiesto](asistencia_km_2026_12_05/manifest.json) |
+| Comparación posterior a la corrección V2 | [Manifiesto](correccion_distancias_v2_2026_12_05/manifest.json) |
 
-Utilizo exclusivamente resultados del proyecto y no incluyo credenciales ni información privada. Mantengo pendientes las capturas reales del informe: el acceso al navegador de capturas no estuvo disponible durante esta preparación. No sustituyo esas capturas por imágenes simuladas.
-
-En el README identifico las figuras como gráficos de resultados, con su muestra y sus límites. Conservo los datos de origen en los JSON versionados de `docs/` y los scripts de reproducción en `src/`.
+En la [sección de Colab de la memoria](../memoria_comparador_rag.md#15-ejecución-en-google-colab) incluyo dos capturas y detalles ampliados mediante recorte nativo de Word. Conservo los PNG completos sin alterar. Esa ejecución del notebook lee el test registrado sin repetir sus llamadas API y no acredita una ejecución remota de la ampliación V2 posterior.
