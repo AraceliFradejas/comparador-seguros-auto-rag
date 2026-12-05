@@ -1,0 +1,81 @@
+"""Compruebo recuperación por contenido y rechazos de anclas sin páginas fijas."""
+import sys
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+from recuperacion import BM25
+from recuperacion_distancias import distance_question,distance_pages
+from validacion_citas import validate_quoted,distances
+from generacion import ProviderFailure,generate
+from consulta_companias import answer_job
+
+class DistanceRetrievalTests(unittest.TestCase):
+    def fixture(self):
+        data=[('producto_sintetico',40,'Asistencia en viaje al vehículo desde el kilómetro cero.'),
+              ('producto_sintetico',41,'Asistencia a las personas desde 25 km del domicilio del'),
+              ('producto_sintetico',42,'tomador, y desde 10 km cuando resida en las islas.'),
+              ('producto_sintetico',7,'Portada y datos de carácter comercial.'),
+              ('otro_producto',99,'Asistencia viaje personas km cero domicilio.')]
+        chunks=[dict(document_id=d,page_pdf=n,chunk_id=f'{d}:{n}',text=t) for d,n,t in data]
+        return BM25(chunks),{(c['document_id'],c['page_pdf']):c for c in chunks}
+    def test_detects_units_without_changing_other_topics(self):
+        self.assertTrue(distance_question('Asistencia en viaje: ¿desde qué km?'))
+        self.assertTrue(distance_question('¿Cuántos kilómetros de remolque?'))
+        self.assertFalse(distance_question('¿Quién paga las piezas de recambio?'))
+    def test_finds_rules_and_continuation_without_other_company(self):
+        ix,pages=self.fixture();hits,meta=distance_pages(ix,pages,'Asistencia: ¿desde qué km?', ['producto_sintetico'])
+        self.assertEqual({h['page_pdf'] for h in hits},{40,41,42})
+        self.assertTrue(all(h['document_id']=='producto_sintetico' for h in hits))
+    def test_no_rules_does_not_invent_zero(self):
+        chunks=[dict(document_id='X',page_pdf=3,chunk_id='X3',text='Asistencia solo si se contrata expresamente.')]
+        hits,_=distance_pages(BM25(chunks),{('X',3):chunks[0]},'Asistencia km', ['X'])
+        self.assertNotIn('cero',hits[0]['text'])
+    def test_limits_are_explicit(self):
+        ix,pages=self.fixture();hits,meta=distance_pages(ix,pages,'Asistencia km',['producto_sintetico'],max_pages=1,max_words=3)
+        self.assertEqual(len(hits),1);self.assertTrue(hits[0]['context_truncated']);self.assertTrue(meta['limite_alcanzado'])
+    def test_invalid_product(self):
+        ix,pages=self.fixture()
+        with self.assertRaises(ValueError):distance_pages(ix,pages,'Asistencia km',['inexistente'])
+
+class QuoteValidationTests(unittest.TestCase):
+    source='El derecho a las prestaciones del artículo 55 se devengará a partir del KILÓMETRO QUINCE del domicilio habitual.'
+    def answer(self,text='Describo la prestación del artículo 55 a partir de 15 km.',quote=None):
+        return {'abstencion':False,'motivo':'','afirmaciones':[{'texto':text,'evidencias':['E1'],
+                'apoyos':[{'evidencia':'E1','cita_literal':quote or self.source}]}]}
+    def test_valid_literal_and_word_number(self):
+        self.assertEqual(distances(self.source),{'15'})
+        validate_quoted(self.answer(),{'E1':self.source})
+    def test_wrong_distance_is_rejected(self):
+        with self.assertRaisesRegex(ProviderFailure,'distancia_sin_ancla'):
+            validate_quoted(self.answer('Describo la prestación del artículo 55 desde km 0.'),{'E1':self.source})
+    def test_invented_quote_is_rejected(self):
+        with self.assertRaisesRegex(ProviderFailure,'ancla_no_literal'):
+            validate_quoted(self.answer(quote='Todas las personas están cubiertas desde el km 0.'),{'E1':self.source})
+    def test_citation_without_matching_anchor_is_rejected(self):
+        a=self.answer();a['afirmaciones'][0]['evidencias']=['E2']
+        with self.assertRaisesRegex(ProviderFailure,'cita_sin_ancla'):
+            validate_quoted(a,{'E1':self.source,'E2':'Otro contexto independiente'})
+    def test_valid_abstention_and_invalid_object(self):
+        validate_quoted({'abstencion':True,'motivo':'Carezco de la prima individual','afirmaciones':[]},{'E1':self.source})
+        with self.assertRaises(ProviderFailure):validate_quoted([],{'E1':self.source})
+    def test_extended_evidence_does_not_silently_truncate_to_five(self):
+        chunks=[dict(document_id='A',page_pdf=i,text=self.source) for i in range(1,10)]
+        def caller(provider,question,evidence,config):
+            self.assertEqual(len(evidence),9)
+            return {'answer':self.answer()}
+        result=generate('asistencia km',chunks,config={'RAG_POLICY_VERSION':'v2_distancias'},primary='openai',fallback='',caller=caller)
+        self.assertNotIn('error',result);self.assertEqual(len(result['sources']),9)
+
+class ReviewWorkflowTests(unittest.TestCase):
+    def test_review_error_never_displays_unreviewed_draft(self):
+        calls=[]
+        draft={'answer':{'abstencion':False,'motivo':'','afirmaciones':[{'texto':'mi borrador','evidencias':['E1']} ]}}
+        def caller(question,chunks,**kwargs):
+            calls.append(question)
+            return draft if len(calls)==1 else {'error':'Fallo de revisión','attempts':[],'sources':[]}
+        job={'producto':'X','documentos':['X'],'pregunta_acotada':'Mi consulta de distancias','hits':[],
+             'diagnostico':{'version_recuperacion':'v3_distancias_clausulas_relacionadas'}}
+        result=answer_job(job,{},caller=caller)
+        self.assertEqual(len(calls),2);self.assertIn('error',result);self.assertNotIn('answer',result)
+        self.assertIn('borrador',result)

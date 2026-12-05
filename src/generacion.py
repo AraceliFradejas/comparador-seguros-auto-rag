@@ -95,6 +95,12 @@ def call_provider(provider,question,evidence,config):
     if not re.fullmatch(r'[a-zA-Z0-9._-]+',model):raise ProviderFailure('nombre_modelo_invalido')
     prompt=json.dumps({'pregunta':question,'evidencias':evidence},ensure_ascii=False)
     instructions=SYSTEM
+    schema=SCHEMA
+    verified=config.get('RAG_POLICY_VERSION')=='v2_distancias'
+    if verified:
+        from validacion_citas import POLICY,QUOTED_SCHEMA
+        instructions+=POLICY
+        schema=QUOTED_SCHEMA
     scope=config.get('RAG_PRODUCT_SCOPE')
     if scope:
         instructions+='\nMi tarea está acotada al producto '+scope+'. Aunque la pregunta original compare compañías, respondo SOLO el caso de este producto. Las otras respuestas se obtienen en llamadas separadas. No me abstengo por faltar otras compañías y no las describo. Me abstengo únicamente si no tengo evidencia suficiente para el caso de este producto. Mantengo las condiciones concretas de su cláusula.'
@@ -104,7 +110,7 @@ def call_provider(provider,question,evidence,config):
         data=http_json('https://api.openai.com/v1/responses',{
             'model':model,'store':False,'input':[{'role':'system','content':instructions},{'role':'user','content':prompt}],
             'reasoning':{'effort':effort},'max_output_tokens':limit,
-            'text':{'format':{'type':'json_schema','name':'respuesta_documental','strict':True,'schema':SCHEMA}}},
+            'text':{'format':{'type':'json_schema','name':'respuesta_documental','strict':True,'schema':schema}}},
             {'Authorization':'Bearer '+key})
         if data.get('status')!='completed':raise ProviderFailure('respuesta_incompleta_o_rechazada')
         text=''.join(part.get('text','') for item in data.get('output',[]) for part in item.get('content',[]) if part.get('type')=='output_text')
@@ -112,7 +118,7 @@ def call_provider(provider,question,evidence,config):
     else:
         data=http_json(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',{
             'systemInstruction':{'parts':[{'text':instructions}]},'contents':[{'role':'user','parts':[{'text':prompt}]}],
-            'generationConfig':{'maxOutputTokens':1600,'responseMimeType':'application/json','responseJsonSchema':SCHEMA}},
+            'generationConfig':{'maxOutputTokens':3200 if verified else 1600,'responseMimeType':'application/json','responseJsonSchema':schema}},
             {'x-goog-api-key':key})
         candidates=data.get('candidates',[])
         if not candidates or candidates[0].get('finishReason')!='STOP':raise ProviderFailure('respuesta_incompleta_o_rechazada')
@@ -120,14 +126,19 @@ def call_provider(provider,question,evidence,config):
         usage=data.get('usageMetadata',{});actual_model=data.get('modelVersion',model)
     try:answer=json.loads(text)
     except (ValueError,TypeError):raise ProviderFailure('JSON_invalido') from None
-    validate_answer(answer,{e['id'] for e in evidence})
+    if verified:
+        from validacion_citas import validate_quoted
+        validate_quoted(answer,{e['id']:e['text'] for e in evidence})
+    else:
+        validate_answer(answer,{e['id'] for e in evidence})
     return {'provider':provider,'model':actual_model,'seconds':time.perf_counter()-start,'usage':usage,'answer':answer}
 
 
 def generate(question,chunks,config=None,primary=None,fallback=None,caller=call_provider):
     config=settings() if config is None else config
     evidence=[]
-    for i,c in enumerate(chunks[:5],1):
+    evidence_limit=12 if config.get('RAG_POLICY_VERSION')=='v2_distancias' else 5
+    for i,c in enumerate(chunks[:evidence_limit],1):
         origin=(c.get('provenance') or [{}])[0]
         evidence.append({'id':f'E{i}','document_id':c['document_id'],'page_pdf':c.get('page_pdf'),
                          'reference':c.get('reference',origin.get('reference')), 'source_url':c.get('source_url',origin.get('source')),
@@ -141,7 +152,11 @@ def generate(question,chunks,config=None,primary=None,fallback=None,caller=call_
     for provider in dict.fromkeys(p for p in [first,second] if p):
         try:
             result=caller(provider,question,evidence,config)
-            validate_answer(result['answer'],{e['id'] for e in evidence})
+            if config.get('RAG_POLICY_VERSION')=='v2_distancias':
+                from validacion_citas import validate_quoted
+                validate_quoted(result['answer'],{e['id']:e['text'] for e in evidence})
+            else:
+                validate_answer(result['answer'],{e['id'] for e in evidence})
             attempts.append({'provider':provider,'status':'ok'})
             return dict(result,attempts=attempts,sources=[{k:v for k,v in e.items() if k!='text'} for e in evidence])
         except ProviderFailure as error:

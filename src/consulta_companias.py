@@ -1,8 +1,10 @@
 """Organizo una pregunta en respuestas separadas por los productos públicos de mi corpus."""
 from concurrent.futures import ThreadPoolExecutor,as_completed
 import re
+import json
 import unicodedata
 from generacion import generate
+from recuperacion_distancias import distance_question,distance_pages
 from recuperacion import tokens
 from recuperacion_mejorada import balanced_pages,detect_documents,ALIASES
 
@@ -42,7 +44,10 @@ def prepare_queries(index,pages,question):
     if not question.strip():raise ValueError('Necesito una pregunta')
     jobs=[]
     for label,docs in select_products(question):
-        hits,diagnostic=balanced_pages(index,pages,question,document_ids=docs)
+        if distance_question(question):
+            hits,diagnostic=distance_pages(index,pages,question,docs)
+        else:
+            hits,diagnostic=balanced_pages(index,pages,question,document_ids=docs)
         scoped=product_question(question,label)
         jobs.append({'producto':label,'documentos':docs,'pregunta_acotada':scoped,'hits':hits,'diagnostico':diagnostic})
     return jobs
@@ -50,6 +55,18 @@ def prepare_queries(index,pages,question):
 
 def answer_job(job,config,caller=generate):
     scoped_config=dict(config,RAG_PRODUCT_SCOPE=job['producto'])
+    verified=job.get('diagnostico',{}).get('version_recuperacion')=='v3_distancias_clausulas_relacionadas'
+    if verified: scoped_config['RAG_POLICY_VERSION']='v2_distancias'
     result=caller(job['pregunta_acotada'],job['hits'],config=scoped_config,primary=config.get('LLM_PRIMARY','openai'),
                   fallback=config.get('LLM_FALLBACK','gemini') if config.get('GEMINI_API_KEY') else '')
+    if verified and 'answer' in result and not result['answer']['abstencion']:
+        draft=result
+        review_question=(job['pregunta_acotada']+
+            '\nReviso críticamente el siguiente borrador, que no es una fuente. Devuelvo la respuesta final corregida, con el mismo esquema y anclas literales. '+
+            'Compruebo cada remisión a artículos, cada umbral y cada excepción frente a las evidencias originales. No confirmo una frase por el mero hecho de tener cita. '+
+            'Si la regla dice artículos X e Y no añado otro apartado. Elimino afirmaciones no respaldadas y conservo todas las distancias relevantes para vehículo y personas. '+
+            'No omito condiciones de modalidades diferentes. Si no puedo responder con respaldo suficiente, me abstengo. Borrador: '+json.dumps(draft['answer'],ensure_ascii=False))
+        result=caller(review_question,job['hits'],config=scoped_config,primary=config.get('LLM_PRIMARY','openai'),
+                      fallback=config.get('LLM_FALLBACK','gemini') if config.get('GEMINI_API_KEY') else '')
+        result=dict(result,borrador=draft,revision='segunda_pasada_mismo_contexto_y_anclas; no es evaluador independiente')
     return {'producto':job['producto'],'documentos':job['documentos'],**result}
