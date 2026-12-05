@@ -6,15 +6,36 @@ Desarrollo un sistema de consulta de documentación pública de seguros de autos
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Mi versión actual — 5 de diciembre de 2026.** He implementado un prototipo con notebook, línea de comandos y demo Streamlit, cinco formatos, recuperación BM25, vectorial e híbrida, generación con OpenAI y alternativa técnica con Gemini. He comprobado 46 pruebas de código y un piloto controlado de 24 llamadas y una primera evaluación completa de 20 consultas. He ejecutado además una prueba reservada de 20 preguntas y 24 llamadas, congelada antes de ejecutarla: recupero todas las páginas de referencia en 15/16 preguntas respondibles y me abstengo en las cuatro no respondibles. Mi revisión asistida de criterios obtiene 17/20 y conserva tres fallos. He preparado mi memoria técnica y comprobado el recorrido de trece celdas localmente y en Colab. Documento la carga manual del PDF público de MAPFRE y la diferencia de extracción remota de 812 frente a 811 fragmentos. Mantengo pendientes mi revisión personal y las comprobaciones vectoriales adicionales indicadas en mi estado; no doy el TFM por entregado.
+**Mi versión actual — 5 de diciembre de 2026.** He publicado mi demo Streamlit y comprobado 80 pruebas de código. Mi corrección V2 de asistencia en viaje incorpora lectura por columnas, hasta doce páginas relacionadas, citas literales y revisión de Sol tras el borrador de Luna. He repetido la pregunta pública para los seis productos: obtengo seis respuestas sin abstenciones ni incidencias visibles en esa ejecución. Conservo el test reservado V1 de 20 preguntas y su revisión asistida de 17/20; no atribuyo esa métrica a V2. Publico mi memoria completa de **40 páginas en PDF y Word**, con arquitectura, fuentes, capturas y límites. Mantengo pendientes mi revisión personal, una nueva evaluación reservada de V2 y las comprobaciones vectoriales adicionales; no he entregado el TFM.
 
 [Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/comparacion_vectorial_v1.md) · [Mi piloto de modelos](docs/comparacion_modelos_llm_v1.md) · [Mi generación y fallback](docs/generacion_con_fallback_v1.md)
 
-[Mi memoria técnica](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) · [Mi memoria en texto](docs/memoria_comparador_rag.md) · [Mis flujos Mermaid](docs/arquitectura_rag.md) · [Mi corrección de asistencia V2](docs/correccion_distancias_v2.md)
+[Leo mi memoria completa en PDF](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) · [Descargo mi memoria editable en Word](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) · [Mi memoria en texto](docs/memoria_comparador_rag.md) · [Mis flujos Mermaid](docs/arquitectura_rag.md) · [Mi corrección de asistencia V2](docs/correccion_distancias_v2.md)
 
 [Mi documentación técnica](docs/README.md) · [Mi estado de validación](docs/estado_validacion.md)
 
 ## Versión en castellano
+
+### Cómo consulto mi memoria completa y mis evidencias
+
+Publico una única memoria de 40 páginas en [PDF para lectura](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf), [Word editable](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) y [texto consultable en GitHub](docs/memoria_comparador_rag.md). Registro la identidad de ambos archivos en [mi comprobación de publicación](docs/publicacion_memoria.json).
+
+Abro [mi demo pública](https://comparador-seguros-auto-araceli.streamlit.app) y conservo capturas reales de la comparación posterior a la corrección. Documento [los seis productos, el antes y el después y los límites](docs/correccion_distancias_v2.md), con los originales públicos de contraste. Esta regresión conocida no sustituye una nueva evaluación reservada ni certifica exactitud contractual universal.
+
+**Compruebo vehículo y ocupantes en Mutua, incluida la condición del hotel.**
+
+<a href="docs/evidencias/correccion_distancias_v2_2026_12_05/01_mutua_v2.png"><img src="docs/evidencias/correccion_distancias_v2_2026_12_05/01_mutua_v2.png" alt="Compruebo vehículo y ocupantes en Mutua, incluida la condición del hotel" width="800"></a>
+
+**Distingo modalidades y umbrales de robo y hotel en Direct.**
+
+<a href="docs/evidencias/correccion_distancias_v2_2026_12_05/04_direct_v2.png"><img src="docs/evidencias/correccion_distancias_v2_2026_12_05/04_direct_v2.png" alt="Distingo modalidades y umbrales de robo y hotel en Direct" width="800"></a>
+
+**Compruebo los umbrales de personas en Línea Directa.**
+
+<a href="docs/evidencias/correccion_distancias_v2_2026_12_05/06_linea_directa_v2.png"><img src="docs/evidencias/correccion_distancias_v2_2026_12_05/06_linea_directa_v2.png" alt="Compruebo los umbrales de personas en Línea Directa" width="800"></a>
+
+Abro cada captura para ampliar sus detalles; conservo las imágenes originales y su procedencia.
+
 
 
 ### Cómo lo ejecuto y lo explico paso a paso
@@ -169,6 +190,11 @@ Conecto este trabajo con [mi previsión del mercado de autos para 2027](https://
 
 ## English version
 
+### How I read my complete report
+
+I publish my complete 40-page report in Spanish as [PDF](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf), [editable Word](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) and [repository text](docs/memoria_comparador_rag.md). I show original execution screenshots in [my evidence gallery](#cómo-consulto-mi-memoria-completa-y-mis-evidencias) and retain their provenance. I keep measured results separate from assumptions and outstanding checks.
+
+
 
 ### How I demonstrate and learn the process
 
@@ -182,7 +208,7 @@ I develop a retrieval-augmented generation system for consulting public motor-in
 
 After more than 27 years at Línea Directa, from selling policies to leading strategic projects, I want to apply AI to explaining coverage, exclusions and limits. I bring a commercial perspective to the questions and a project-management perspective to provenance and evaluation. I undertake this project personally, apply the same protocol to each entity and do not claim employer endorsement or validation.
 
-I have implemented a command-line prototype with five formats, BM25, vector and hybrid retrieval, OpenAI generation and a Gemini fallback. I have checked 46 code tests and a controlled 24-call pilot and a first 20-query end-to-end development evaluation. I have also run a frozen reserved evaluation of 20 questions and 24 API calls: I retrieve every reference page for 15/16 answerable questions and abstain on all four unanswerable questions. My assisted criteria review records 17/20 and retains three failures. I have prepared my technical report and checked the local and remote notebooks with the documented extraction limits. My personal review remains pending. I do not consider the TFM finished or present it as a deployed web application.
+I have implemented a public Streamlit prototype with five input formats, BM25, vector and hybrid retrieval, OpenAI generation and a technical Gemini fallback. I have passed 80 code tests. For distance questions, my V2 route uses column-aware reading, up to twelve related pages, literal anchors and a Sol review of the Luna draft. My public six-product regression returns six answers without visible errors or abstentions in that run. I preserve the frozen V1 test of 20 questions and its assisted 17/20 review; I do not transfer that metric to V2. My personal review, a new V2 held-out evaluation and additional vector checks remain pending.
 
 ### What I built
 
@@ -218,7 +244,7 @@ I provide a [local read-only HTML report](docs/evidencias/informe_local.html) an
 
 I connect [my improved retrieval](docs/mejora_rag_v1.md) to the notebook, Streamlit and CLI. On known development questions I increase full reference-page retrieval from 13/17 to 16/17 and answerable-case responses from 14/17 to 17/17. I do not interpret those counts as semantic correctness: E16 remains an incomplete comparison and I record omitted conditions.
 
-I compare both versions with forty new calls, using the same prompt and no injected reference pages. The larger context increases input tokens. I retain this historical development comparison separately from [my reserved evaluation of the current per-product route](docs/evaluacion_test_final_v1.md). Exhaustive semantic review remains pending. I document the remote notebook run and its extraction differences separately.
+I compare both versions with forty new calls, using the same prompt and no injected reference pages. The larger context increases input tokens. I retain this historical development comparison separately from [my reserved evaluation of my V1 per-product route](docs/evaluacion_test_final_v1.md). Exhaustive semantic review remains pending. I document the remote notebook run and its extraction differences separately.
 
 ### How I evaluate the full pipeline
 
@@ -260,13 +286,13 @@ For a new installation I copy `.env.example` to `.env` and enter my API keys, pr
 python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento allianz_auto --perfil luna
 ```
 
-I select `--perfil sol` for the alternative profile. For hybrid multiformat retrieval I add `--recuperacion hibrida --corpus multiformato --modelo-local /path/to/downloaded/snapshot`. I explain provider behaviour in [my generation documentation](docs/generacion_con_fallback_v1.md). My 46 code tests mock providers and do not make paid API calls.
+I select `--perfil sol` for the alternative profile. For hybrid multiformat retrieval I add `--recuperacion hibrida --corpus multiformato --modelo-local /path/to/downloaded/snapshot`. I explain provider behaviour in [my generation documentation](docs/generacion_con_fallback_v1.md). My initial 46 code tests, subsequently expanded to 80, mock providers and do not make paid API calls.
 
 I regenerate the README figures with `python src/graficos_readme.py` after installing `matplotlib==3.11.2`, and the local report with `python src/generar_informe_readme.py`. I use versioned result JSON files without repeating paid model calls.
 
 ### My remaining work and documentation
 
-I have evaluated the current per-product route on a frozen reserved set and retain its retrieval, omission and ambiguity failures. I still need to complete my personal review and the additional vector checks listed in my validation status. I do not equate assisted criteria review with exhaustive contractual validation. I do not claim to have reviewed all 311 pages or located the latest version of every product on the market.
+I evaluated my V1 per-product route on a frozen reserved set and retain its retrieval, omission and ambiguity failures. I still need to complete my personal review and the additional vector checks listed in my validation status. I do not equate assisted criteria review with exhaustive contractual validation. I do not claim to have reviewed all 311 pages or located the latest version of every product on the market.
 
 I keep my detailed technical documentation in Spanish: [catalogue](docs/catalogo_documental.md), [multiformat ingestion](docs/ingesta_multiformato.md), [initial retrieval](docs/recuperacion_y_evaluacion_v1.md), [vector comparison](docs/comparacion_vectorial_v1.md), [generation and fallback](docs/generacion_con_fallback_v1.md), [controlled model pilot](docs/comparacion_modelos_llm_v1.md), [professional background](docs/mi_trayectoria_y_defensa.md) and [ENEB learning connections](docs/conexiones_eneb.md). I maintain evaluation cases in `evaluation/`, scripts in `src/` and checks in `tests/`.
 

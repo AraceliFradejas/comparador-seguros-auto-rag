@@ -1,0 +1,30 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-05",
+  "version_origen": "93dead9cfd8ddcb2acc64d5c652a1b98eabc4920",
+  "paginas": 40,
+  "memoria_word": {
+    "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx",
+    "sha256": "7cdf9544063650aa6bc17248cfc7a3f6550c1c4fa3db6dc6c79b21ce3e9bda4b"
+  },
+  "memoria_pdf": {
+    "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf",
+    "sha256": "06cf2bfbaef130a157af337634a84c6a63851b711691c5caffe97c35ad1f6db5"
+  },
+  "fuente_texto": "memoria_comparador_rag.md",
+  "comprobacion": "Exporto el Word completo actual. Las imágenes de todas las páginas coinciden por SHA-256 con el render previamente revisado; compruebo además portada y última página de esta exportación. No modifico el contenido de la memoria ni las métricas históricas.",
+  "capturas_readme": [
+    {
+      "archivo": "docs/evidencias/correccion_distancias_v2_2026_12_05/01_mutua_v2.png",
+      "sha256": "19a09f7cc1a848fa01e7c3f7af8e44ae7b028017de242382cadbe9775ee539b7"
+    },
+    {
+      "archivo": "docs/evidencias/correccion_distancias_v2_2026_12_05/04_direct_v2.png",
+      "sha256": "82986bc5ee5f754a4c4906be60a0972765d4b7cb79beca83cf073771bbedddd0"
+    },
+    {
+      "archivo": "docs/evidencias/correccion_distancias_v2_2026_12_05/06_linea_directa_v2.png",
+      "sha256": "da4d69c318d9ae0f2509aa53a881a210b218f14f25b6771e8ee5a34642d98c3e"
+    }
+  ]
+}
