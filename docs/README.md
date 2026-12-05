@@ -9,6 +9,7 @@ Soy Araceli Fradejas Muñoz. Reúno el desarrollo, los resultados y las evidenci
 | Protocolos y resultados experimentales | [Protocolo V1](protocolo_test_final_v1.md) · [Resultados V1](resultados_test_final_v1.json) · [Revisión por caso](revision_test_final_v1.json) |
 | Evidencias de la corrección V2 | [Manifiesto y capturas](evidencias/correccion_distancias_v2_2026_12_05/manifest.json) · [Lectura por columnas](preparacion_lectura_columnas_v2.json) |
 | Uso y reproducción | [Notebook](../notebooks/01_rag_guiado_y_demostracion.ipynb) · [Arquitectura Mermaid](arquitectura_rag.md) · [Publicación de Streamlit](publicacion_streamlit.md) |
+| Cierre técnico | [Reproducción](comprobacion_reproducibilidad_final.json) · [Reserva V2](resultados_reserva_adicional_v2.json) · [Reserva V3](resultados_reserva_adicional_v3.json) · [Notebook](ejecucion_notebook_final.json) |
 | Identidad de la publicación | [Archivos y hashes](publicacion_memoria.json) |
 
 Conservo los protocolos y resultados históricos para reproducir los experimentos. No son versiones alternativas de la memoria. Los borradores, notas antiguas y guiones audiovisuales quedan fuera del repositorio.

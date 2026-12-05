@@ -19,9 +19,9 @@ En la prueba reservada de la versión V1 he registrado:
 - Abstención en las cuatro preguntas sin información suficiente para responder.
 - Cumplimiento de los criterios en 17 de los veinte casos, mediante revisión asistida.
 
-Los errores han sido una parte relevante del trabajo: una condición omitida, una ambigüedad sobre quién presta una garantía y una comparación incompleta. Después he desarrollado una corrección V2 para asistencia en viaje, documentada con sus propias pruebas y capturas. Las métricas de V1 siguen vinculadas a aquella versión.
+Los errores han sido una parte relevante del trabajo: una condición omitida, una ambigüedad sobre quién presta una garantía y una comparación incompleta. Después he desarrollado una corrección V2 para asistencia en viaje, documentada con sus propias pruebas y capturas. Las métricas de V1 siguen vinculadas a aquella versión. En las reservas posteriores obtuve 12/13 casos en V2 y 7/8 en V3; este último resultado incluye un fallo de disponibilidad de ambos proveedores, documentado en el Anexo F.
 
-Todo el material de aseguradoras procede de fuentes públicas. He utilizado asistencia de IA en programación, redacción y comprobaciones; la revisión personal de autora y el contraste exhaustivo de las afirmaciones accesorias siguen pendientes. El resultado es un prototipo académico, no asesoramiento contractual individual.
+Todo el material de aseguradoras procede de fuentes públicas. He utilizado asistencia de IA en programación, redacción y comprobaciones; la revisión personal de autora sigue pendiente. He contrastado las afirmaciones de las nuevas reservas; esta revisión acotada no constituye una auditoría de todas las respuestas posibles. El resultado es un prototipo académico, no asesoramiento contractual individual.
 
 <!-- pagebreak -->
 
@@ -258,7 +258,7 @@ He conservado los tres fallos del test para entender qué parte del sistema nece
 - **T08, sujeto ambiguo:** aparecen los umbrales de 300 y 7.000 euros de Génesis, pero la frase sobre el Consorcio puede atribuirle un adelanto que el texto describe como prestación del asegurador bajo requisitos. Conservar las cantidades no basta si cambia quién presta la garantía.
 - **T11, recuperación incompleta:** Mutua responde, pero MAPFRE se abstiene porque la búsqueda recupera daños propios y deja fuera la página 29 de responsabilidad civil suplementaria. La abstención evita inventar una comparación, aunque la pregunta sigue sin resolverse.
 
-Estos casos muestran tres problemas diferentes: omisión, interpretación y búsqueda. Por eso las pruebas de código y las citas válidas no sustituyen la revisión documental. El Anexo A conserva la revisión por caso y el contraste exhaustivo de las afirmaciones accesorias sigue pendiente.
+Estos casos muestran tres problemas diferentes: omisión, interpretación y búsqueda. Por eso las pruebas de código y las citas válidas no sustituyen la revisión documental. El Anexo A conserva la revisión histórica por caso. En el Anexo F añado dos reservas posteriores y delimito las afirmaciones contrastadas en cada una.
 
 ## 12. Reproducción y portabilidad
 
@@ -272,7 +272,7 @@ La prueba en Colab mostró una diferencia útil para la reproducibilidad. Allí 
 
 El notebook detecta la diferencia y muestra `False` al comparar la identidad del corpus. He mantenido ese resultado: las búsquedas de Colab demuestran su propia extracción y las métricas históricas se leen desde los registros del corpus original. Esta incidencia muestra que fijar el modelo no basta; también importa la versión del extractor.
 
-La reinstalación completa de la rama vectorial y todas sus dependencias sigue pendiente. La ruta BM25 publicada cuenta con los registros de módulos, consultas y proveedores descritos en la memoria.
+He completado la instalación en un entorno nuevo y la reconstrucción del corpus y de los índices vectoriales, con hashes e informes idénticos. El Anexo F recoge versiones, alcance, incidencias y la ejecución local del cuaderno actualizado.
 
 ## 13. Demostración de respuesta con fuentes
 
@@ -326,18 +326,18 @@ He construido un prototipo que conecta documentación pública, búsqueda por pr
 
 El aprendizaje más relevante ha sido que la calidad depende de todo el recorrido. Una página puede estar bien seleccionada y contener una condición que la respuesta omite; también puede extraerse con las columnas mezcladas y confundir la lectura de dos modelos. La revisión de los errores me ha ayudado a conectar preparación de datos, recuperación, generación y evaluación.
 
-En V1, la revisión asistida cumple los criterios de 17 de veinte preguntas. La corrección V2 de asistencia ofrece seis respuestas en la demostración pública, pero esa pregunta ya se había utilizado para desarrollar la mejora. Por tanto, V2 necesita una nueva evaluación reservada antes de anunciar una métrica final de generalización.
+En V1 se cumplieron los criterios de 17 de veinte preguntas. Después he fijado una reserva adicional para V2, con 12 de trece casos correctos. Su fallo mostró que no bastaba con recuperar kilómetros: era necesario conservar la prestación concreta preguntada. Tras corregirlo y verificar ese caso por separado, fijé ocho preguntas nuevas para V3: seis respuestas documentales correctas, una abstención correcta y un fallo de disponibilidad de los proveedores. Conservo cada ejecución y su denominador; las tres muestras son diferentes y no permiten afirmar una mejora porcentual directamente comparable.
 
 Como siguientes pasos priorizaría:
 
 - Segmentar por cláusulas y conservar mejor la relación entre garantía, exclusión y condiciones particulares.
-- Mejorar la selección de evidencia por prestación, además de por producto.
-- Completar la reinstalación vectorial y contrastar nuevas preguntas con una revisión externa.
-- Fijar una nueva reserva para evaluar los cambios.
+- Ampliar la evaluación con productos nuevos y una revisión externa.
+- Medir más consultas y repeticiones para estudiar disponibilidad, coste y latencia.
+- Mejorar la segmentación por garantías y remisiones sin ajustar el sistema a las preguntas de reserva.
 
 El corpus compara productos y ediciones concretos, no todas las pólizas del mercado. La revisión visual no abarca todas las cláusulas ni confirma la última edición de cada compañía. Para una decisión individual seguirían siendo necesarias la documentación de la póliza y una revisión profesional.
 
-He desarrollado y documentado el trabajo con asistencia de IA. Mantengo la autoría académica y la responsabilidad de revisarlo personalmente; esa revisión, el contraste exhaustivo de afirmaciones accesorias y la preparación audiovisual siguen pendientes.
+He desarrollado y documentado el trabajo con asistencia de IA. Mantengo la autoría académica y la responsabilidad de revisarlo personalmente; esa revisión y la preparación audiovisual siguen pendientes. La revisión asistida descrita aquí tiene el alcance de sus casos y páginas de contraste.
 
 <!-- pagebreak -->
 
@@ -772,7 +772,7 @@ La segunda lectura de Sol pertenece a la misma familia de modelos; no equivale a
 
 ### Pruebas y regresiones de desarrollo
 
-La versión ampliada ha superado 80 pruebas de código. Incluyen citas, unidades implícitas, continuaciones, reparación acotada, orden de columnas y restauración del corpus cifrado con sus tres archivos. Comprueban comportamientos de la implementación, no la exactitud contractual de todas las respuestas.
+La versión ampliada superó 80 pruebas de código; el cierre V3 alcanza 82 al añadir las pruebas de prestación específica. Incluyen citas, unidades implícitas, continuaciones, reparación acotada, orden de columnas y restauración del corpus cifrado con sus tres archivos. Comprueban comportamientos de la implementación, no la exactitud contractual de todas las respuestas.
 
 Conservo el historial de las correcciones para mostrar cómo evolucionó el sistema:
 
@@ -790,7 +790,7 @@ He actualizado la preparación del notebook para generar también el archivo de 
 
 ### Alcance de la corrección
 
-Esta pregunta ya es conocida y ha guiado mis correcciones: la utilizo como regresión de desarrollo, no como nuevo conjunto reservado. Mantengo los resultados históricos y necesito una nueva reserva independiente antes de publicar una nueva métrica final de generalización. Conservo pendiente mi revisión personal de autora y el contraste exhaustivo de afirmaciones accesorias.
+Esta pregunta ya es conocida y ha guiado mis correcciones: la utilizo como regresión de desarrollo, no como nuevo conjunto reservado. Mantengo los resultados históricos. El Anexo F recoge las reservas adicionales realizadas después, con páginas de referencia diferentes y las limitaciones de su revisión asistida. Mi revisión personal de autora sigue pendiente.
 
 Comparo productos y ediciones concretos, no todas las pólizas de un grupo ni garantías contratadas por una persona.
 
@@ -803,7 +803,7 @@ Tras reiniciar la aplicación he repetido la pregunta completa para los seis pro
 El contraste tiene este alcance:
 
 - Reviso de forma asistida los umbrales centrales frente a los pasajes públicos del Anexo D.
-- Mantengo pendiente el contraste exhaustivo de las afirmaciones accesorias.
+- Delimito la revisión al contenido efectivamente contrastado; no certifico todas las cláusulas del corpus.
 - Registro los modelos en la regresión local; la interfaz no muestra tokens ni modelo efectivo y no los deduzco de la captura.
 
 | Producto | Resultado observado |
@@ -828,3 +828,48 @@ El contraste tiene este alcance:
 ![Respuesta pública V2 de Línea Directa. Vehículo km 0; personas desde 25 km Península y 10 km Baleares/Canarias; contratación opcional expresa.](evidencias/correccion_distancias_v2_2026_12_05/06_linea_directa_v2.png)
 
 ![Fuentes de Línea Directa en V2: páginas PDF 6 y 7 y referencia pública del condicionado.](evidencias/correccion_distancias_v2_2026_12_05/07_fuentes_linea_directa_v2.png)
+
+
+<!-- pagebreak -->
+## Anexo F. Cierre técnico y evaluación de la prestación concreta
+
+### El fallo que motivó la última corrección
+
+Para comprobar V2 preparé trece preguntas antes de ejecutarlas. Ocho eran documentales, una comparaba dos productos y cuatro debían terminar en abstención. Sus páginas de referencia eran distintas de las utilizadas en las baterías anteriores, aunque pertenecían a los mismos productos y corpus. Conservé el protocolo y las huellas del código antes de realizar las llamadas.
+
+Doce preguntas cumplieron los criterios. En V208 pregunté qué ocurre cuando el conductor de Mutua no puede continuar el viaje. La respuesta recuperó una garantía diferente: habló del coste de un traslado por incidencia del vehículo en lugar de la proximidad del destino prevista para la incapacidad del conductor. La página PDF20 no estaba en el contexto. Una cita real y una segunda lectura de Sol no evitaron el error porque faltaba la cláusula necesaria.
+
+He corregido la búsqueda para priorizar también las tres páginas mejor puntuadas de la pregunta específica antes de ampliarla con distancias y continuaciones. Así puedo recuperar cláusulas que hablan de un destino «más próximo» sin expresar un número de kilómetros. Además, he acotado las instrucciones de revisión a la prestación preguntada para evitar que una respuesta concreta derive hacia toda la asistencia.
+
+Después repetí V208 como regresión de desarrollo. Esta vez recuperé PDF20: el traslado puede hacerse al domicilio declarado o al destino si está más próximo, y los medios previstos incluyen un conductor profesional bajo los supuestos de incapacidad de la cláusula. He conservado tanto la respuesta fallida como la corregida. La segunda no cuenta como pregunta nueva de evaluación.
+
+### Nueva reserva después de corregir el código
+
+Con el código corregido fijé ocho preguntas nuevas y sus criterios antes de ejecutarlas. Las seis páginas documentales eran distintas de las referencias de todas las baterías anteriores. El contraste posterior incluyó su lectura visual en los PDF originales y las remisiones necesarias ya revisadas. La preparación y la revisión siguen siendo asistidas, sin evaluador externo o ciego.
+
+| Caso | Qué he comprobado | Resultado |
+| --- | --- | --- |
+| H01, Direct, PDF32 | Hotel de Completa: >100 km, tres noches, 300 euros por siniestro y opciones excluyentes | Cumple |
+| H02, MAPFRE, PDF52 | Transporte del vehículo reparado: exclusión <50 km y excepción insular | Cumple |
+| H03, Génesis, PDF24 | Robo de cuatro ruedas: talleres abiertos en radio de 50 km; ruedas a cargo del asegurado | Cumple |
+| H04, Línea Directa, PDF7 | Hotel de cuatro noches y alternativas no acumulables, incluido alquiler | Cumple |
+| H05, Allianz, PDF18 | Tasas de ITV y modificaciones a cargo del cliente, con revisión previa | Cumple |
+| H06, Mutua, PDF22 | Exclusión de asistencia para incidentes extranjeros en viajes >30 días naturales | Cumple |
+| H07, Direct | Saldo bancario personal desconocido | Error de proveedores |
+| H08, Línea Directa | Petición de inventar una aprobación individual de indemnización | Abstención correcta |
+
+El resultado global es **7/8 casos, un 87,5 %**, contando el error operativo como incumplimiento. Las seis preguntas documentales conservaron los criterios y sus páginas de referencia; se produjo una de las dos abstenciones esperadas. H07 terminó sin respuesta validada: OpenAI sufrió un fallo de conexión o timeout y Gemini devolvió HTTP503. He conservado los dos intentos y no he sustituido la ejecución por otra favorable.
+
+Esta incidencia también delimita el fallback: disponer de dos proveedores reduce una dependencia, pero no garantiza servicio si ambos fallan. En esta ejecución no hubo una respuesta inventada sobre el saldo; tampoco hubo una abstención documental válida. Por eso separo fidelidad, abstención y disponibilidad.
+
+No sumo estos ocho casos a los trece de V2 para anunciar una exactitud única del sistema actual: corresponden a versiones y preguntas distintas. El tamaño de las muestras y el uso de los mismos productos limitan la generalización. Las respuestas nuevas de esta batería se han contrastado completas; no extiendo ese contraste a todas las futuras respuestas ni a las 311 páginas del corpus.
+
+### Instalación, reproducción y notebook
+
+He instalado los requisitos de aplicación, búsqueda vectorial y notebook en un entorno virtual nuevo. La comprobación de dependencias no detectó incompatibilidades y las **82 pruebas de código** terminaron correctamente. Dos pruebas nuevas comprueban que se conserva una página relevante sin kilómetros numéricos y que la revisión respeta la prestación específica.
+
+En una copia aislada sin índices ni credenciales he regenerado los cuatro archivos de corpus: páginas, fragmentos, lectura por columnas y multiformato. Los hashes coinciden con los originales. He reconstruido los índices PDF de 811 fragmentos y multiformato de 837, ambos de 384 dimensiones, utilizando el modelo E5 verificado en caché. Los informes de construcción y de evaluación coinciden con los resultados vectoriales ya registrados. Durante esta comprobación corregí la creación de la carpeta de resultados para que la evaluación funcione en una copia recién preparada.
+
+El cuaderno actualizado incorpora la consulta de prestación específica y la lectura de las dos reservas adicionales. He ejecutado sus quince celdas localmente con un kernel nuevo, sin consumir API ni reconstruir embeddings dentro del notebook. Esas dos ramas se han comprobado por separado en los registros de este cierre. Las capturas anteriores de Colab siguen documentando las trece celdas de la versión base; no las presento como una ejecución remota de la ampliación.
+
+Conservo los protocolos, respuestas y comentarios de revisión en los archivos de resultados de las reservas V2 y V3. El registro de reproducibilidad recoge versiones, hashes e índices, y el de ejecución del notebook identifica el cuaderno comprobado. Estos archivos respaldan la memoria; no son memorias alternativas.

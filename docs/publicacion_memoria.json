@@ -1,14 +1,14 @@
 {
   "autora": "Araceli Fradejas Muñoz",
   "fecha": "2026-12-05",
-  "version_origen": "93dead9cfd8ddcb2acc64d5c652a1b98eabc4920",
-  "paginas": 43,
+  "version_origen": "094f47a8d744c777030428b341b981845cb81707",
+  "paginas": 45,
   "memoria_pdf": {
     "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf",
-    "sha256": "9782db9e0fef88734c6373a566364359833443a6024639fb948b99152111f638"
+    "sha256": "5b5d87a2226de669f203e35364786839f42712cb7d6ad4ee741a1b80b9ae6140"
   },
   "fuente_texto": "memoria_comparador_rag.md",
-  "comprobacion": "Revisión editorial asistida del relato, decisiones, resultados y aprendizajes. Conservo tablas numéricas, fórmulas y secuencia de figuras. Inspecciono las páginas modificadas y verifico identidad visual con páginas ya revisadas en las restantes, además de la numeración completa. No recalculo los experimentos; la revisión personal de autora sigue pendiente.",
+  "comprobacion": "He actualizado el cierre técnico, las reservas V2 y V3 y sus límites. He renderizado45 páginas; inspecciono las modificadas y verifico identidad visual de las restantes con las páginas ya revisadas. Conservo tablas, fórmulas, capturas y numeración; la revisión personal de autora sigue pendiente.",
   "capturas_readme": [
     {
       "archivo": "docs/evidencias/correccion_distancias_v2_2026_12_05/01_mutua_v2.png",
@@ -32,5 +32,12 @@
     "detalles_ampliados": 2,
     "metodo": "Amplío áreas mediante recorte nativo de Word y conservo los PNG completos sin alterar.",
     "alcance": "Ejecución del notebook base sin repetir las llamadas API del test; no atribuyo estas capturas a una ejecución posterior de la ampliación V2."
+  },
+  "cierre_tecnico": {
+    "pruebas": 82,
+    "notebook_local_celdas": 15,
+    "reinstalacion_vectorial": true,
+    "reserva_v2": "12/13",
+    "reserva_v3": "7/8: seis documentales, una abstención, un error de proveedores"
   }
 }

@@ -6,7 +6,7 @@ He construido un comparador que permite preguntar qué dicen los condicionados p
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Versión de entrega — 5 de diciembre de 2026.** La demo está publicada en Streamlit y el código cuenta con 80 pruebas comprobadas. La corrección V2 de asistencia incorpora lectura por columnas, hasta doce páginas relacionadas, citas literales y revisión de Sol tras Luna. La demostración pública devuelve seis respuestas; el 17/20 del test reservado sigue asociado a V1. La memoria reúne el método, las evidencias y los límites. Quedan pendientes mi revisión personal, una nueva reserva de V2 y las comprobaciones vectoriales adicionales.
+**Cierre técnico — 5 de diciembre de 2026.** He comprobado 82 pruebas de código, una instalación nueva y la reconstrucción idéntica del corpus y de los índices vectoriales. Conservo las evaluaciones por versión: V1 17/20; reserva adicional V2 12/13; reserva V3 7/8, con seis respuestas documentales correctas, una abstención correcta y un fallo de ambos proveedores. Son muestras distintas, revisadas de forma asistida, sin evaluador externo. Documento el error, su corrección y los límites en el [cierre técnico de la memoria](docs/memoria_comparador_rag.md#anexo-f-cierre-técnico-y-evaluación-de-la-prestación-concreta). Mi revisión personal y los materiales audiovisuales siguen pendientes.
 
 [Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/memoria_comparador_rag.md#6-embeddings-y-recuperación-híbrida) · [Mi piloto de modelos](docs/memoria_comparador_rag.md#luna-sol-y-gemini) · [Mi generación y fallback](docs/memoria_comparador_rag.md#8-modelos-generativos-y-diseño-de-la-aplicación)
 
@@ -19,7 +19,7 @@ He construido un comparador que permite preguntar qué dicen los condicionados p
 
 ### Memoria completa y evidencias
 
-He reunido el análisis en la memoria de 43 páginas en [PDF para lectura](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) y conservo su [fuente de texto](docs/memoria_comparador_rag.md). Registro la identidad del PDF en [mi comprobación de publicación](docs/publicacion_memoria.json).
+He reunido el análisis en la memoria de 45 páginas en [PDF para lectura](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) y conservo su [fuente de texto](docs/memoria_comparador_rag.md). Registro la identidad del PDF en [mi comprobación de publicación](docs/publicacion_memoria.json).
 
 La [demostración pública en Streamlit](https://comparador-seguros-auto-araceli.streamlit.app) permite consultar los productos. Conservo capturas reales de la comparación posterior a la corrección. Documento [los seis productos, el antes y el después y los límites](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública), con los originales públicos de contraste. Esta regresión conocida no sustituye una nueva evaluación reservada ni certifica exactitud contractual universal.
 
@@ -45,7 +45,7 @@ He preparado [mi notebook guiado](notebooks/01_rag_guiado_y_demostracion.ipynb),
 
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AraceliFradejas/comparador-seguros-auto-rag/blob/main/notebooks/01_rag_guiado_y_demostracion.ipynb)
 
-He comprobado trece celdas de código localmente y en Colab. En remoto he necesitado cargar la copia pública verificada de MAPFRE ante HTTP 403. Poppler 24.02.0 genera 812 fragmentos frente a los 811 de mi evaluación local con Poppler 26.10.0; mi notebook muestra si coinciden sus hashes. No atribuyo las métricas históricas a un corpus diferente. Registro [mis evidencias y límites](docs/evidencias/cierre_2026_12_05/manifest.json).
+He comprobado quince celdas de código del cuaderno actualizado localmente; las capturas de Colab corresponden a las trece celdas de la versión base. En remoto he necesitado cargar la copia pública verificada de MAPFRE ante HTTP 403. Poppler 24.02.0 genera 812 fragmentos frente a los 811 de mi evaluación local con Poppler 26.10.0; mi notebook muestra si coinciden sus hashes. No atribuyo las métricas históricas a un corpus diferente. Registro [mis evidencias y límites](docs/evidencias/cierre_2026_12_05/manifest.json).
 
 He añadido una **demo Streamlit local sencilla**: escribo una pregunta y consulto los productos por separado, con respuestas y fuentes por compañía. Al pulsar el botón genero consultas nuevas y consumo API; conservo ejemplos y evaluación en `demo_detallada.py`. La arranco con `python -m pip install -r requirements-demo.txt` y `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. Documento [el funcionamiento y los límites de mi demo](docs/demo_streamlit.md). La he publicado y comprobado en [mi demo pública de Streamlit](https://comparador-seguros-auto-araceli.streamlit.app).
 
@@ -158,7 +158,7 @@ python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento
 python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento allianz_auto --perfil luna --recuperacion hibrida --corpus multiformato --modelo-local /ruta/al/snapshot/descargado
 ```
 
-Conservo las instrucciones y límites del fallback en [mi documentación generativa](docs/memoria_comparador_rag.md#8-modelos-generativos-y-diseño-de-la-aplicación). Mis primeras 46 pruebas de código, ampliadas después a 80, no realizan llamadas de pago: simulo los proveedores en las pruebas. No confundo esas verificaciones con mis llamadas reales ni con la evaluación semántica pendiente.
+Conservo las instrucciones y límites del fallback en [mi documentación generativa](docs/memoria_comparador_rag.md#8-modelos-generativos-y-diseño-de-la-aplicación). Mis primeras 46 pruebas de código, ampliadas después a 82, no realizan llamadas de pago: simulo los proveedores en las pruebas. No confundo esas verificaciones con mis llamadas reales ni con la revisión documental de cada batería.
 
 Regenero estos gráficos con `python src/graficos_readme.py` después de instalar `matplotlib==3.11.2`,. Utilizo los JSON versionados; no necesito repetir las llamadas API para reconstruir estas evidencias.
 
@@ -192,7 +192,7 @@ Conecto este trabajo con [mi previsión del mercado de autos para 2027](https://
 
 ### Complete report
 
-I provide my complete 43-page report in Spanish as [PDF](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf). I retain the [source narrative](docs/memoria_comparador_rag.md), the generator and the numerical records used to compose it. I show original execution screenshots in [my evidence gallery](#memoria-completa-y-evidencias) and retain their provenance. I keep measured results separate from assumptions and outstanding checks.
+I provide my complete report in Spanish as [PDF](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf). I retain the [source narrative](docs/memoria_comparador_rag.md), the generator and the numerical records used to compose it. I show original execution screenshots in [my evidence gallery](#memoria-completa-y-evidencias) and retain their provenance. I keep measured results separate from assumptions and outstanding checks.
 
 
 
@@ -208,7 +208,7 @@ I develop a retrieval-augmented generation system for consulting public motor-in
 
 After more than 27 years at Línea Directa, from selling policies to leading strategic projects, I want to apply AI to explaining coverage, exclusions and limits. I bring a commercial perspective to the questions and a project-management perspective to provenance and evaluation. I undertake this project personally, apply the same protocol to each entity and do not claim employer endorsement or validation.
 
-I have implemented a public Streamlit prototype with five input formats, BM25, vector and hybrid retrieval, OpenAI generation and a technical Gemini fallback. I have passed 80 code tests. For distance questions, my V2 route uses column-aware reading, up to twelve related pages, literal anchors and a Sol review of the Luna draft. My public six-product regression returns six answers without visible errors or abstentions in that run. I preserve the frozen V1 test of 20 questions and its assisted 17/20 review; I do not transfer that metric to V2. My personal review, a new V2 held-out evaluation and additional vector checks remain pending.
+I have implemented a public Streamlit prototype with five input formats, BM25, vector and hybrid retrieval, OpenAI generation and a technical Gemini fallback. I have passed 82 code tests. For distance questions, my V2 route uses column-aware reading, up to twelve related pages, literal anchors and a Sol review of the Luna draft. My public six-product regression returns six answers without visible errors or abstentions in that run. I preserve the frozen V1 test of 20 questions and its assisted 17/20 review; I do not transfer that metric to V2. I have subsequently completed a clean dependency installation and identical corpus/vector-index rebuild. My additional V2 reserve met 12/13 criteria; after correcting its specific-prestation retrieval failure, I froze a new V3 reserve: six correct documentary answers, one correct abstention and one provider-availability failure (7/8 overall). These are different samples with assisted review, not external or blind validation. My personal review and audiovisual materials remain pending.
 
 ### What I built
 
@@ -292,7 +292,7 @@ I regenerate the README figures with `python src/graficos_readme.py` after insta
 
 ### My remaining work and documentation
 
-I evaluated my V1 per-product route on a frozen reserved set and retain its retrieval, omission and ambiguity failures. I still need to complete my personal review and the additional vector checks listed in my validation status. I do not equate assisted criteria review with exhaustive contractual validation. I do not claim to have reviewed all 311 pages or located the latest version of every product on the market.
+I evaluated my V1 per-product route on a frozen reserved set and retain its retrieval, omission and ambiguity failures. I have completed the clean vector rebuild and the additional reserves documented in Annex F; my personal review remains pending. I do not equate assisted criteria review with exhaustive contractual validation. I do not claim to have reviewed all 311 pages or located the latest version of every product on the market.
 
 I keep my detailed technical documentation in Spanish: [catalogue](docs/catalogo_documental.md), [multiformat ingestion](docs/memoria_comparador_rag.md#3-fuentes-y-preparación-documental), [initial retrieval](docs/memoria_comparador_rag.md#5-recuperación-léxica-con-bm25), [vector comparison](docs/memoria_comparador_rag.md#6-embeddings-y-recuperación-híbrida), [generation and fallback](docs/memoria_comparador_rag.md#8-modelos-generativos-y-diseño-de-la-aplicación), [controlled model pilot](docs/memoria_comparador_rag.md#luna-sol-y-gemini), [professional background](docs/memoria_comparador_rag.md#1-motivación-y-objetivo). I maintain evaluation cases in `evaluation/`, scripts in `src/` and checks in `tests/`.
 
@@ -317,8 +317,10 @@ Ejecuto una pregunta sobre el kilometraje para los seis productos y conservo [re
 
 ## Corrección de asistencia en viaje
 
-Conservo [mi diagnóstico V1](docs/memoria_comparador_rag.md#anexo-d-diagnóstico-de-asistencia-en-viaje-en-seis-productos) y documento [mi corrección V2](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública). Para preguntas de kilometraje incorporo hasta doce páginas relacionadas, orden de lectura por columnas, anclas literales y revisión de Sol tras el borrador de Luna. He superado 80 pruebas de código. Mantengo las métricas históricas en su versión; esta regresión conocida no es un nuevo test reservado.
+Conservo [mi diagnóstico V1](docs/memoria_comparador_rag.md#anexo-d-diagnóstico-de-asistencia-en-viaje-en-seis-productos) y documento [mi corrección V2](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública). Para preguntas de kilometraje incorporo hasta doce páginas relacionadas, orden de lectura por columnas, anclas literales y revisión de Sol tras el borrador de Luna. He superado 82 pruebas de código. Mantengo las métricas históricas en su versión; esta regresión conocida no es un nuevo test reservado.
 
 ## How I correct my roadside-assistance case
 
-I preserve my V1 results and document [my V2 correction](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública). For distance questions, I retrieve up to twelve related pages, preserve column reading order, validate literal anchors and review the Luna draft with Sol. I have passed 80 code tests. I keep historical metrics tied to their original version; this known regression is not a new held-out evaluation.
+I preserve my V1 results and document [my V2 correction](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública). For distance questions, I retrieve up to twelve related pages, preserve column reading order, validate literal anchors and review the Luna draft with Sol. I have passed 82 code tests. I keep historical metrics tied to their original version; this known regression is not a new held-out evaluation.
+
+Registro [mi reproducción final](docs/comprobacion_reproducibilidad_final.json), [la reserva V2](docs/resultados_reserva_adicional_v2.json), [la reserva V3](docs/resultados_reserva_adicional_v3.json) y [la ejecución del notebook](docs/ejecucion_notebook_final.json).

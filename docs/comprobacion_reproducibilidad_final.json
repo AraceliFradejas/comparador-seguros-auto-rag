@@ -1,0 +1,59 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-05",
+  "entorno": "Python 3.12.16; venv nuevo, instalación de requirements.txt, requirements-rag.txt y requirements-notebooks.txt",
+  "pip_check": "No broken requirements found",
+  "pruebas_codigo": 82,
+  "resultado_pruebas": "OK",
+  "dependencias": {
+    "streamlit": "1.67.0",
+    "fastembed": "0.9.1",
+    "qdrant-client": "1.16.2",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "nbclient": "0.11.0",
+    "nbformat": "5.11.1",
+    "ipykernel": "7.4.0"
+  },
+  "modelo_embeddings": "Xenova/multilingual-e5-small; snapshot 761b726dd34fb83930e26aab4e9ac3899aa1fa78; reutilizo los archivos del modelo en caché, sin redescargarlos",
+  "copia_aislada": "Sin índices previos ni credenciales; reconstruyo PDF, columnas, multiformato y vectores",
+  "originales": "Siete PDF públicos verificados por hash; utilizo las copias públicas conservadas y no presento esta comprobación como una nueva redescarga",
+  "corpus": {
+    "data/processed/paginas.jsonl": {
+      "sha256_original": "bfcc91f00f6054d15f3b93fa40e9d6391624f8710af2110d80892958e9c7b761",
+      "sha256_reconstruido": "bfcc91f00f6054d15f3b93fa40e9d6391624f8710af2110d80892958e9c7b761",
+      "identico": true
+    },
+    "data/processed/fragmentos.jsonl": {
+      "sha256_original": "24d7112521eba9ee94edaeb05802b9d2ec996c97a73100eb65e0417890808065",
+      "sha256_reconstruido": "24d7112521eba9ee94edaeb05802b9d2ec996c97a73100eb65e0417890808065",
+      "identico": true
+    },
+    "data/processed/lectura_columnas_v2.jsonl": {
+      "sha256_original": "e62bd8e7b847bd82e9d3f3f7ab3285ab35df018c04d35032c0e60654227758f0",
+      "sha256_reconstruido": "e62bd8e7b847bd82e9d3f3f7ab3285ab35df018c04d35032c0e60654227758f0",
+      "identico": true
+    },
+    "data/processed/multiformato_v1.jsonl": {
+      "sha256_original": "7df8b43ea7e21f4c310ef850cc2ad78c214100e8e1e73429cb2e517d9bd25371",
+      "sha256_reconstruido": "7df8b43ea7e21f4c310ef850cc2ad78c214100e8e1e73429cb2e517d9bd25371",
+      "identico": true
+    }
+  },
+  "informes_vectoriales_identicos": {
+    "docs/indice_vectorial_v1.json": true,
+    "docs/resultados_vectoriales_v1.json": true
+  },
+  "indice_pdf": {
+    "fragmentos": 811,
+    "dimensiones": 384
+  },
+  "indice_multiformato": {
+    "fragmentos": 837,
+    "dimensiones": 384
+  },
+  "incidencia_corregida": "Creo results/ antes de escribir la evaluación vectorial para que funcione en una copia recién preparada.",
+  "limite": "Pruebo instalación y reproducción local. No atribuyo este entorno a Colab ni a Streamlit Cloud."
+}

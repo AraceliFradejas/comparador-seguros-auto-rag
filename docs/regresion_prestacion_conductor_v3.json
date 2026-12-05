@@ -1,0 +1,307 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-05",
+  "caso_conocido": "V208",
+  "resultado": "Cumple tras la corrección: recupero PDF20 y distingo destino más próximo de coste inferior. Incluyo conductor profesional bajo los supuestos de incapacidad de la cláusula.",
+  "tipo": "Regresión de desarrollo, no reserva nueva",
+  "contraste": "Página PDF20 de Mutua Todo Riesgo renderizada y revisada de forma asistida.",
+  "respuestas": [
+    {
+      "caso": "V208",
+      "pregunta": "En Mutua Todo Riesgo, si el conductor no puede continuar el viaje, ¿cómo influye la distancia del destino frente al domicilio en el traslado de asistencia y qué medios se contemplan?",
+      "pregunta_acotada": "Consulto exclusivamente Mutua Madrileña · Todo Riesgo. Mi cuestión documental es: En , si el conductor no puede continuar el viaje, ¿como influye la distancia del destino frente al domicilio en el traslado de asistencia y que medios se contemplan?\nIndico la respuesta y conservo las condiciones, excepciones y remisiones de la misma cláusula que limitan su alcance. No describo otras compañías.",
+      "diagnostico": {
+        "version_recuperacion": "v3_distancias_clausulas_relacionadas",
+        "consultas": [
+          "conductor no puede continuar viaje influye distancia destino frente domicilio traslado asistencia medios contemplan",
+          "asistencia viaje carretera km kilometro kilometros domicilio",
+          "asistencia personas ocupantes ambito territorial",
+          "asistencia vehiculo reparacion remolque"
+        ],
+        "documentos_detectados": [
+          "mutua_todo_riesgo"
+        ],
+        "paginas_contexto": 6,
+        "paginas_truncadas": 0,
+        "max_paginas": 12,
+        "candidatos_con_distancia": 3,
+        "limite_alcanzado": false
+      },
+      "hits": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 20,
+          "score": 0.058012625908800776,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 17,
+          "score": 0.06047675940149058,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 19,
+          "score": 0.06018491839387362,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "score": 0.06329899003253049,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 5,
+          "score": 0.05740925740925741,
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 6,
+          "score": 0.03865987044706382,
+          "context_truncated": false
+        }
+      ],
+      "producto": "Mutua Madrileña · Todo Riesgo",
+      "documentos": [
+        "mutua_todo_riesgo"
+      ],
+      "provider": "openai",
+      "model": "gpt-6.2-sol",
+      "seconds": 4.197150457999669,
+      "usage": {
+        "input_tokens": 6252,
+        "input_tokens_details": {
+          "cache_write_tokens": 5105,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 5105
+          },
+          "cached_tokens": 1144
+        },
+        "output_tokens": 323,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 6575
+      },
+      "answer": {
+        "abstencion": false,
+        "motivo": "",
+        "afirmaciones": [
+          {
+            "texto": "En Mutua Madrileña · Todo Riesgo, el vehículo y sus ocupantes se trasladan al domicilio declarado en la póliza, salvo que el destino del viaje esté más cerca. Para elegir entre ambos, la cláusula compara la proximidad, no el coste, y no fija un kilometraje mínimo para este traslado.",
+            "evidencias": [
+              "E1"
+            ],
+            "apoyos": [
+              {
+                "evidencia": "E1",
+                "cita_literal": "El traslado se realizará al domicilio declarado en la póliza o al lugar de destino del viaje, si este último está más próximo."
+              }
+            ]
+          },
+          {
+            "texto": "Si el conductor queda incapacitado para seguir el viaje por enfermedad, accidente, fallecimiento o cualquier otra circunstancia, Mutua Madrileña facilita los medios adecuados para trasladar el vehículo y a sus ocupantes, entre ellos un conductor profesional.",
+            "evidencias": [
+              "E1"
+            ],
+            "apoyos": [
+              {
+                "evidencia": "E1",
+                "cita_literal": "Mutua Madrileña facilitará los medios oportunos, incluido un conductor profesional, para trasladar el vehículo y sus ocupantes, cuando por enfermedad, accidente, muerte o cualquier otra circunstancia, el conductor quede incapacitado para continuar el viaje."
+              }
+            ]
+          }
+        ]
+      },
+      "anchor_adjustments": [],
+      "attempts": [
+        {
+          "provider": "openai",
+          "status": "ok"
+        }
+      ],
+      "validation_rejections": [],
+      "sources": [
+        {
+          "id": "E1",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 20,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 17,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 19,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 5,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E6",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 6,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "umbrales_contexto": [
+        "0",
+        "10",
+        "100",
+        "25"
+      ],
+      "umbrales_no_resumidos": [
+        "0",
+        "10",
+        "100",
+        "25"
+      ],
+      "borrador": {
+        "provider": "openai",
+        "model": "gpt-6-luna",
+        "seconds": 1.701023833000363,
+        "usage": {
+          "input_tokens": 5708,
+          "input_tokens_details": {
+            "cache_write_tokens": 4613,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 4613
+            },
+            "cached_tokens": 1092
+          },
+          "output_tokens": 198,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 5906
+        },
+        "answer": {
+          "abstencion": false,
+          "motivo": "",
+          "afirmaciones": [
+            {
+              "texto": "Si el conductor queda incapacitado para continuar el viaje por enfermedad, accidente, muerte o cualquier otra circunstancia, Mutua Madrileña facilitará medios oportunos, incluido un conductor profesional, para trasladar el vehículo y sus ocupantes al domicilio declarado en la póliza o al destino del viaje si este está más próximo. Esta cláusula no condiciona ese traslado a una distancia mínima respecto del domicilio.",
+              "evidencias": [
+                "E1"
+              ],
+              "apoyos": [
+                {
+                  "evidencia": "E1",
+                  "cita_literal": "El traslado se realizará al domicilio declarado en la póliza o al lugar de destino del viaje, si este último está más próximo."
+                },
+                {
+                  "evidencia": "E1",
+                  "cita_literal": "Mutua Madrileña facilitará los medios oportunos, incluido un conductor profesional, para trasladar el vehículo y sus ocupantes"
+                }
+              ]
+            }
+          ]
+        },
+        "anchor_adjustments": [],
+        "attempts": [
+          {
+            "provider": "openai",
+            "status": "ok"
+          }
+        ],
+        "validation_rejections": [],
+        "sources": [
+          {
+            "id": "E1",
+            "document_id": "mutua_todo_riesgo",
+            "page_pdf": 20,
+            "reference": "2605TRI / MG4_007_2605",
+            "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+            "kind": "pagina_pdf"
+          },
+          {
+            "id": "E2",
+            "document_id": "mutua_todo_riesgo",
+            "page_pdf": 17,
+            "reference": "2605TRI / MG4_007_2605",
+            "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+            "kind": "pagina_pdf"
+          },
+          {
+            "id": "E3",
+            "document_id": "mutua_todo_riesgo",
+            "page_pdf": 19,
+            "reference": "2605TRI / MG4_007_2605",
+            "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+            "kind": "pagina_pdf"
+          },
+          {
+            "id": "E4",
+            "document_id": "mutua_todo_riesgo",
+            "page_pdf": 18,
+            "reference": "2605TRI / MG4_007_2605",
+            "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+            "kind": "pagina_pdf"
+          },
+          {
+            "id": "E5",
+            "document_id": "mutua_todo_riesgo",
+            "page_pdf": 5,
+            "reference": "2605TRI / MG4_007_2605",
+            "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+            "kind": "pagina_pdf"
+          },
+          {
+            "id": "E6",
+            "document_id": "mutua_todo_riesgo",
+            "page_pdf": 6,
+            "reference": "2605TRI / MG4_007_2605",
+            "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+            "kind": "pagina_pdf"
+          }
+        ],
+        "umbrales_contexto": [
+          "0",
+          "10",
+          "100",
+          "25"
+        ],
+        "umbrales_no_resumidos": [
+          "0",
+          "10",
+          "100",
+          "25"
+        ]
+      },
+      "revision": "Sol revisa el mismo contexto y las anclas; no es evaluador independiente"
+    }
+  ]
+}

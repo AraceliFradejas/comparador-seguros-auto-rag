@@ -1,0 +1,15 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-05",
+  "entorno": "Python3.12 en venv nuevo; kernel aislado",
+  "celdas_codigo": 15,
+  "errores": 0,
+  "API_en_notebook": false,
+  "reconstruccion_vectorial_en_notebook": false,
+  "preparacion_corpus_en_notebook": false,
+  "corpus": "Corpus local verificado y reconstruido por separado en copia aislada",
+  "colab": "Las capturas de Colab corresponden a las 13 celdas de V1, no a estas15",
+  "sha256_notebook_fuente": "8677f3013c575ea410888f2cfb340d1e288b724cb47b8484fc86851713a27190",
+  "sha256_ejecutado_local": "4001af14a285b24ca777978636c6d7d4036134fc72ba6dee24791fed99788c8e",
+  "salidas": "Conservo la ejecución con salidas en local; publico el cuaderno sin salidas para no redistribuir pasajes extensos."
+}

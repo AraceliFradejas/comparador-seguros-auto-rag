@@ -70,7 +70,7 @@ flowchart TD
   A[Leo mi repositorio main en Streamlit Cloud] --> B[Instalo Streamlit y cryptography]
   C[Guardo clave de transporte y APIs en Secrets] --> D[Descifro el paquete Fernet en el servidor]
   B --> D
-  D --> E[Verifico SHA-256 del ZIP y de los dos JSONL]
+  D --> E[Verifico SHA-256 del ZIP y de los tres JSONL]
   E -->|Correctos| F[Abro cloud_app.py y la interfaz existente]
   E -->|Incorrectos| G[Detengo la demo sin exponer claves]
   F --> H[Consulto el corpus local con BM25]
@@ -101,3 +101,20 @@ flowchart TD
 ```
 
 Mi flujo representa la secuencia principal. Valido también la salida de Gemini en la fase correspondiente; no vuelvo de una revisión fallida a un borrador sin revisar. Una abstención válida puede finalizar sin revisión. La revisión de Sol no es independiente, las anclas no certifican interpretación y los umbrales no resumidos son avisos de diagnóstico. Detallo límites e intentos en [mi corrección V2](memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública).
+
+
+## Selección de la prestación concreta en el cierre V3
+
+```mermaid
+flowchart TD
+  A[Pregunta sobre una prestación concreta] --> B[Acoto el producto y el documento]
+  B --> C[Priorizo hasta tres páginas BM25 de la pregunta específica]
+  C --> D[Amplío con distancias, continuaciones y remisiones]
+  D --> E[Conservo el límite de doce páginas]
+  E --> F[Genero y reviso respetando la prestación preguntada]
+  F --> G[Valido citas y anclas]
+  G --> H[Registro respuesta, abstención o fallo técnico]
+  H --> I[Contrasto la ejecución con el PDF y la rúbrica]
+```
+
+La prioridad específica permite localizar expresiones como destino más próximo, aunque no incluyan kilómetros numéricos. Conservo el fallo V208 de V2 y su regresión corregida por separado. Tras fijar otra reserva antes de ejecutarla, obtuve 7/8 casos en V3: seis documentales, una abstención y un fallo de ambos proveedores. No sumo versiones ni elimino el fallo operativo. Documento protocolos y límites en el Anexo F de la memoria.
