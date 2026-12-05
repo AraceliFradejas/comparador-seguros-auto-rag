@@ -18,7 +18,7 @@ def draw():
         bars=ax.bar([i+offset for i in range(3)],values,width=.34,label=label,color=color)
         ax.bar_label(bars,labels=[f'{v}/14' for v in values],padding=4)
     ax.set_xticks(range(3),labels);ax.set_ylim(0,16);ax.set_ylabel('Preguntas con página de referencia en top 5')
-    ax.set_title('Compruebo la recuperación en desarrollo',loc='left',weight='bold');ax.legend(frameon=False,loc='upper right',fontsize=9,ncol=2)
+    ax.set_title('Recuperación de páginas de referencia en desarrollo',loc='left',weight='bold');ax.legend(frameon=False,loc='upper right',fontsize=9,ncol=2)
     fig.supxlabel('14 preguntas dirigidas · No mide fidelidad de respuestas ni test independiente',fontsize=10)
     fig.savefig(target/'recuperacion_desarrollo.png',dpi=170);plt.close(fig)
     data=json.loads((ROOT/'docs/resultados_comparacion_llm_v1.json').read_text())['resultados']

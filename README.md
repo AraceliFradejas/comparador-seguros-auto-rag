@@ -6,7 +6,7 @@ Desarrollo un sistema de consulta de documentación pública de seguros de autos
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Mi versión actual — 5 de diciembre de 2026.** He publicado mi demo Streamlit y comprobado 80 pruebas de código. Mi corrección V2 de asistencia en viaje incorpora lectura por columnas, hasta doce páginas relacionadas, citas literales y revisión de Sol tras el borrador de Luna. He repetido la pregunta pública para los seis productos: obtengo seis respuestas sin abstenciones ni incidencias visibles en esa ejecución. Conservo el test reservado V1 de 20 preguntas y su revisión asistida de 17/20; no atribuyo esa métrica a V2. Publico mi memoria completa de **43 páginas en PDF y Word**, con arquitectura, fuentes, capturas y límites. Mantengo pendientes mi revisión personal, una nueva evaluación reservada de V2 y las comprobaciones vectoriales adicionales; no he entregado el TFM.
+**Mi versión actual — 5 de diciembre de 2026.** He publicado mi demo Streamlit y comprobado 80 pruebas de código. Mi corrección V2 de asistencia en viaje incorpora lectura por columnas, hasta doce páginas relacionadas, citas literales y revisión de Sol tras el borrador de Luna. He repetido la pregunta pública para los seis productos: obtengo seis respuestas sin abstenciones ni incidencias visibles en esa ejecución. Conservo el test reservado V1 de 20 preguntas y su revisión asistida de 17/20; no atribuyo esa métrica a V2. Publico mi memoria completa de **44 páginas en PDF y Word**, con arquitectura, fuentes, capturas y límites. Mantengo pendientes mi revisión personal, una nueva evaluación reservada de V2 y las comprobaciones vectoriales adicionales; no he entregado el TFM.
 
 [Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/memoria_comparador_rag.md#6-embeddings-y-recuperación-híbrida) · [Mi piloto de modelos](docs/memoria_comparador_rag.md#qué-función-cumplen-luna-sol-y-gemini) · [Mi generación y fallback](docs/memoria_comparador_rag.md#8-modelos-generativos-y-diseño-de-la-aplicación)
 
@@ -16,25 +16,24 @@ Desarrollo un sistema de consulta de documentación pública de seguros de autos
 
 ## Versión en castellano
 
-He revisado la memoria para explicar las decisiones: recuperación por producto, función de Luna, revisión de Sol, alternativa técnica de Gemini y diseño de Streamlit. Las dos capturas de Colab están en las páginas 16 y 17, con detalles ampliados y el alcance de aquella ejecución.
 
 ### Memoria completa y evidencias
 
-Consulto la memoria completa de 43 páginas en [PDF para lectura](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf), [Word editable](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) y conservo su [fuente de texto](docs/memoria_comparador_rag.md). Registro la identidad de ambos archivos en [mi comprobación de publicación](docs/publicacion_memoria.json).
+Consulto la memoria completa de 44 páginas en [PDF para lectura](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf), [Word editable](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) y conservo su [fuente de texto](docs/memoria_comparador_rag.md). Registro la identidad de ambos archivos en [mi comprobación de publicación](docs/publicacion_memoria.json).
 
 Abro [mi demo pública](https://comparador-seguros-auto-araceli.streamlit.app) y conservo capturas reales de la comparación posterior a la corrección. Documento [los seis productos, el antes y el después y los límites](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública), con los originales públicos de contraste. Esta regresión conocida no sustituye una nueva evaluación reservada ni certifica exactitud contractual universal.
 
-**Compruebo vehículo y ocupantes en Mutua, incluida la condición del hotel.**
+**Mutua: asistencia al vehículo y a ocupantes, incluida la condición del hotel.**
 
-<a href="docs/evidencias/correccion_distancias_v2_2026_12_05/01_mutua_v2.png"><img src="docs/evidencias/correccion_distancias_v2_2026_12_05/01_mutua_v2.png" alt="Compruebo vehículo y ocupantes en Mutua, incluida la condición del hotel" width="800"></a>
+<a href="docs/evidencias/correccion_distancias_v2_2026_12_05/01_mutua_v2.png"><img src="docs/evidencias/correccion_distancias_v2_2026_12_05/01_mutua_v2.png" alt="Mutua: asistencia al vehículo y a ocupantes, incluida la condición del hotel" width="800"></a>
 
-**Distingo modalidades y umbrales de robo y hotel en Direct.**
+**Direct: modalidades y umbrales de robo y hotel.**
 
-<a href="docs/evidencias/correccion_distancias_v2_2026_12_05/04_direct_v2.png"><img src="docs/evidencias/correccion_distancias_v2_2026_12_05/04_direct_v2.png" alt="Distingo modalidades y umbrales de robo y hotel en Direct" width="800"></a>
+<a href="docs/evidencias/correccion_distancias_v2_2026_12_05/04_direct_v2.png"><img src="docs/evidencias/correccion_distancias_v2_2026_12_05/04_direct_v2.png" alt="Direct: modalidades y umbrales de robo y hotel" width="800"></a>
 
-**Compruebo los umbrales de personas en Línea Directa.**
+**Línea Directa: umbrales de asistencia a personas.**
 
-<a href="docs/evidencias/correccion_distancias_v2_2026_12_05/06_linea_directa_v2.png"><img src="docs/evidencias/correccion_distancias_v2_2026_12_05/06_linea_directa_v2.png" alt="Compruebo los umbrales de personas en Línea Directa" width="800"></a>
+<a href="docs/evidencias/correccion_distancias_v2_2026_12_05/06_linea_directa_v2.png"><img src="docs/evidencias/correccion_distancias_v2_2026_12_05/06_linea_directa_v2.png" alt="Línea Directa: umbrales de asistencia a personas" width="800"></a>
 
 Abro cada captura para ampliar sus detalles; conservo las imágenes originales y su procedencia.
 
@@ -56,7 +55,6 @@ Después de más de 27 años en Línea Directa, desde la venta de pólizas hasta
 
 Mi experiencia comercial me lleva a plantear preguntas concretas. Mi experiencia en proyectos me lleva a exigir documentos identificados, versiones trazables y evidencia comprobable. Desarrollo este trabajo a título personal y aplico el mismo protocolo a todas las entidades; no atribuyo a mi empresa su aprobación o validación.
 
-Relaciono mi trayectoria con [mi trayectoria profesional](docs/memoria_comparador_rag.md#1-motivación-y-objetivo) y conecto estrategia, CRISP-DM e indicadores con [mis aprendizajes anteriores de ENEB](docs/memoria_comparador_rag.md#1-motivación-y-objetivo).
 
 ### Implementación
 
@@ -192,11 +190,10 @@ Conecto este trabajo con [mi previsión del mercado de autos para 2027](https://
 
 ## English version
 
-I have revised the report to explain the decisions behind retrieval, the Luna draft, the Sol review, the technical Gemini fallback and the Streamlit interface. My two baseline Colab screenshots appear on pages 16 and 17, with enlarged details and explicit execution limits.
 
 ### How I read my complete report
 
-I provide my complete 43-page report in Spanish as [PDF](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) and [editable Word](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx). I retain the [source narrative](docs/memoria_comparador_rag.md), the generator and the numerical records used to compose it. I show original execution screenshots in [my evidence gallery](#memoria-completa-y-evidencias) and retain their provenance. I keep measured results separate from assumptions and outstanding checks.
+I provide my complete 44-page report in Spanish as [PDF](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) and [editable Word](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx). I retain the [source narrative](docs/memoria_comparador_rag.md), the generator and the numerical records used to compose it. I show original execution screenshots in [my evidence gallery](#memoria-completa-y-evidencias) and retain their provenance. I keep measured results separate from assumptions and outstanding checks.
 
 
 
@@ -226,13 +223,13 @@ I use local multilingual E5 embeddings with 384 dimensions, a recorded quantised
 
 ### What I measured
 
-![I compare retrieval hits across fourteen development questions](docs/figures/recuperacion_desarrollo.png)
+![Retrieval hits across fourteen development questions](docs/figures/recuperacion_desarrollo.png)
 
 *I measure reference-page retrieval among the first five results on 14 directed development questions. Without a document filter I obtain 13/14 for BM25, 11/14 for vectors and 13/14 for hybrid retrieval; with the document specified I obtain 14/14, 12/14 and 14/14. I do not interpret these results as answer-quality scores or independent test performance.*
 
 I find that vector retrieval alone performs worse on this sample. Hybrid fusion slightly improves ranking without a filter, but not with one. I preserve both outcomes rather than assuming that embeddings always improve retrieval.
 
-![I compare estimated cost and average latency in my controlled model pilot](docs/figures/modelos_coste_latencia.png)
+![Estimated cost and average latency in the controlled model pilot](docs/figures/modelos_coste_latencia.png)
 
 *I compare my previous OpenAI profile, Luna and Sol using eight cases per model and 24 calls. I supply full reference pages to isolate generation; I do not present this as an end-to-end RAG evaluation.*
 
@@ -298,7 +295,7 @@ I regenerate the README figures with `python src/graficos_readme.py` after insta
 
 I evaluated my V1 per-product route on a frozen reserved set and retain its retrieval, omission and ambiguity failures. I still need to complete my personal review and the additional vector checks listed in my validation status. I do not equate assisted criteria review with exhaustive contractual validation. I do not claim to have reviewed all 311 pages or located the latest version of every product on the market.
 
-I keep my detailed technical documentation in Spanish: [catalogue](docs/catalogo_documental.md), [multiformat ingestion](docs/memoria_comparador_rag.md#3-fuentes-y-preparación-documental), [initial retrieval](docs/memoria_comparador_rag.md#5-recuperación-léxica-con-bm25), [vector comparison](docs/memoria_comparador_rag.md#6-embeddings-y-recuperación-híbrida), [generation and fallback](docs/memoria_comparador_rag.md#8-modelos-generativos-y-diseño-de-la-aplicación), [controlled model pilot](docs/memoria_comparador_rag.md#qué-función-cumplen-luna-sol-y-gemini), [professional background](docs/memoria_comparador_rag.md#1-motivación-y-objetivo) and [ENEB learning connections](docs/memoria_comparador_rag.md#1-motivación-y-objetivo). I maintain evaluation cases in `evaluation/`, scripts in `src/` and checks in `tests/`.
+I keep my detailed technical documentation in Spanish: [catalogue](docs/catalogo_documental.md), [multiformat ingestion](docs/memoria_comparador_rag.md#3-fuentes-y-preparación-documental), [initial retrieval](docs/memoria_comparador_rag.md#5-recuperación-léxica-con-bm25), [vector comparison](docs/memoria_comparador_rag.md#6-embeddings-y-recuperación-híbrida), [generation and fallback](docs/memoria_comparador_rag.md#8-modelos-generativos-y-diseño-de-la-aplicación), [controlled model pilot](docs/memoria_comparador_rag.md#qué-función-cumplen-luna-sol-y-gemini), [professional background](docs/memoria_comparador_rag.md#1-motivación-y-objetivo). I maintain evaluation cases in `evaluation/`, scripts in `src/` and checks in `tests/`.
 
 ### My authorship and links
 

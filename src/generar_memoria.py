@@ -93,8 +93,8 @@ def picture(doc, path, caption):
 def colab_detail(doc, name):
     """Amplío un área mediante recorte nativo de Word; conservo el PNG original."""
     choices = {
-        'evaluacion': ('colab_evaluacion_registrada.png', (280, 1430, 2010, 2010), 'Detalle ampliado de la captura de Colab: consulto 15/16 páginas de referencia y 4/4 abstenciones del test registrado; no vuelvo a llamar a la API.'),
-        'corpus': ('colab_portabilidad_corpus.png', (300, 1140, 1820, 1320), 'Detalle ampliado de la captura de Colab: obtengo 812 fragmentos con Poppler 24.02.0 y el control de identidad del corpus devuelve False.'),
+        'evaluacion': ('colab_evaluacion_registrada.png', (280, 1430, 2010, 2010), 'Detalle de Colab: 15/16 páginas de referencia y 4/4 abstenciones en el test registrado, sin nuevas llamadas API.'),
+        'corpus': ('colab_portabilidad_corpus.png', (300, 1140, 1820, 1320), 'Detalle de Colab: 812 fragmentos con Poppler 24.02.0; el control de identidad del corpus devuelve False.'),
     }
     filename, bounds, caption = choices[name]
     path = ROOT / 'docs/evidencias/cierre_2026_12_05' / filename
@@ -133,6 +133,20 @@ def add_link(doc, label, url):
     para._p.append(link)
 
 
+def prose(doc, text, bullet=False):
+    """Compongo texto o una viñeta nativa y conservo el énfasis del Markdown."""
+    para = doc.add_paragraph(style='List Bullet' if bullet else 'Normal')
+    para.paragraph_format.keep_together = bullet
+    para.paragraph_format.keep_with_next = text.rstrip().endswith(':')
+    for part in re.split(r'(\*\*.*?\*\*)', text):
+        if not part:
+            continue
+        bold = part.startswith('**') and part.endswith('**')
+        run = para.add_run(clean(part[2:-2] if bold else part))
+        run.bold = bold
+    return para
+
+
 def build(output):
     doc = Document()
     section = doc.sections[0]
@@ -154,6 +168,14 @@ def build(output):
         style.paragraph_format.space_after = Pt(7)
         if name.startswith('Heading'):
             style.paragraph_format.keep_with_next = True
+    bullet_style = doc.styles['List Bullet']
+    bullet_style.font.name = 'Arial'
+    bullet_style.font.size = Pt(11)
+    bullet_style.paragraph_format.left_indent = Inches(.22)
+    bullet_style.paragraph_format.first_line_indent = Inches(-.15)
+    bullet_style.paragraph_format.line_spacing = 1.12
+    bullet_style.paragraph_format.space_before = Pt(0)
+    bullet_style.paragraph_format.space_after = Pt(4)
     footer = section.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     run = footer.add_run('Araceli Fradejas Muñoz, ')
@@ -186,6 +208,8 @@ def build(output):
         elif line.startswith('!['):
             match=re.match(r'!\[([^\]]+)\]\(([^)]+)\)',line)
             picture(doc,ROOT/'docs'/match[2],match[1])
+        elif line.startswith('- '):
+            prose(doc, line[2:], bullet=True)
         elif line.startswith('|'):
             rows=[]
             while i<len(lines) and lines[i].strip().startswith('|'):
@@ -198,9 +222,9 @@ def build(output):
         elif line.startswith('['):
             match=re.match(r'\[([^\]]+)\]\(([^)]+)\)',line)
             if match:add_link(doc,match[1],match[2])
-            else:doc.add_paragraph(clean(line))
+            else:prose(doc, line)
         else:
-            doc.add_paragraph(clean(line))
+            prose(doc, line)
         i+=1
     for element in list(doc.styles.element.iter(qn('w:pBdr'))) + list(doc._element.iter(qn('w:pBdr'))):
         element.getparent().remove(element)
