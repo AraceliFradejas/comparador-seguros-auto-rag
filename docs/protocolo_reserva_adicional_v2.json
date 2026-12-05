@@ -1,0 +1,26 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fase": "Fijo casos, criterios y código antes de ejecutar llamadas de esta reserva adicional V2.",
+  "preguntas": 13,
+  "casos_distancias_v2": 4,
+  "abstenciones_esperadas": 4,
+  "comparaciones": 1,
+  "referencias_documentales": 9,
+  "separacion": "Las páginas de referencia no coinciden con las referencias de los archivos de evaluación anteriores. El corpus completo sigue disponible para la búsqueda.",
+  "limite": "Preparación y revisión asistidas por IA, sin evaluador externo o ciego. Los documentos y algunas páginas pudieron aparecer en el diagnóstico anterior; no afirmo independencia externa ni generalización a nuevas aseguradoras. No retocaré el código con sus resultados y seguiré atribuyendo esta ejecución a la versión congelada.",
+  "regla_resultado": "Valoro los criterios de cada pregunta y contraste de todas las afirmaciones devueltas. Error técnico, abstención en respondible u omisión de criterio cuentan como incumplimiento. Las abstenciones esperadas se contabilizan aparte.",
+  "huellas": {
+    "evaluation/casos_reserva_adicional_v2.json": "83f4c4c49a7bbbb218d7756e936b1129649838658fc171ce963f8b9c672f149e",
+    "src/consulta_companias.py": "26cc3725186d77e7b46321e17a9cc630bbe838e711845e3cb2dfd8de9dea8b41",
+    "src/generacion.py": "35f84841665376dbeda834a33cbf76542ca521db96ab1fd7e3ca92bc8f99c564",
+    "src/recuperacion.py": "cbac687c25bbbcb78103559951f3e1bc685a7d1917f2d0972ae3c6fa9ededc17",
+    "src/recuperacion_mejorada.py": "f87640039c508a5b156c2a9e7e763125009f27e26191c35bf59d3e855f588507",
+    "src/recuperacion_distancias.py": "659bddea223cd041f28f6851ace8c09e5a9c466b5d352130fc9a14e302a26ee4",
+    "src/validacion_citas.py": "aaf5f2513cac115e82d11538b73b963776d15e89cec6ed8f65a7996ae215272e",
+    "src/evaluar_interfaz.py": "29fc7027735e3f72340c0aa3e1bbf408c16d1c60ccf7fd1c0e6a2c1ea5333061",
+    "data/processed/paginas.jsonl": "bfcc91f00f6054d15f3b93fa40e9d6391624f8710af2110d80892958e9c7b761",
+    "data/processed/fragmentos.jsonl": "24d7112521eba9ee94edaeb05802b9d2ec996c97a73100eb65e0417890808065",
+    "data/processed/lectura_columnas_v2.jsonl": "e62bd8e7b847bd82e9d3f3f7ab3285ab35df018c04d35032c0e60654227758f0"
+  },
+  "codigo_base_commit": "57197090192967c1fd96b3c081e34c53cd8058c5"
+}
