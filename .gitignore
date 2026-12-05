@@ -20,10 +20,12 @@ results/
 /docs/retomar_proyecto.md
 /docs/primeros_resultados.md
 /docs/cierre_proyecto1.md
-/docs/Memoria_defensa_Araceli_Proyecto1_ENEB.docx
 
 # No publico mis secretos de Streamlit.
 .streamlit/secrets.toml
 
 # Conservo los informes auxiliares antiguos solo en local.
 docs/evidencias/informe_local.html
+
+# Versiones editables solo en local
+*.docx

@@ -2,11 +2,10 @@
   "autora": "Araceli Fradejas Muñoz",
   "fecha": "2026-12-05",
   "memoria": {
-    "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx",
-    "sha256": "d4367720afb50e72dbe21f3f714357463a6eca9a514829bced068bc1acaa55d9",
+    "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf",
+    "sha256": "9782db9e0fef88734c6373a566364359833443a6024639fb948b99152111f638",
     "paginas_renderizadas_e_inspeccionadas": 43,
     "hipervinculos_externos": 21,
-    "imagenes_con_texto_alternativo": 38,
     "fuente_markdown": "memoria_comparador_rag.md",
     "generador": "src/generar_memoria.py",
     "plantilla": "Adapto el estilo y generador de mi primer TFM, sin depender de su repositorio para componer este documento."

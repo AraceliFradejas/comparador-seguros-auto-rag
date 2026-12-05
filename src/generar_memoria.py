@@ -236,6 +236,6 @@ def build(output):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output',type=Path,default=ROOT/'docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx')
+    parser.add_argument('--output',type=Path,default=ROOT.parent/'output/memorias_editables/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx')
     args=parser.parse_args()
     build(args.output)

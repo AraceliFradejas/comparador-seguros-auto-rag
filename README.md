@@ -10,7 +10,7 @@ He construido un comparador que permite preguntar qué dicen los condicionados p
 
 [Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/memoria_comparador_rag.md#6-embeddings-y-recuperación-híbrida) · [Mi piloto de modelos](docs/memoria_comparador_rag.md#luna-sol-y-gemini) · [Mi generación y fallback](docs/memoria_comparador_rag.md#8-modelos-generativos-y-diseño-de-la-aplicación)
 
-[Memoria completa en PDF](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) · [Memoria editable en Word](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) · [Fuente de la memoria](docs/memoria_comparador_rag.md) · [Mis flujos Mermaid](docs/arquitectura_rag.md) · [Mi corrección de asistencia V2](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública)
+[Memoria completa en PDF](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) · [Fuente de la memoria](docs/memoria_comparador_rag.md) · [Mis flujos Mermaid](docs/arquitectura_rag.md) · [Mi corrección de asistencia V2](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública)
 
 [Mi documentación técnica](docs/README.md) · [Mi estado de validación](docs/memoria_comparador_rag.md#16-conclusiones-y-líneas-de-mejora)
 
@@ -19,7 +19,7 @@ He construido un comparador que permite preguntar qué dicen los condicionados p
 
 ### Memoria completa y evidencias
 
-He reunido el análisis en la memoria de 43 páginas en [PDF para lectura](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf), [Word editable](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) y conservo su [fuente de texto](docs/memoria_comparador_rag.md). Registro la identidad de ambos archivos en [mi comprobación de publicación](docs/publicacion_memoria.json).
+He reunido el análisis en la memoria de 43 páginas en [PDF para lectura](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) y conservo su [fuente de texto](docs/memoria_comparador_rag.md). Registro la identidad del PDF en [mi comprobación de publicación](docs/publicacion_memoria.json).
 
 La [demostración pública en Streamlit](https://comparador-seguros-auto-araceli.streamlit.app) permite consultar los productos. Conservo capturas reales de la comparación posterior a la corrección. Documento [los seis productos, el antes y el después y los límites](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública), con los originales públicos de contraste. Esta regresión conocida no sustituye una nueva evaluación reservada ni certifica exactitud contractual universal.
 
@@ -192,7 +192,7 @@ Conecto este trabajo con [mi previsión del mercado de autos para 2027](https://
 
 ### Complete report
 
-I provide my complete 43-page report in Spanish as [PDF](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) and [editable Word](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx). I retain the [source narrative](docs/memoria_comparador_rag.md), the generator and the numerical records used to compose it. I show original execution screenshots in [my evidence gallery](#memoria-completa-y-evidencias) and retain their provenance. I keep measured results separate from assumptions and outstanding checks.
+I provide my complete 43-page report in Spanish as [PDF](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf). I retain the [source narrative](docs/memoria_comparador_rag.md), the generator and the numerical records used to compose it. I show original execution screenshots in [my evidence gallery](#memoria-completa-y-evidencias) and retain their provenance. I keep measured results separate from assumptions and outstanding checks.
 
 
 
