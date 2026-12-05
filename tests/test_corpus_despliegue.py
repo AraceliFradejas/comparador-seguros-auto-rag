@@ -94,3 +94,15 @@ class EncryptedCorpusTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             prepare_encrypted(key.decode(), self.root)
         self.assertFalse((self.root / 'data').exists())
+
+class ColumnCorpusTransportTests(unittest.TestCase):
+    setUp = CorpusDeploymentTests.setUp
+    archive = CorpusDeploymentTests.archive
+
+    def test_layout_overlay_is_required_and_restored_when_registered(self):
+        data=b'layout corrected by columns'
+        (self.root/'docs/preparacion_lectura_columnas_v2.json').write_text(json.dumps({
+            'lectura_columnas_sha256':hashlib.sha256(data).hexdigest()}))
+        payload=self.archive(dict(self.contents,**{'lectura_columnas_v2.jsonl':data}))
+        restore(payload,hashlib.sha256(payload).hexdigest(),self.root)
+        self.assertEqual((self.root/'data/processed/lectura_columnas_v2.jsonl').read_bytes(),data)

@@ -1,0 +1,399 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "metodo": "pdftotext -bbox-layout; ordeno columna izquierda antes de derecha solo si ambas tienen al menos 8 líneas, cruces <=12% y sin cruces en el cuerpo central. No fuerzo tablas anchas.",
+  "poppler": "pdftotext version 26.10.0",
+  "paginas_originales": 311,
+  "paginas_con_lectura_por_columnas": 97,
+  "paginas_reordenadas": [
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 3
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 6
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 10
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 12
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 13
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 15
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 16
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 17
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 18
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 19
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 20
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 21
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 24
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 25
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 26
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 27
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 28
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 30
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 31
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 33
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 36
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 37
+    },
+    {
+      "document_id": "mutua_todo_riesgo",
+      "page_pdf": 38
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 4
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 5
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 6
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 7
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 8
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 9
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 10
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 11
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 12
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 13
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 14
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 15
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 16
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 17
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 18
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 19
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 20
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 21
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 22
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 23
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 24
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 25
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 26
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 27
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 28
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 29
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 30
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 31
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "page_pdf": 32
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 4
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 5
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 6
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 7
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 8
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 9
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 10
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 11
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 12
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 13
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 14
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 15
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 16
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 17
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 18
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 19
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 20
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 21
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 22
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 23
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 24
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 25
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 26
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 27
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 28
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 29
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 30
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 31
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 32
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 33
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 34
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 35
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 36
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 37
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 38
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 39
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 40
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 41
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 42
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 43
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 44
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 45
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 46
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 47
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "page_pdf": 48
+    }
+  ],
+  "lectura_columnas_sha256": "e62bd8e7b847bd82e9d3f3f7ab3285ab35df018c04d35032c0e60654227758f0",
+  "limites": "La detección es heurística. No equivale a una auditoría visual de todas las páginas ni resuelve cualquier tabla o diseño."
+}

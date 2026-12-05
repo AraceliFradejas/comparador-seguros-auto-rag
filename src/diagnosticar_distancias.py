@@ -16,7 +16,8 @@ def run(question,output):
     config=settings()
     config.update(OPENAI_REASONING_EFFORT='low',OPENAI_MAX_OUTPUT_TOKENS='3200')
     paths=['src/consulta_companias.py','src/generacion.py','src/recuperacion_distancias.py','src/validacion_citas.py',
-           'src/recuperacion.py','src/recuperacion_mejorada.py','data/processed/paginas.jsonl','data/processed/fragmentos.jsonl']
+           'src/recuperacion.py','src/recuperacion_mejorada.py','data/processed/paginas.jsonl','data/processed/fragmentos.jsonl','data/processed/lectura_columnas_v2.jsonl',
+           'src/preparar_lectura_columnas.py']
     record={'autora':'Araceli Fradejas Muñoz','fecha_utc':datetime.now(timezone.utc).isoformat(),
             'commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
             'pregunta':question,'tipo':'Regresión de desarrollo de un caso ya diagnosticado; no es una nueva evaluación reservada.',

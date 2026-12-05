@@ -1,10 +1,9 @@
 {
   "autora": "Araceli Fradejas Muñoz",
-  "fecha": "2026-12-05",
-  "metodo": "Fernet mediante cryptography 47.0.0; clave separada en Secrets",
-  "encrypted_sha256": "5e2e9f6b47dfcd46e6d7944a6d5eab14f1dfee8979437c3a517778554cfbf283",
-  "zip_sha256": "22299447f30f03a06dc7325c16c15833265d3754bc1498d96de3e096c1a2dff8",
-  "fuentes": "Mis dos JSONL de información pública de aseguradoras, identificados en docs/preparacion_corpus_v1.json",
+  "metodo": "Fernet mediante cryptography; clave separada en Secrets",
+  "encrypted_sha256": "85fc4bb1109184786684ee52e29292bd15ff1c88d8962dfef00c7362345dd585",
+  "zip_sha256": "f8a1009a71e4dbd74658476967600a42f834e939df1b1d15fb90d055c1a5ed41",
+  "fuentes": "Mis dos JSONL de información pública, identificados en docs/preparacion_corpus_v1.json",
   "contiene_pdf": false,
   "contiene_credenciales": false
 }

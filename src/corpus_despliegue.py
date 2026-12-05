@@ -11,7 +11,10 @@ LIMIT = 20 * 1024 * 1024
 
 def expected(root=ROOT):
     meta = json.loads((root / "docs/preparacion_corpus_v1.json").read_text())
-    return {"paginas.jsonl": meta["paginas_sha256"], "fragmentos.jsonl": meta["fragmentos_sha256"]}
+    hashes={"paginas.jsonl": meta["paginas_sha256"], "fragmentos.jsonl": meta["fragmentos_sha256"]}
+    layout=root/'docs/preparacion_lectura_columnas_v2.json'
+    if layout.exists():hashes['lectura_columnas_v2.jsonl']=json.loads(layout.read_text())['lectura_columnas_sha256']
+    return hashes
 
 def restore(payload, sha256, root=ROOT):
     if len(payload) > LIMIT or hashlib.sha256(payload).hexdigest() != sha256:

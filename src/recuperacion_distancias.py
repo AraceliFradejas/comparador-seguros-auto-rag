@@ -1,5 +1,9 @@
 """Amplío mi consulta de distancias y conservo páginas relacionadas sin fijar compañía ni página."""
 import re
+import hashlib
+import json
+from functools import lru_cache
+from recuperacion import ROOT
 from recuperacion import BM25, tokens
 from recuperacion_mejorada import balanced_pages, content_query
 
@@ -15,7 +19,14 @@ def distance_pages(index, pages, question, document_ids, max_pages=12, max_words
     known={c['document_id'] for c in index.chunks}
     if not document_ids or any(d not in known for d in document_ids):
         raise ValueError('Necesito productos presentes en mi corpus')
-    selected=[p for (d,_),p in pages.items() if d in document_ids]
+    overrides=column_overrides()
+    selected=[]
+    for key,p in pages.items():
+        if key[0] not in document_ids:continue
+        override=overrides.get(key)
+        if override and override['source_sha256']!=p.get('source_sha256'):raise ValueError('No coincide la procedencia de la lectura por columnas')
+        selected.append(override or p)
+    pages={**pages,**{(p['document_id'],p['page_pdf']):p for p in selected}}
     page_index=BM25([dict(p,chunk_id=f"{p['document_id']}:p{p['page_pdf']}") for p in selected])
     queries=[content_query(question),'asistencia viaje carretera km kilometro kilometros domicilio',
              'asistencia personas ocupantes ambito territorial','asistencia vehiculo reparacion remolque']
@@ -59,8 +70,20 @@ def distance_pages(index, pages, question, document_ids, max_pages=12, max_words
     for d,n in chosen:
         p=pages[d,n];words=p['text'].split()
         hits.append(dict(p,chunk_id=f'{d}:p{n}',score=scores.get((d,n),0),text=' '.join(words[:max_words]),
-                         context_kind=reasons[d,n],parent_page_words=len(words),context_truncated=len(words)>max_words))
+                         context_kind=reasons[d,n],reading_order=p.get('reading_order','extraccion_base_v1'),parent_page_words=len(words),context_truncated=len(words)>max_words))
     return hits,{'version_recuperacion':'v3_distancias_clausulas_relacionadas','consultas':queries,
                  'documentos_detectados':document_ids,'paginas_contexto':len(hits),
                  'paginas_truncadas':sum(h['context_truncated'] for h in hits),
                  'max_paginas':max_pages,'candidatos_con_distancia':len(seeds),'limite_alcanzado':len(order)>max_pages}
+
+
+@lru_cache(maxsize=1)
+def column_overrides():
+    report=ROOT/'docs/preparacion_lectura_columnas_v2.json'
+    if not report.exists():return {}
+    path=ROOT/'data/processed/lectura_columnas_v2.jsonl'
+    if not path.exists():raise ValueError('Necesito preparar la lectura por columnas con src/preparar_lectura_columnas.py')
+    if hashlib.sha256(path.read_bytes()).hexdigest()!=json.loads(report.read_text())['lectura_columnas_sha256']:
+        raise ValueError('Mi lectura por columnas no coincide con su registro')
+    rows=[json.loads(line) for line in path.read_text().splitlines()]
+    return {(p['document_id'],p['page_pdf']):p for p in rows}
