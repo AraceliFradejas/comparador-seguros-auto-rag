@@ -2,12 +2,14 @@
 
 **Araceli Fradejas Muñoz · 5 de diciembre de 2026**
 
-He conectado ingesta de cinco formatos, recuperación BM25, vectorial e híbrida, generación con citas y abstención y fallback técnico. He preparado notebook, CLI y demo Streamlit. He comprobado 42 pruebas de código; ese recuento no acredita fidelidad contractual.
+He conectado ingesta de cinco formatos, recuperación BM25, vectorial e híbrida, generación con citas y abstención y fallback técnico. He preparado notebook, CLI y demo Streamlit. He comprobado 46 pruebas de código; ese recuento no acredita fidelidad contractual.
 
 He realizado un piloto de generación de 24 llamadas, una evaluación completa inicial de 20 consultas y una comparación de versiones de 40 llamadas nuevas. En esta última recupero todas las páginas de referencia en 13/17 frente a 16/17 casos y respondo 14/17 frente a 17/17 preguntas respondibles. No interpreto esos recuentos como 17 respuestas semánticamente correctas.
 
-Mantengo la confusión de prestación de E16 y omisiones de condiciones de E19 y E05, además del alcance excesivo de una afirmación de E12. No doy por completados el contraste semántico exhaustivo, el test independiente, mi revisión personal ni mi memoria final.
+He trabajado sobre los fallos conocidos E05, E12, E16 y E19 con diagnósticos reales de la ruta por producto. Separo la consulta comercial de cada producto del enunciado de comparación y retiro nombres de marca de la consulta léxica una vez fijado el ámbito. No atribuyo a esta versión las métricas históricas de desarrollo.
 
-He ejecutado el recorrido principal del notebook localmente, sin sus ramas opcionales de reconstrucción vectorial y generación durante esa comprobación. Mantengo pendientes Colab y una instalación limpia. La interfaz sencilla por producto es posterior a la comparación de 40 llamadas y no hereda automáticamente sus métricas.
+He congelado código y veinte casos nuevos antes de ejecutar mi prueba reservada: 24 llamadas reales, 15/16 consultas respondibles con todas sus páginas de referencia y 4/4 abstenciones esperadas. Mi revisión asistida de criterios obtiene 17/20, con fallos conservados de T02, T08 y T11. Documento el método y los límites en [mi evaluación final](evaluacion_test_final_v1.md). No doy por completados el contraste semántico exhaustivo de todas las afirmaciones accesorias, mi revisión personal ni mi memoria final. La prueba está separada del desarrollo por páginas de referencia, pero no cuenta con evaluador externo o ciego.
+
+He ejecutado las trece celdas de código del notebook localmente, sin sus ramas opcionales de reconstrucción vectorial y generación. He reconstruido corpus en una copia aislada: seis PDF redescargados y verificados, más la copia pública histórica de MAPFRE verificada ante HTTP 403 de su enlace. Los hashes de páginas y fragmentos coinciden y vuelvo a ejecutar las trece celdas. Registro la procedencia en [mi comprobación de reproducción](reproduccion_publica_v1.json). Mantengo pendientes Colab y una instalación limpia completa de las dependencias vectoriales. La interfaz sencilla por producto es posterior a la comparación de 40 llamadas y no hereda automáticamente sus métricas.
 
 Mantengo mis claves y originales completos fuera de Git. No he desplegado públicamente Streamlit ni entregado el TFM al campus. Conservo la preparación audiovisual fuera de este repositorio.

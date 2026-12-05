@@ -1,0 +1,48 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-05",
+  "originales": [
+    {
+      "document_id": "mutua_todo_riesgo",
+      "sha256": "481bbc404952944f8948f69ee8dfa28cbea69a254bc83d0199073703115adf89",
+      "procedencia_comprobacion": "Redescarga pública verificada el 5 de diciembre"
+    },
+    {
+      "document_id": "allianz_auto",
+      "sha256": "33f5bada39a377655ef720701c2011bda7d31f8ea58654a5bc56b7acc8e0531f",
+      "procedencia_comprobacion": "Redescarga pública verificada el 5 de diciembre"
+    },
+    {
+      "document_id": "linea_directa_generales",
+      "sha256": "094de1ccbeef61a346138acb016c2bf1a06450e9c5fd4d722c58de90098da548",
+      "procedencia_comprobacion": "Redescarga pública verificada el 5 de diciembre"
+    },
+    {
+      "document_id": "linea_directa_complementarias",
+      "sha256": "e4d3a7d3922641bd44ac17f3abb1ac33b2f38c8e80956f90abacb735826f31fe",
+      "procedencia_comprobacion": "Redescarga pública verificada el 5 de diciembre"
+    },
+    {
+      "document_id": "mapfre_corporativo_0900ab44c391e066",
+      "sha256": "87b629e8d3a979863835dc39b49e94c37775b7537f0680ccc2e788a077a19416",
+      "procedencia_comprobacion": "Copia pública histórica conservada; redescarga HTTP 403 el 5 de diciembre"
+    },
+    {
+      "document_id": "axa_direct_mi_coche",
+      "sha256": "c1a733f08c2c2edc1452e95efc0a8c0d71c46f383d71b43283c2f05ad36ae9d8",
+      "procedencia_comprobacion": "Redescarga pública verificada el 5 de diciembre"
+    },
+    {
+      "document_id": "generali_genesis_auto_enero2026",
+      "sha256": "b848f10f3158b75e9d017f9bc648e0936454e389e05a98b23dd40fe52ef229c7",
+      "procedencia_comprobacion": "Redescarga pública verificada el 5 de diciembre"
+    }
+  ],
+  "descargas_publicas_nuevas": 6,
+  "original_publico_conservado_por_http403": 1,
+  "corpus_paginas_y_fragmentos_identico": true,
+  "celdas_codigo_ejecutadas": 13,
+  "llamadas_api_en_notebook": 0,
+  "reconstruccion_vectorial": false,
+  "colab": false
+}

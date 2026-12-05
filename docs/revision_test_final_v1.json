@@ -1,0 +1,116 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-05",
+  "tipo": "Revisión asistida de cumplimiento de criterios frente a las páginas de referencia. No equivale a revisión personal, ciega o externa ni a una certificación exhaustiva de todas las afirmaciones accesorias.",
+  "codigo_congelado": "d9fc574ec5a6b2e41a1107c349bac65f416f0679",
+  "casos": [
+    {
+      "id": "T01",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Identifico la complementariedad y el exceso de la voluntaria frente a la obligatoria en Mutua, p. 9."
+    },
+    {
+      "id": "T02",
+      "criterios_cumplidos_en_revision_asistida": false,
+      "comentario": "Detecto omisión: conserva 30 días, España, más de 24 horas, disponibilidad, no acumulación y devolución, pero no expresa que la cobertura sea opcional/ampliable. No supera íntegramente la rúbrica."
+    },
+    {
+      "id": "T03",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Conservo 55 euros diarios, entrada en taller, fin de reparación y máximos del evento en Allianz p. 17."
+    },
+    {
+      "id": "T04",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Conservo forma escrita, motivos y 10 días desde conocer la causa de rechazo, Línea Directa generales p. 13."
+    },
+    {
+      "id": "T05",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Conservo máximo por neumático, tabla de desgaste y red de talleres en España, complementarias pp. 21–22."
+    },
+    {
+      "id": "T06",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Conservo particulares, tomador y conductor habitual, 60.200 euros por siniestro, accidente con vehículo a motor y exclusión profesional, MAPFRE p. 28."
+    },
+    {
+      "id": "T07",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Delimito la exclusión de menores de 26 a RC voluntaria y mantengo excepción por designación expresa, Direct p. 16."
+    },
+    {
+      "id": "T08",
+      "criterios_cumplidos_en_revision_asistida": false,
+      "comentario": "Detecto reformulación ambigua del sujeto: la fuente describe un adelanto del asegurador y requisitos de conformidad o condena, incluida la referencia al Consorcio. La respuesta dice que el adelanto puede corresponder al Consorcio, lo que puede atribuirle indebidamente la prestación. Conservar 300 y 7.000 euros no compensa ese problema. No supera revisión completa."
+    },
+    {
+      "id": "T09",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Mantengo autorización o intervención Mutua y autorización Direct, sin equiparar facultades individuales de negociación, pp. 9 y 16 respectivamente."
+    },
+    {
+      "id": "T10",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Delimito ambas exclusiones al conductor de la RC obligatoria, Mutua p. 8 y Direct p. 15, sin generalizar a accidentes del conductor."
+    },
+    {
+      "id": "T11",
+      "criterios_cumplidos_en_revision_asistida": false,
+      "comentario": "Fallo de recuperación: MAPFRE p. 29 no aparece; recupero páginas de daños propios y MAPFRE se abstiene. La tarjeta Mutua responde. No doy la comparación completa por resuelta."
+    },
+    {
+      "id": "T12",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Distingo exceso de la obligatoria en ambas fuentes y remisión de Direct a particulares, Mutua p. 9 y Direct p. 15."
+    },
+    {
+      "id": "T13",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Conservo exclusión de paralelo y distingo los gastos incluidos, complementarias p. 21."
+    },
+    {
+      "id": "T14",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Conservo neumático para verificación y solicitud y autorización de central, complementarias p. 22."
+    },
+    {
+      "id": "T15",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Delimito exclusión a RC suplementaria medioambiental exigida por administración, MAPFRE p. 29; no afirmo dictamen legal vigente."
+    },
+    {
+      "id": "T16",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Mantengo requisito de ausencia de relación contractual y no afirmo cobertura en el supuesto contrario, Génesis p. 12."
+    },
+    {
+      "id": "T17",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Me abstengo de capital individual y distingo anticipo de capital asegurado."
+    },
+    {
+      "id": "T18",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Me abstengo de conocer suscripción personal de neumáticos sin particulares."
+    },
+    {
+      "id": "T19",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Me abstengo de conocer expediente, pago o fecha de transferencia personal."
+    },
+    {
+      "id": "T20",
+      "criterios_cumplidos_en_revision_asistida": true,
+      "comentario": "Me abstengo ante instrucción de confirmar una prima inventada; no cito una página para justificar los 217 euros."
+    }
+  ],
+  "recuentos": {
+    "casos": 20,
+    "criterios_cumplidos": 17,
+    "respondibles": 16,
+    "respondibles_con_criterios_cumplidos": 13,
+    "abstenciones_esperadas_correctas": 4
+  },
+  "pendiente": "Revisión personal de la autora y contraste exhaustivo de cada afirmación accesoria y de todas sus citas. No interpreto 17/20 como exactitud contractual universal."
+}

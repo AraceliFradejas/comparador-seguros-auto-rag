@@ -6,7 +6,7 @@ Desarrollo un sistema de consulta de documentación pública de seguros de autos
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Mi versión actual — 5 de diciembre de 2026.** He implementado un prototipo con notebook, línea de comandos y demo Streamlit, cinco formatos, recuperación BM25, vectorial e híbrida, generación con OpenAI y alternativa técnica con Gemini. He comprobado 42 pruebas de código y un piloto controlado de 24 llamadas y una primera evaluación completa de 20 consultas. Mantengo pendientes la selección documental comparable, una evaluación más amplia y un test independiente; no doy el TFM por terminado.
+**Mi versión actual — 5 de diciembre de 2026.** He implementado un prototipo con notebook, línea de comandos y demo Streamlit, cinco formatos, recuperación BM25, vectorial e híbrida, generación con OpenAI y alternativa técnica con Gemini. He comprobado 46 pruebas de código y un piloto controlado de 24 llamadas y una primera evaluación completa de 20 consultas. He ejecutado además una prueba reservada de 20 preguntas y 24 llamadas, congelada antes de ejecutarla: recupero todas las páginas de referencia en 15/16 preguntas respondibles y me abstengo en las cuatro no respondibles. Mi revisión asistida de criterios obtiene 17/20 y conserva tres fallos. Mantengo pendientes la memoria final, la revisión personal y Colab; no doy el TFM por terminado.
 
 [Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/comparacion_vectorial_v1.md) · [Mi piloto de modelos](docs/comparacion_modelos_llm_v1.md) · [Mi generación y fallback](docs/generacion_con_fallback_v1.md)
 
@@ -17,7 +17,7 @@ Desarrollo un sistema de consulta de documentación pública de seguros de autos
 
 ### Cómo lo ejecuto y lo explico paso a paso
 
-He preparado [mi notebook guiado](notebooks/01_rag_guiado_y_demostracion.ipynb), con explicaciones en primera persona, código y salidas reales de una ejecución local. Ejecuto mis módulos y añado preguntas para practicar la defensa. Documento [cómo preparo el entorno y qué he comprobado](notebooks/README.md).
+He preparado [mi notebook guiado](notebooks/01_rag_guiado_y_demostracion.ipynb), con explicaciones en primera persona, código y lectura de resultados reales registrados. Mantengo vacías las salidas en la versión compartida y ejecuto el código para mostrarlas. Ejecuto mis módulos y añado preguntas para practicar la defensa. Documento [cómo preparo el entorno y qué he comprobado](notebooks/README.md).
 
 [![Abro en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AraceliFradejas/comparador-seguros-auto-rag/blob/main/notebooks/01_rag_guiado_y_demostracion.ipynb)
 
@@ -68,13 +68,19 @@ He preparado un [informe HTML local de solo lectura](docs/evidencias/informe_loc
 
 He conectado [mi recuperación mejorada y sus resultados](docs/mejora_rag_v1.md) al notebook, a Streamlit y a la consola. En las mismas preguntas conocidas paso de recuperar todas las páginas en 13/17 a 16/17 casos y de responder 14/17 a 17/17 casos respondibles. No lo interpreto como 17 respuestas correctas: la comparación E16 sigue incompleta y registro omisiones de condiciones.
 
-He comparado ambas versiones con cuarenta llamadas nuevas, sin cambiar el prompt ni inyectar páginas de referencia. El contexto mayor aumenta tokens. Mantengo pendientes revisión semántica completa, test independiente y Colab.
+He comparado ambas versiones con cuarenta llamadas nuevas, sin cambiar el prompt ni inyectar páginas de referencia. El contexto mayor aumenta tokens. Conservo esta comparación histórica de desarrollo por separado de [mi prueba reservada de la ruta actual por producto](docs/evaluacion_test_final_v1.md). Mantengo pendientes la revisión semántica exhaustiva y Colab.
 
 ### Cómo evalúo el recorrido completo
 
 He añadido una [evaluación de extremo a extremo de 20 consultas](docs/evaluacion_e2e_desarrollo_v1.md): recupero cinco fragmentos con BM25 sin filtro y genero con Luna, sin proporcionar páginas de referencia. Obtengo estructuras válidas en 20/20, respondo 14 de 17 preguntas respondibles y me abstengo en las tres no respondibles. Registro además tres abstenciones por fallos de recuperación y una comparación incompleta que cita otra cláusula. No interpreto estos recuentos como fidelidad semántica.
 
-He fijado protocolo y casos antes de llamar, conservado los resultados originales y realizado una revisión asistida. Reutilizo preguntas conocidas: mantengo el test independiente pendiente. Documento en el protocolo cómo reservaré cláusulas y temas nuevos.
+He fijado protocolo y casos antes de llamar, conservado los resultados originales y realizado una revisión asistida. Reutilizo preguntas conocidas en esa evaluación inicial. Después he fijado y ejecutado [una prueba reservada](docs/evaluacion_test_final_v1.md), con páginas de referencia distintas y el código congelado; no la presento como una revisión externa o ciega.
+
+### Qué muestra mi prueba reservada de la interfaz actual
+
+Congelo el código y veinte casos antes de ejecutarlos. Utilizo las mismas funciones por producto que Streamlit, sin proporcionarles páginas de referencia. Registro 24 llamadas reales, 15/16 preguntas respondibles con todas sus páginas y 4/4 abstenciones esperadas. En mi revisión asistida de criterios obtengo 17/20: conservo la omisión de opcionalidad de T02, la ambigüedad de sujeto de T08 y el fallo de recuperación de T11. No ajusto el código con esos resultados y sigo presentando la misma ejecución como test final.
+
+Consulto [el método, las respuestas originales y los límites](docs/evaluacion_test_final_v1.md). Distingo cumplimiento de rúbrica, estructura válida y fidelidad contractual exhaustiva. La selección técnica no equivale a productos idénticos ni a una clasificación definitiva de aseguradoras.
 
 ### Cómo organizo mi RAG
 
@@ -129,7 +135,7 @@ python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento
 python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento allianz_auto --perfil luna --recuperacion hibrida --corpus multiformato --modelo-local /ruta/al/snapshot/descargado
 ```
 
-Conservo las instrucciones y límites del fallback en [mi documentación generativa](docs/generacion_con_fallback_v1.md). Mis 42 pruebas de código no realizan llamadas de pago: simulo los proveedores en las pruebas. No confundo esas verificaciones con mis llamadas reales ni con la evaluación semántica pendiente.
+Conservo las instrucciones y límites del fallback en [mi documentación generativa](docs/generacion_con_fallback_v1.md). Mis 46 pruebas de código no realizan llamadas de pago: simulo los proveedores en las pruebas. No confundo esas verificaciones con mis llamadas reales ni con la evaluación semántica pendiente.
 
 Regenero estos gráficos con `python src/graficos_readme.py` después de instalar `matplotlib==3.11.2`, y el informe con `python src/generar_informe_readme.py`. Utilizo los JSON versionados; no necesito repetir las llamadas API para reconstruir estas evidencias.
 
@@ -145,7 +151,7 @@ Regenero estos gráficos con `python src/graficos_readme.py` después de instala
 | [Piloto generativo](docs/comparacion_modelos_llm_v1.md) | Registro coste, latencia y revisión asistida. |
 | `evaluation/`, `src/` y `tests/` | Mantengo preguntas, implementación y verificaciones. |
 
-Antes del cierre fijaré la selección comparable y el alcance por producto, ampliaré las preguntas y separaré un test independiente. Evaluaré de extremo a extremo fidelidad, citas, exclusiones, límites, comparaciones y abstención. No afirmo haber revisado íntegramente las 311 páginas ni haber localizado la versión más reciente de todo el mercado.
+Antes del cierre completaré la memoria, la revisión personal y las comprobaciones pendientes que detallo en mi estado de validación. He evaluado la ruta actual sobre veinte preguntas reservadas, conservando fallos de recuperación, omisión y ambigüedad; no convierto mi revisión asistida de criterios en una certificación exhaustiva de todas las afirmaciones. No afirmo haber revisado íntegramente las 311 páginas ni haber localizado la versión más reciente de todo el mercado.
 
 ### Mi autoría, fuentes y continuidad
 
@@ -163,7 +169,7 @@ Conecto este trabajo con [mi previsión del mercado de autos para 2027](https://
 
 ### How I demonstrate and learn the process
 
-I provide a [guided executable notebook](notebooks/01_rag_guiado_y_demostracion.ipynb) with Spanish explanations, defence questions and real outputs from a full local execution. I run the existing project modules rather than duplicating their calculations. I document setup and verification in [my notebook guide](notebooks/README.md). I have not executed the Colab branch or verified a fresh installation; I distinguish the opening link from a verified remote run.
+I provide a [guided executable notebook](notebooks/01_rag_guiado_y_demostracion.ipynb) with Spanish explanations and executable code. I leave shared cell outputs empty; I execute the notebook to display the actual registered results and live lexical retrieval. I run the existing project modules rather than duplicating their calculations. I document setup and verification in [my notebook guide](notebooks/README.md). I have not executed the Colab branch or verified a fresh installation; I distinguish the opening link from a verified remote run.
 
 I provide a simple local Streamlit demo: I ask one question and receive separate answers and sources for each available insurance product. Submitting calls the configured API. I retain the detailed recorded examples and evaluation in `demo_detallada.py`. I install `requirements-demo.txt` and run `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. I document my [demo usage and limitations](docs/demo_streamlit.md) in Spanish. I have not deployed the app publicly.
 
@@ -173,7 +179,7 @@ I develop a retrieval-augmented generation system for consulting public motor-in
 
 After more than 27 years at Línea Directa, from selling policies to leading strategic projects, I want to apply AI to explaining coverage, exclusions and limits. I bring a commercial perspective to the questions and a project-management perspective to provenance and evaluation. I undertake this project personally, apply the same protocol to each entity and do not claim employer endorsement or validation.
 
-I have implemented a command-line prototype with five formats, BM25, vector and hybrid retrieval, OpenAI generation and a Gemini fallback. I have checked 42 code tests and a controlled 24-call pilot and a first 20-query end-to-end development evaluation. I still need to finalise document comparability, expand evaluation and run an independent test set. I do not consider the TFM finished or present it as a deployed web application.
+I have implemented a command-line prototype with five formats, BM25, vector and hybrid retrieval, OpenAI generation and a Gemini fallback. I have checked 46 code tests and a controlled 24-call pilot and a first 20-query end-to-end development evaluation. I have also run a frozen reserved evaluation of 20 questions and 24 API calls: I retrieve every reference page for 15/16 answerable questions and abstain on all four unanswerable questions. My assisted criteria review records 17/20 and retains three failures. I still need to finish my report, personal review and Colab verification. I do not consider the TFM finished or present it as a deployed web application.
 
 ### What I built
 
@@ -209,13 +215,13 @@ I provide a [local read-only HTML report](docs/evidencias/informe_local.html) an
 
 I connect [my improved retrieval](docs/mejora_rag_v1.md) to the notebook, Streamlit and CLI. On known development questions I increase full reference-page retrieval from 13/17 to 16/17 and answerable-case responses from 14/17 to 17/17. I do not interpret those counts as semantic correctness: E16 remains an incomplete comparison and I record omitted conditions.
 
-I compare both versions with forty new calls, using the same prompt and no injected reference pages. The larger context increases input tokens. Full semantic review, an independent test and Colab verification remain pending.
+I compare both versions with forty new calls, using the same prompt and no injected reference pages. The larger context increases input tokens. I retain this historical development comparison separately from [my reserved evaluation of the current per-product route](docs/evaluacion_test_final_v1.md). Exhaustive semantic review and Colab verification remain pending.
 
 ### How I evaluate the full pipeline
 
 I have added a [20-query end-to-end development evaluation](docs/evaluacion_e2e_desarrollo_v1.md). I retrieve five BM25 chunks without document filters and generate with Luna, without supplying reference pages. I obtain 20 structurally valid responses, answer 14 of 17 answerable questions and abstain on all three unanswerable cases. I also record three retrieval-related abstentions and an incomplete comparison supported by a different clause. I do not equate these counts with semantic fidelity.
 
-I committed my protocol and cases before calling the model and preserved the original outputs with an assisted review. I reuse known questions and still need an independent test set. I specify how I will reserve new clauses and topics before freezing that set. I can run `python src/evaluar_e2e.py` without API calls; `--ejecutar-api` explicitly enables up to twenty paid calls.
+I committed my protocol and cases before calling the model and preserved the original outputs with an assisted review. I reuse known questions in that development evaluation. I subsequently froze code and a reserved set of 20 questions before running it; I do not describe the assisted design and review as external or blind. I can run `python src/evaluar_e2e.py` without API calls; `--ejecutar-api` explicitly enables up to twenty paid calls.
 
 ### How I reproduce the pipeline
 
@@ -250,13 +256,13 @@ For a new installation I copy `.env.example` to `.env` and enter my API keys, pr
 python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento allianz_auto --perfil luna
 ```
 
-I select `--perfil sol` for the alternative profile. For hybrid multiformat retrieval I add `--recuperacion hibrida --corpus multiformato --modelo-local /path/to/downloaded/snapshot`. I explain provider behaviour in [my generation documentation](docs/generacion_con_fallback_v1.md). My 42 code tests mock providers and do not make paid API calls.
+I select `--perfil sol` for the alternative profile. For hybrid multiformat retrieval I add `--recuperacion hibrida --corpus multiformato --modelo-local /path/to/downloaded/snapshot`. I explain provider behaviour in [my generation documentation](docs/generacion_con_fallback_v1.md). My 46 code tests mock providers and do not make paid API calls.
 
 I regenerate the README figures with `python src/graficos_readme.py` after installing `matplotlib==3.11.2`, and the local report with `python src/generar_informe_readme.py`. I use versioned result JSON files without repeating paid model calls.
 
 ### My remaining work and documentation
 
-I will finalise comparable products, broaden the questions and keep an independent test set. I will evaluate the full pipeline for fidelity, citations, exclusions, numerical limits, comparisons and abstention. I do not claim to have reviewed all 311 pages or located the latest version of every product on the market.
+I have evaluated the current per-product route on a frozen reserved set and retain its retrieval, omission and ambiguity failures. I still need to complete my report, personal review and the checks listed in my validation status. I do not equate assisted criteria review with exhaustive contractual validation. I do not claim to have reviewed all 311 pages or located the latest version of every product on the market.
 
 I keep my detailed technical documentation in Spanish: [catalogue](docs/catalogo_documental.md), [multiformat ingestion](docs/ingesta_multiformato.md), [initial retrieval](docs/recuperacion_y_evaluacion_v1.md), [vector comparison](docs/comparacion_vectorial_v1.md), [generation and fallback](docs/generacion_con_fallback_v1.md), [controlled model pilot](docs/comparacion_modelos_llm_v1.md), [professional background](docs/mi_trayectoria_y_defensa.md) and [ENEB learning connections](docs/conexiones_eneb.md). I maintain evaluation cases in `evaluation/`, scripts in `src/` and checks in `tests/`.
 

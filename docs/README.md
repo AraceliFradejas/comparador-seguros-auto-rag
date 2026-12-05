@@ -10,6 +10,7 @@ Soy Araceli Fradejas Muñoz. Organizo aquí la lectura de mi prototipo y sus evi
 | Mi recuperación | [Referencia y evaluación](recuperacion_y_evaluacion_v1.md) · [Comparación vectorial](comparacion_vectorial_v1.md) |
 | Mi generación | [Generación y fallback](generacion_con_fallback_v1.md) · [Piloto de modelos](comparacion_modelos_llm_v1.md) |
 | Mi evaluación completa | [Evaluación inicial](evaluacion_e2e_desarrollo_v1.md) · [Mejora comparada](mejora_rag_v1.md) |
+| Mi prueba final reservada | [Resultados y límites](evaluacion_test_final_v1.md) · [Protocolo previo](protocolo_test_final_v1.md) · [Revisión asistida](revision_test_final_v1.json) |
 | Mi interfaz | [Uso de Streamlit](demo_streamlit.md) |
 | Mi reproducción | [Notebook](../notebooks/01_rag_guiado_y_demostracion.ipynb) · [Preparación](../notebooks/README.md) |
 | Mi alcance comprobado | [Estado de validación](estado_validacion.md) |
