@@ -1,0 +1,26 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fase": "Fijo ocho preguntas nuevas y sus criterios después de corregir V208 y antes de ejecutarlas.",
+  "version": "V3 de prestación específica; mantengo intactos los resultados anteriores.",
+  "preguntas": 8,
+  "distancias": 3,
+  "respondibles": 6,
+  "abstenciones": 2,
+  "separacion": "Las seis páginas de referencia son distintas de las referencias de todas las baterías anteriores. El corpus y los productos siguen siendo los mismos.",
+  "limite": "Preparación y contraste asistidos, sin evaluación externa o ciega; tamaño reducido, no generalización universal. No ajusto el código con sus resultados y presento la misma ejecución como prueba final.",
+  "regla_resultado": "Cumple si conserva todos los criterios y no añade una afirmación contradictoria. Abstención en respondible, error técnico u omisión relevante cuentan como incumplimiento.",
+  "huellas": {
+    "evaluation/casos_reserva_adicional_v3.json": "0baad4407f582416d6d8f588f4e9fcf09b5badeec76f942326a7442aa30addb5",
+    "src/consulta_companias.py": "e3f5c3d88ec446ac73dbfb4c5e86218e42e50d2b45ec3a978b9e1e17ffeac15d",
+    "src/generacion.py": "35f84841665376dbeda834a33cbf76542ca521db96ab1fd7e3ca92bc8f99c564",
+    "src/recuperacion.py": "cbac687c25bbbcb78103559951f3e1bc685a7d1917f2d0972ae3c6fa9ededc17",
+    "src/recuperacion_mejorada.py": "f87640039c508a5b156c2a9e7e763125009f27e26191c35bf59d3e855f588507",
+    "src/recuperacion_distancias.py": "0262bfac1319763291a99b9f6606c38698a40d6fd56b442115b069119eaf303c",
+    "src/validacion_citas.py": "aaf5f2513cac115e82d11538b73b963776d15e89cec6ed8f65a7996ae215272e",
+    "src/evaluar_interfaz.py": "29fc7027735e3f72340c0aa3e1bbf408c16d1c60ccf7fd1c0e6a2c1ea5333061",
+    "data/processed/paginas.jsonl": "bfcc91f00f6054d15f3b93fa40e9d6391624f8710af2110d80892958e9c7b761",
+    "data/processed/fragmentos.jsonl": "24d7112521eba9ee94edaeb05802b9d2ec996c97a73100eb65e0417890808065",
+    "data/processed/lectura_columnas_v2.jsonl": "e62bd8e7b847bd82e9d3f3f7ab3285ab35df018c04d35032c0e60654227758f0"
+  },
+  "codigo_base_commit": "45236f8d19f38e086f346886ee74f87191dd9abd"
+}
