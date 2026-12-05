@@ -88,6 +88,8 @@ def answer_job(job,config,caller=generate):
                  'Respondo con un máximo de seis afirmaciones breves. No desarrollo radios de remolque, elección de taller, recambios, llaves, importes, duraciones ni incompatibilidades de otras prestaciones. '
                  'Esos datos no cambian el inicio general; no los incluyo por aparecer en páginas cercanas. '
                  'Conservo las excepciones expresas de los umbrales que sí describo. ')
+        if not re.search(r'\b(?:desde|inicio|empieza|comienza)\b',' '.join(tokens(job['pregunta_acotada']))):
+            focused='Respondo a la distancia concreta preguntada con un máximo de seis afirmaciones breves y conservo sus condiciones. '
         review_question=(job['pregunta_acotada']+
             '\nReviso críticamente el siguiente borrador, que no es una fuente. Devuelvo la respuesta final corregida, con el mismo esquema y anclas literales. '+
             'Compruebo cada remisión a artículos, cada umbral y cada excepción frente a las evidencias originales. No confirmo una frase por el mero hecho de tener cita. '+
