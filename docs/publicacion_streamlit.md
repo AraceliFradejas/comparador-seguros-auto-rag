@@ -4,11 +4,11 @@ Soy Araceli Fradejas Muñoz. Preparo el despliegue en Streamlit Community Cloud 
 
 ## Qué dejo preparado
 
-Conservo `streamlit_app.py` como interfaz evaluada. Mi envoltorio `cloud_app.py` verifica el corpus y después abre esa misma interfaz. Instalo las dependencias con `requirements.txt`. No entreno modelos en el arranque ni necesito E5 o Qdrant para esta ruta BM25.
+Conservo `streamlit_app.py` como mi interfaz sencilla. Mi envoltorio `cloud_app.py` verifica el corpus y después abre esa misma interfaz. Instalo las dependencias con `requirements.txt`. No entreno modelos en el arranque ni necesito E5 o Qdrant para esta ruta BM25.
 
-Genero el paquete con `python src/corpus_despliegue.py`: incluyo únicamente mis dos JSONL evaluados y compruebo sus hashes contra `docs/preparacion_corpus_v1.json`. El ZIP queda en `results/`, fuera de GitHub. No contiene PDF, claves ni respuestas del test. Contiene texto contractual extraído: que su origen sea público no convierte su redistribución en libre.
+Genero el paquete con `python src/corpus_despliegue.py`: incluyo mis dos JSONL de V1 y el archivo `lectura_columnas_v2.jsonl`; compruebo sus hashes contra `docs/preparacion_corpus_v1.json` y `docs/preparacion_lectura_columnas_v2.json`. El ZIP queda en `results/`, fuera de GitHub. No contiene PDF, claves ni respuestas del test. Contiene texto contractual extraído: que su origen sea público no convierte su redistribución en libre.
 
-Para este despliegue evito depender de un segundo almacenamiento: transporto el ZIP cifrado con Fernet en `deployment/corpus_v1.fernet`. Conservo la clave únicamente en `results/corpus_transport.key` y en Secrets, nunca en Git. Antes de extraer compruebo la integridad del cifrado, el hash del ZIP y los hashes de ambos JSONL. Este mecanismo protege el texto completo en tránsito por el repositorio; no sustituye la revisión de derechos ni la responsabilidad por los fragmentos que la aplicación muestra.
+Para este despliegue evito depender de un segundo almacenamiento: transporto el ZIP cifrado con Fernet en `deployment/corpus_v1.fernet`. Conservo la clave únicamente en `results/corpus_transport.key` y en Secrets, nunca en Git. Antes de extraer compruebo la integridad del cifrado, el hash del ZIP y los hashes de los tres JSONL. Este mecanismo protege el texto completo en tránsito por el repositorio; no sustituye la revisión de derechos ni la responsabilidad por los fragmentos que la aplicación muestra.
 
 Puedo reconstruir el transporte con `python src/cifrar_corpus.py` después de preparar el corpus evaluado. La herramienta guarda su clave local sin imprimirla. Si pierdo o divulgo la clave, preparo una nueva versión y actualizo Secrets. Mantengo también la alternativa de URL HTTPS y SHA-256 para un almacenamiento controlado, pero no la necesito en esta configuración.
 
@@ -38,3 +38,5 @@ Verifico SHA-256 del ZIP y de ambos archivos; rechazo nombres inesperados o dupl
 Consulto estas referencias el 5 de diciembre de 2026. Distingo mi preparación local del despliegue remoto comprobado y de las limitaciones funcionales que conservo en mi demo de asistencia en viaje.
 
 [Cryptography: Fernet, cifrado autenticado y gestión de su clave](https://cryptography.io/en/latest/fernet/)
+
+Para reconstruir V2 preparo antes la lectura con `python src/preparar_lectura_columnas.py --directorio-originales RUTA_PDF`. Conservo mi clave de transporte existente al regenerar el paquete. Tras actualizar código compruebo la versión efectiva y reinicio la aplicación si el proceso conserva módulos importados de la versión anterior; recargar la pestaña puede no bastar. No muestro Secrets en las capturas.

@@ -20,7 +20,7 @@ flowchart TD
   L --> M[Si difiere, identifico la extracción como otra demostración]
 ```
 
-## Cómo respondo por producto
+## Cómo respondo por producto en mi versión base V1
 
 ```mermaid
 flowchart TD
@@ -78,3 +78,26 @@ flowchart TD
 ```
 
 He comprobado mi URL pública y acceso sin sesión el 5 de diciembre de 2026. Conservo el paquete en claro y su clave fuera de GitHub. Documento también las respuestas incompletas y abstenciones de mi comparación de kilometraje; publicar el prototipo no acredita exactitud universal.
+
+## Cómo respondo a preguntas de kilometraje en mi versión V2
+
+```mermaid
+flowchart TD
+ A[Mi pregunta de asistencia y distancia] --> B[Acoto el producto]
+ B --> C[Expando cuatro consultas BM25 y fusiono rangos]
+ D[Corpus base y lectura por columnas con hash] --> C
+ C --> E[Hasta doce páginas con continuaciones y remisiones]
+ E --> F[Borrador OpenAI Luna con anclas literales]
+ F --> G[Valido JSON, citas y distancias en evidencia]
+ G -->|Rechazo| H[Reparo contenido una sola vez y registro intento]
+ H --> G2[Valido reparación]
+ G -->|Válido sin abstención| I[Reviso con OpenAI Sol y la misma evidencia]
+ G2 -->|Válido sin abstención| I
+ I --> J[Valido revisión y permito una reparación acotada]
+ J --> K[Presento resultado, abstención o incidencia y fuentes]
+ F -. Fallo técnico transitorio .-> L[Intento Gemini si está configurado]
+ I -. Fallo técnico transitorio .-> L
+ L --> G
+```
+
+Mi flujo representa la secuencia principal. Valido también la salida de Gemini en la fase correspondiente; no vuelvo de una revisión fallida a un borrador sin revisar. Una abstención válida puede finalizar sin revisión. La revisión de Sol no es independiente, las anclas no certifican interpretación y los umbrales no resumidos son avisos de diagnóstico. Detallo límites e intentos en [mi corrección V2](correccion_distancias_v2.md).

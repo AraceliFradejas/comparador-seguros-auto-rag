@@ -151,7 +151,7 @@ def build(output):
             doc.add_paragraph(line[2:],style='Title')
         elif line.startswith('## '):
             heading=doc.add_heading(line[3:],level=1)
-            if line.startswith(("## Anexo B.", "## Anexo D.", "## 13.")): heading.paragraph_format.page_break_before=True
+            if line.startswith(("## Anexo B.", "## Anexo D.", "## Anexo E.", "## 13.")): heading.paragraph_format.page_break_before=True
         elif line.startswith('### '):
             heading=doc.add_heading(line[4:],level=2)
         elif line=='<!-- pagebreak -->':

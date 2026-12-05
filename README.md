@@ -10,7 +10,7 @@ Desarrollo un sistema de consulta de documentación pública de seguros de autos
 
 [Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/comparacion_vectorial_v1.md) · [Mi piloto de modelos](docs/comparacion_modelos_llm_v1.md) · [Mi generación y fallback](docs/generacion_con_fallback_v1.md)
 
-[Mi memoria técnica](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) · [Mi memoria en texto](docs/memoria_comparador_rag.md) · [Mis flujos Mermaid](docs/arquitectura_rag.md)
+[Mi memoria técnica](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx) · [Mi memoria en texto](docs/memoria_comparador_rag.md) · [Mis flujos Mermaid](docs/arquitectura_rag.md) · [Mi corrección de asistencia V2](docs/correccion_distancias_v2.md)
 
 [Mi documentación técnica](docs/README.md) · [Mi estado de validación](docs/estado_validacion.md)
 
@@ -112,6 +112,7 @@ source .venv/bin/activate
 python -m pip install -r requirements-rag.txt
 python src/auditar_catalogo.py --directorio-originales /ruta/a/mis/pdf
 python src/recuperacion.py preparar --directorio-originales /ruta/a/mis/pdf
+python src/preparar_lectura_columnas.py --directorio-originales /ruta/a/mis/pdf
 python src/evaluar_recuperacion.py
 python -m unittest discover -s tests -v
 ```
@@ -137,7 +138,7 @@ python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento
 python src/generacion.py "Qué condiciones tiene la recarga in situ" --documento allianz_auto --perfil luna --recuperacion hibrida --corpus multiformato --modelo-local /ruta/al/snapshot/descargado
 ```
 
-Conservo las instrucciones y límites del fallback en [mi documentación generativa](docs/generacion_con_fallback_v1.md). Mis 46 pruebas de código no realizan llamadas de pago: simulo los proveedores en las pruebas. No confundo esas verificaciones con mis llamadas reales ni con la evaluación semántica pendiente.
+Conservo las instrucciones y límites del fallback en [mi documentación generativa](docs/generacion_con_fallback_v1.md). Mis primeras 46 pruebas de código, ampliadas después a 80, no realizan llamadas de pago: simulo los proveedores en las pruebas. No confundo esas verificaciones con mis llamadas reales ni con la evaluación semántica pendiente.
 
 Regenero estos gráficos con `python src/graficos_readme.py` después de instalar `matplotlib==3.11.2`, y el informe con `python src/generar_informe_readme.py`. Utilizo los JSON versionados; no necesito repetir las llamadas API para reconstruir estas evidencias.
 
@@ -237,6 +238,7 @@ source .venv/bin/activate
 python -m pip install -r requirements-rag.txt
 python src/auditar_catalogo.py --directorio-originales /path/to/my/pdfs
 python src/recuperacion.py preparar --directorio-originales /path/to/my/pdfs
+python src/preparar_lectura_columnas.py --directorio-originales /path/to/my/pdfs
 python src/evaluar_recuperacion.py
 python -m unittest discover -s tests -v
 ```
@@ -286,3 +288,11 @@ Documento mi [arquitectura con Mermaid](docs/arquitectura_rag.md), incluidas las
 ### Cómo contrasto una comparación completa de asistencia
 
 Ejecuto una pregunta sobre el kilometraje para los seis productos y conservo [resultados, capturas y cláusulas originales](docs/demostracion_asistencia_km.md). Documento omisiones, dos abstenciones por recuperación y un error semántico de MAPFRE. No presento esta demostración posterior como un nuevo test reservado ni modifico sus respuestas para ocultar fallos. Integro el contraste en el Anexo D de mi memoria.
+
+## Cómo corrijo mi caso de asistencia en viaje
+
+Conservo [mi diagnóstico V1](docs/demostracion_asistencia_km.md) y documento [mi corrección V2](docs/correccion_distancias_v2.md). Para preguntas de kilometraje incorporo hasta doce páginas relacionadas, orden de lectura por columnas, anclas literales y revisión de Sol tras el borrador de Luna. He superado 80 pruebas de código. Mantengo las métricas históricas en su versión; esta regresión conocida no es un nuevo test reservado.
+
+## How I correct my roadside-assistance case
+
+I preserve my V1 results and document [my V2 correction](docs/correccion_distancias_v2.md). For distance questions, I retrieve up to twelve related pages, preserve column reading order, validate literal anchors and review the Luna draft with Sol. I have passed 80 code tests. I keep historical metrics tied to their original version; this known regression is not a new held-out evaluation.

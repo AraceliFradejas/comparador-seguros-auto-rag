@@ -99,3 +99,5 @@ Recupero la página 4 de complementarias y su índice, pero no las páginas 6 y 
 ## Qué aprendo y qué mantengo separado
 
 Mi demostración revela pérdidas de información al seleccionar cinco páginas y una confusión entre definición del asegurado y ámbito territorial. No la convierto en un ejemplo de seis respuestas correctas. Antes de una nueva versión ensayaría recuperación por subpreguntas, expansión de términos km/kilómetro y conservación de cláusulas relacionadas; necesitaría otro conjunto reservado para atribuir nuevas métricas finales. Esta revisión no acredita contratación individual ni equivalencia entre modalidades.
+
+Conservo esta demostración como V1 y documento después [mi corrección V2](correccion_distancias_v2.md), sin sustituir sus capturas ni respuestas.

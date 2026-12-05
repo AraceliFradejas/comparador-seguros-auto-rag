@@ -1,0 +1,470 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha_utc": "2026-12-05T17:02:37.426024+00:00",
+  "commit": "27c2d880cf2f2cfbb4d21630017446e476272103",
+  "pregunta": "En Mutua Madrileña y Línea Directa, ¿desde qué kilómetro tengo cobertura de asistencia en viaje? Distingue la asistencia al vehículo y a las personas e indica los requisitos o límites que figuren en el condicionado.",
+  "tipo": "Regresión de desarrollo de un caso ya diagnosticado; no es una nueva evaluación reservada.",
+  "huellas": {
+    "src/consulta_companias.py": "26cc3725186d77e7b46321e17a9cc630bbe838e711845e3cb2dfd8de9dea8b41",
+    "src/generacion.py": "35f84841665376dbeda834a33cbf76542ca521db96ab1fd7e3ca92bc8f99c564",
+    "src/recuperacion_distancias.py": "659bddea223cd041f28f6851ace8c09e5a9c466b5d352130fc9a14e302a26ee4",
+    "src/validacion_citas.py": "aaf5f2513cac115e82d11538b73b963776d15e89cec6ed8f65a7996ae215272e",
+    "src/recuperacion.py": "cbac687c25bbbcb78103559951f3e1bc685a7d1917f2d0972ae3c6fa9ededc17",
+    "src/recuperacion_mejorada.py": "f87640039c508a5b156c2a9e7e763125009f27e26191c35bf59d3e855f588507",
+    "data/processed/paginas.jsonl": "bfcc91f00f6054d15f3b93fa40e9d6391624f8710af2110d80892958e9c7b761",
+    "data/processed/fragmentos.jsonl": "24d7112521eba9ee94edaeb05802b9d2ec996c97a73100eb65e0417890808065",
+    "data/processed/lectura_columnas_v2.jsonl": "e62bd8e7b847bd82e9d3f3f7ab3285ab35df018c04d35032c0e60654227758f0",
+    "src/preparar_lectura_columnas.py": "5b30daef699f99d3f7403b45ecc166b69dfb70f73a5069dec25884b314a7b4fe"
+  },
+  "configuracion_publica": {
+    "OPENAI_MODEL": "gpt-6-luna",
+    "GEMINI_MODEL": "gemini-3.5-flash-lite",
+    "LLM_PRIMARY": "openai",
+    "LLM_FALLBACK": "gemini",
+    "OPENAI_REASONING_EFFORT": "low",
+    "OPENAI_MAX_OUTPUT_TOKENS": "3200"
+  },
+  "resultados": [
+    {
+      "producto": "Mutua Madrileña · Todo Riesgo",
+      "documentos": [
+        "mutua_todo_riesgo"
+      ],
+      "model": "gpt-6.2-sol",
+      "provider": "openai",
+      "seconds": 13.468387208999047,
+      "usage": {
+        "input_tokens": 6050,
+        "input_tokens_details": {
+          "cache_write_tokens": 4903,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4903
+          },
+          "cached_tokens": 1144
+        },
+        "output_tokens": 1146,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 7196
+      },
+      "revision": "Sol revisa el mismo contexto y las anclas; no es evaluador independiente",
+      "hits": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "context_kind": "distancia_con_asistencia_u_ocupantes",
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 5,
+          "context_kind": "distancia_con_asistencia_u_ocupantes",
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 17,
+          "context_kind": "distancia_con_asistencia_u_ocupantes",
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 19,
+          "context_kind": "continuacion_de_regla",
+          "context_truncated": false
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 6,
+          "context_kind": "continuacion_de_regla",
+          "context_truncated": false
+        }
+      ],
+      "diagnostico": {
+        "version_recuperacion": "v3_distancias_clausulas_relacionadas",
+        "consultas": [
+          "kilometro tengo asistencia viaje distingue asistencia vehiculo personas e indica requisitos limites figuren",
+          "asistencia viaje carretera km kilometro kilometros domicilio",
+          "asistencia personas ocupantes ambito territorial",
+          "asistencia vehiculo reparacion remolque"
+        ],
+        "documentos_detectados": [
+          "mutua_todo_riesgo"
+        ],
+        "paginas_contexto": 5,
+        "paginas_truncadas": 0,
+        "max_paginas": 12,
+        "candidatos_con_distancia": 3,
+        "limite_alcanzado": false
+      },
+      "sources": [
+        {
+          "id": "E1",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 5,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 17,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 19,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 6,
+          "reference": "2605TRI / MG4_007_2605",
+          "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "umbrales_contexto": [
+        "0",
+        "10",
+        "100",
+        "25"
+      ],
+      "umbrales_no_resumidos": [
+        "100"
+      ],
+      "afirmaciones": [
+        {
+          "texto": "Para el vehículo, el resumen de Mutua Madrileña · Todo Riesgo indica asistencia desde el kilómetro 0. En caso de robo, la asistencia al vehículo se aplica una vez recuperado. La contratación se comprueba en las Condiciones Particulares.",
+          "evidencias": [
+            "E2",
+            "E3"
+          ],
+          "anclas_sha256": [
+            "c6349c5fa7bc0f0558e94d4948e9baaea95b386de8e53dcf1adb0dd07a84db47",
+            "51175d2a606834fe79bd4685d9351a89047e48c55afa03780c68151f8fd7e297",
+            "0bdcb3895767c104d9590cea7aa54d5ab67b4008be396ac60d20d284e87057a4"
+          ]
+        },
+        {
+          "texto": "Para el conductor y los ocupantes por robo del vehículo o inmovilización por avería o accidente, el incidente debe ocurrir a más de 25 km del domicilio declarado en la póliza; en las islas, a más de 10 km.",
+          "evidencias": [
+            "E1"
+          ],
+          "anclas_sha256": [
+            "80b63d35a8893759f0531e9ca1f403d674891e0fd94bc8dd4570b779fd67ddb1"
+          ]
+        },
+        {
+          "texto": "Con ese mismo umbral, si el vehículo no puede repararse el mismo día, el hotel es una alternativa al transporte al domicilio: debe estar en la localidad del taller y se aplica el límite de las Condiciones Particulares.",
+          "evidencias": [
+            "E1"
+          ],
+          "anclas_sha256": [
+            "c293aba1199fd7a361ffac9f1718ab3e3d1683008dba79fe9275f4b448c95cde",
+            "f8f379fc451d7baec29aa525f27ea280fe18176c33598a4866bb88a7bb66559a"
+          ]
+        },
+        {
+          "texto": "Para el traslado de los ocupantes por robo rige el mismo umbral de más de 25 km, o más de 10 km en las islas. Hay que presentar la denuncia ante la autoridad competente y a Mutua Madrileña. El traslado es al domicilio declarado, o al destino del viaje solo si cuesta menos que regresar a ese domicilio.",
+          "evidencias": [
+            "E1",
+            "E4"
+          ],
+          "anclas_sha256": [
+            "c293aba1199fd7a361ffac9f1718ab3e3d1683008dba79fe9275f4b448c95cde",
+            "58c57e44c1126356f9e05a6b6a71f2881ad25a490604ce5bc20b6805fcb69c0e",
+            "bd35cf3eebfe9906c40cae1e2234ef3d730b566e36d79c8e5b03b8610d4621f6"
+          ]
+        },
+        {
+          "texto": "Para la asistencia al conductor y a los ocupantes por accidente o enfermedad durante un viaje con el vehículo asegurado, no identifico un mínimo de kilómetros en la cláusula aportada. Esa cláusula remite el límite de la prestación a las Condiciones Particulares.",
+          "evidencias": [
+            "E4"
+          ],
+          "anclas_sha256": [
+            "0083e3862ef304a6803cbf6828f5e42bf7186d204199e528ac6a05eee8e14659"
+          ]
+        },
+        {
+          "texto": "Los servicios deben solicitarse a Mutua Madrileña, salvo fuerza mayor o imposibilidad material demostrada.",
+          "evidencias": [
+            "E1"
+          ],
+          "anclas_sha256": [
+            "060241e30f39b615b04a1a3ef62cf55faed382998faa44ecdac37b157d0f3cd1"
+          ]
+        }
+      ]
+    },
+    {
+      "producto": "Línea Directa · Generales y complementarias",
+      "documentos": [
+        "linea_directa_generales",
+        "linea_directa_complementarias"
+      ],
+      "model": "gpt-6.2-sol",
+      "provider": "openai",
+      "seconds": 18.33287991600082,
+      "usage": {
+        "input_tokens": 7805,
+        "input_tokens_details": {
+          "cache_write_tokens": 6658,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 6658
+          },
+          "cached_tokens": 1144
+        },
+        "output_tokens": 1587,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 9392
+      },
+      "revision": "Sol revisa el mismo contexto y las anclas; no es evaluador independiente",
+      "hits": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "context_kind": "distancia_con_asistencia_u_ocupantes",
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 6,
+          "context_kind": "distancia_con_asistencia_u_ocupantes",
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 23,
+          "context_kind": "distancia_con_asistencia_u_ocupantes",
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 7,
+          "context_kind": "distancia_con_asistencia_u_ocupantes",
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 11,
+          "context_kind": "distancia_con_asistencia_u_ocupantes",
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 5,
+          "context_kind": "continuacion_de_regla",
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 24,
+          "context_kind": "continuacion_de_regla",
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 8,
+          "context_kind": "continuacion_de_regla",
+          "context_truncated": false
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 12,
+          "context_kind": "continuacion_de_regla",
+          "context_truncated": false
+        }
+      ],
+      "diagnostico": {
+        "version_recuperacion": "v3_distancias_clausulas_relacionadas",
+        "consultas": [
+          "kilometro tengo asistencia viaje distingue asistencia vehiculo personas e indica requisitos limites figuren",
+          "asistencia viaje carretera km kilometro kilometros domicilio",
+          "asistencia personas ocupantes ambito territorial",
+          "asistencia vehiculo reparacion remolque"
+        ],
+        "documentos_detectados": [
+          "linea_directa_generales",
+          "linea_directa_complementarias"
+        ],
+        "paginas_contexto": 9,
+        "paginas_truncadas": 0,
+        "max_paginas": 12,
+        "candidatos_con_distancia": 5,
+        "limite_alcanzado": false
+      },
+      "sources": [
+        {
+          "id": "E1",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E2",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 6,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E3",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 23,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E4",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 7,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E5",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 11,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E6",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 5,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E7",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 24,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E8",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 8,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        },
+        {
+          "id": "E9",
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 12,
+          "reference": "012 / Marzo2025",
+          "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+          "kind": "pagina_pdf"
+        }
+      ],
+      "umbrales_contexto": [
+        "0",
+        "10",
+        "25",
+        "30"
+      ],
+      "umbrales_no_resumidos": [],
+      "afirmaciones": [
+        {
+          "texto": "Para Línea Directa · Generales y complementarias, describo las garantías del condicionado, no las que tienes contratadas: son opcionales, requieren contratación expresa y deben comprobarse en las Condiciones Particulares. Línea Directa solo atiende servicios solicitados a su central de Asistencia y autorizados por ella.",
+          "evidencias": [
+            "E1"
+          ],
+          "anclas_sha256": [
+            "3b0369e7803cc08adcc92a2bad04b3bf4fcef22407bb91d7da9541c9c3c5e247",
+            "92b190c2b0ef5832d9eb97c52be8a852410ae5576a4438b03bfabd1d6612f9b3"
+          ]
+        },
+        {
+          "texto": "Asistencia al vehículo: desde el km 0, en el lugar donde quede inmovilizado el vehículo asegurado, salvo que una prestación disponga expresamente otra cosa. El ámbito es España, el resto de Europa y los países ribereños del Mediterráneo.",
+          "evidencias": [
+            "E1"
+          ],
+          "anclas_sha256": [
+            "c3cf46f9ee440f4c23fc6771b645e56e7df7ab1c7d80d22e521e2398e0b98251"
+          ]
+        },
+        {
+          "texto": "Asistencia a las personas: para los ocupantes legítimos que viajan en el vehículo asegurado por España, el resto de Europa o los países ribereños del Mediterráneo, empieza a partir de 25 km del domicilio habitual del tomador si reside en la Península Ibérica, o a partir de 10 km si reside en Baleares o Canarias.",
+          "evidencias": [
+            "E2",
+            "E4"
+          ],
+          "anclas_sha256": [
+            "b5a6d9a06362492556cd5a3e7422e316696f9406712f64eb225ba87207042f91",
+            "67514427b2057313297870ffc9e67c2fa08fa9381438a25c50159ad48f1ca4aa"
+          ]
+        },
+        {
+          "texto": "Hotel o traslado de personas (Artículo 9): se aplica el umbral general de personas. Son opciones no acumulables si el vehículo queda inmovilizado por avería, accidente, hurto o robo y no puede repararse el mismo día. El traslado puede ser al domicilio habitual o al destino, si ir al destino no cuesta más que volver al domicilio; la aseguradora elige el medio.",
+          "evidencias": [
+            "E2",
+            "E4"
+          ],
+          "anclas_sha256": [
+            "3ad48e59bdde16e72ad351956774b24d31655be32fa2ffb52d15703cbf4f5b9d",
+            "67514427b2057313297870ffc9e67c2fa08fa9381438a25c50159ad48f1ca4aa",
+            "1883938589341cf93258030f16447d4ad68d4607e20d85b5a886755ae3973f6c"
+          ]
+        },
+        {
+          "texto": "Traslado del vehículo (Artículo 5): para siniestro o avería, la cláusula exige más de 25 km del domicilio habitual del asegurado. Para hurto o robo, prevé el traslado si el vehículo se recupera después de que el asegurado haya regresado a su domicilio.",
+          "evidencias": [
+            "E6",
+            "E2"
+          ],
+          "anclas_sha256": [
+            "e31b4fc9e1e1582043dd05dce61d6fec091d1bce9e261d17b8109793f35fbee4",
+            "2ce56b01ccfef7f183e7b0179a5307a278df9ae39720acd8e8604d46b9e8aa6b"
+          ]
+        },
+        {
+          "texto": "No aplico el umbral de más de 30 km a la asistencia en viaje del vehículo ni de sus ocupantes: corresponde a otra garantía, de ámbito mundial, que además exige estar fuera de la provincia de residencia, salvo para las garantías identificadas como «garantía en el extranjero».",
+          "evidencias": [
+            "E3",
+            "E1",
+            "E2",
+            "E4"
+          ],
+          "anclas_sha256": [
+            "b76ef60448dcaaadebce2974dc18e7e3f8e66fa9cf9921f457c6f170ae10f897",
+            "f5489c42dd8a53fc798a99f99ece0bd393d29140a636e0a7b4928a390cf3b1c2",
+            "3ad48e59bdde16e72ad351956774b24d31655be32fa2ffb52d15703cbf4f5b9d",
+            "67514427b2057313297870ffc9e67c2fa08fa9381438a25c50159ad48f1ca4aa"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 **Araceli Fradejas Muñoz · 5 de diciembre de 2026**
 
-He conectado ingesta de cinco formatos, recuperación BM25, vectorial e híbrida, generación con citas y abstención y fallback técnico. He preparado notebook, CLI y demo Streamlit. He comprobado 53 pruebas de código; ese recuento no acredita fidelidad contractual.
+He conectado ingesta de cinco formatos, recuperación BM25, vectorial e híbrida, generación con citas y abstención y fallback técnico. He preparado notebook, CLI y demo Streamlit. He comprobado 80 pruebas de código; ese recuento no acredita fidelidad contractual.
 
 He realizado un piloto de generación de 24 llamadas, una evaluación completa inicial de 20 consultas y una comparación de versiones de 40 llamadas nuevas. En esta última recupero todas las páginas de referencia en 13/17 frente a 16/17 casos y respondo 14/17 frente a 17/17 preguntas respondibles. No interpreto esos recuentos como 17 respuestas semánticamente correctas.
 
@@ -15,3 +15,7 @@ He ejecutado las trece celdas de código del notebook localmente, sin sus ramas 
 Mantengo mis claves y originales completos fuera de Git. He publicado y comprobado [mi aplicación Streamlit](https://comparador-seguros-auto-araceli.streamlit.app), incluida una consulta en navegación privada sin sesión iniciada. No he entregado el TFM al campus. Conservo la preparación audiovisual fuera de este repositorio.
 
 Documento también [mi comparación diagnóstica de asistencia en viaje](demostracion_asistencia_km.md), con capturas de los seis productos y trece páginas originales. Conservo dos abstenciones por recuperación, un error semántico de MAPFRE y respuestas incompletas. No recalculo las métricas del test reservado con este caso posterior.
+
+He implementado [mi corrección V2 de asistencia](correccion_distancias_v2.md): recuperación de cláusulas relacionadas, lectura por columnas, citas literales y revisión de Sol tras el borrador de Luna. Conservo el test reservado y las capturas originales de V1. Esta regresión conocida no acredita una nueva métrica de generalización.
+
+Después de reiniciar Cloud, compruebo una comparación pública V2 con seis respuestas, cero abstenciones y cero incidencias visibles. Reviso los umbrales centrales frente al caso conocido, sin convertirlo en exactitud general. Conservo siete capturas nuevas y sus hashes.

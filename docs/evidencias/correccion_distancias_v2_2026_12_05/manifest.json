@@ -1,0 +1,552 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-05",
+  "codigo_runtime": "f8fa500c0435d640455740a745ad3579c039c2ef",
+  "base_publica": "rag-v1-publica-2026-12-05",
+  "pruebas_codigo": 80,
+  "tipo": "Regresión de desarrollo conocida, no nueva evaluación reservada",
+  "historial": [
+    {
+      "registro_local": "revision_distancias_v2.json",
+      "sha256": "c3a2a5f3ac590aaae8e34d9a7b68d0b8580f6e242b3c4314b5cea548a0216651",
+      "commit": "e1ca9097378081a13e48c75fbef01243a88d1d88",
+      "fecha_utc": "2026-12-05T16:43:14.858120+00:00",
+      "productos": 6,
+      "respuestas_no_abstencion_sin_error": 2,
+      "errores": 4,
+      "advertencia": "Cuento aceptación por el validador de esa iteración, no corrección semántica. Las primeras seis ejecuciones son anteriores a la corrección de columnas."
+    },
+    {
+      "registro_local": "revision_distancias_v2_r2.json",
+      "sha256": "660ef3610359689c0ab21bb6dfa9ff2081fd2239af33fd6eac80a3bacfc4abcc",
+      "commit": "6665c32b38476469da52c1f318e572045e8552ca",
+      "fecha_utc": "2026-12-05T16:44:40.536236+00:00",
+      "productos": 6,
+      "respuestas_no_abstencion_sin_error": 4,
+      "errores": 2,
+      "advertencia": "Cuento aceptación por el validador de esa iteración, no corrección semántica. Las primeras seis ejecuciones son anteriores a la corrección de columnas."
+    },
+    {
+      "registro_local": "revision_distancias_v2_r3.json",
+      "sha256": "cf3de7f9bc9e1db6f413ae907db5148d8d40e416dcb45fa76090cc5f873efa7d",
+      "commit": "579f0e7164eb5b4bc8c33d2a7eb7a584d7a1ab31",
+      "fecha_utc": "2026-12-05T16:46:05.669913+00:00",
+      "productos": 6,
+      "respuestas_no_abstencion_sin_error": 5,
+      "errores": 1,
+      "advertencia": "Cuento aceptación por el validador de esa iteración, no corrección semántica. Las primeras seis ejecuciones son anteriores a la corrección de columnas."
+    },
+    {
+      "registro_local": "revision_distancias_v2_r4.json",
+      "sha256": "c3de28532f75fe7baacea5a78c4528a4c7f00047486b03436349d34b52d646c3",
+      "commit": "2bbf6e9c73752cd1a8d52ca3ad89f2b1411ff5f5",
+      "fecha_utc": "2026-12-05T16:50:32.660916+00:00",
+      "productos": 6,
+      "respuestas_no_abstencion_sin_error": 1,
+      "errores": 5,
+      "advertencia": "Cuento aceptación por el validador de esa iteración, no corrección semántica. Las primeras seis ejecuciones son anteriores a la corrección de columnas."
+    },
+    {
+      "registro_local": "revision_distancias_v2_r5.json",
+      "sha256": "b94ce6df4e279c8cd9568e84ee9d3e601e0b112dc133d62ad7832d15dd6dad7f",
+      "commit": "c0b0e274bada7abd14aeb37a54d34eb7f737cb35",
+      "fecha_utc": "2026-12-05T16:53:42.831455+00:00",
+      "productos": 6,
+      "respuestas_no_abstencion_sin_error": 6,
+      "errores": 0,
+      "advertencia": "Cuento aceptación por el validador de esa iteración, no corrección semántica. Las primeras seis ejecuciones son anteriores a la corrección de columnas."
+    },
+    {
+      "registro_local": "revision_distancias_v2_final.json",
+      "sha256": "681c5a38aa6499c8096f2f25325408a35a6a1422da4712c617cdf59ace138fc2",
+      "commit": "32b8c85b2c7a91ea7ae9c04dbad5f0d9cdd07ccc",
+      "fecha_utc": "2026-12-05T16:57:51.291752+00:00",
+      "productos": 6,
+      "respuestas_no_abstencion_sin_error": 6,
+      "errores": 0,
+      "advertencia": "Cuento aceptación por el validador de esa iteración, no corrección semántica. Las primeras seis ejecuciones son anteriores a la corrección de columnas."
+    },
+    {
+      "registro_local": "revision_columnas_v2.json",
+      "sha256": "e55db042db5611cffcee8c93fe92f0485b74ee350a0f970565cbe21f24611d59",
+      "commit": "27c2d880cf2f2cfbb4d21630017446e476272103",
+      "fecha_utc": "2026-12-05T17:02:37.426024+00:00",
+      "productos": 2,
+      "respuestas_no_abstencion_sin_error": 2,
+      "errores": 0,
+      "advertencia": "Cuento aceptación por el validador de esa iteración, no corrección semántica. Las primeras seis ejecuciones son anteriores a la corrección de columnas."
+    }
+  ],
+  "corpus_columnas": {
+    "autora": "Araceli Fradejas Muñoz",
+    "metodo": "pdftotext -bbox-layout; ordeno columna izquierda antes de derecha solo si ambas tienen al menos 8 líneas, cruces <=12% y sin cruces en el cuerpo central. No fuerzo tablas anchas.",
+    "poppler": "pdftotext version 26.10.0",
+    "paginas_originales": 311,
+    "paginas_con_lectura_por_columnas": 97,
+    "paginas_reordenadas": [
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 3
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 6
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 10
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 12
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 13
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 15
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 16
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 17
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 18
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 19
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 20
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 21
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 24
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 25
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 26
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 27
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 28
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 30
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 31
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 33
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 36
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 37
+      },
+      {
+        "document_id": "mutua_todo_riesgo",
+        "page_pdf": 38
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 4
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 5
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 6
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 7
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 8
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 9
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 10
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 11
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 12
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 13
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 14
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 15
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 16
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 17
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 18
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 19
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 20
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 21
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 22
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 23
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 24
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 25
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 26
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 27
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 28
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 29
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 30
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 31
+      },
+      {
+        "document_id": "linea_directa_generales",
+        "page_pdf": 32
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 4
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 5
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 6
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 7
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 8
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 9
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 10
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 11
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 12
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 13
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 14
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 15
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 16
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 17
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 18
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 19
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 20
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 21
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 22
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 23
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 24
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 25
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 26
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 27
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 28
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 29
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 30
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 31
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 32
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 33
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 34
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 35
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 36
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 37
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 38
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 39
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 40
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 41
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 42
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 43
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 44
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 45
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 46
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 47
+      },
+      {
+        "document_id": "linea_directa_complementarias",
+        "page_pdf": 48
+      }
+    ],
+    "lectura_columnas_sha256": "e62bd8e7b847bd82e9d3f3f7ab3285ab35df018c04d35032c0e60654227758f0",
+    "limites": "La detección es heurística. No equivale a una auditoría visual de todas las páginas ni resuelve cualquier tabla o diseño."
+  },
+  "cloud": {
+    "url": "https://comparador-seguros-auto-araceli.streamlit.app",
+    "fecha": "2026-12-05",
+    "metodo": "Capturo la aplicación real en Safari después de reiniciar el proceso Cloud; conservo una única comparación de seis productos de esta nueva instancia. No extraigo tokens ni modelo desde el navegador: la interfaz no los muestra.",
+    "pregunta": "¿Desde qué kilómetro tengo cobertura de asistencia en viaje? Distingue la asistencia al vehículo y a las personas e indica los requisitos o límites que figuren en el condicionado.",
+    "respuestas": 6,
+    "abstenciones": 0,
+    "errores_visibles": 0,
+    "contraste": "Compruebo de forma asistida los umbrales centrales ya diagnosticados frente a los pasajes originales del Anexo D. No audito exhaustivamente cada afirmación accesoria ni declaro nueva exactitud general.",
+    "resultados": [
+      {
+        "producto": "Mutua Madrileña",
+        "observacion": "Vehículo km 0; incidencia del vehículo para ocupantes >25 km, >10 en islas; hotel dentro de ese ámbito.",
+        "captura": "01_mutua_v2.png"
+      },
+      {
+        "producto": "MAPFRE",
+        "observacion": "Artículos 53 y 54 desde km 0; artículo 55 fuera de población y desde km 15, incluido su apartado B.",
+        "captura": "02_mapfre_v2.png"
+      },
+      {
+        "producto": "Allianz",
+        "observacion": "Vehículo km 0; personas >25 km, >15 en islas; distingo asistencia sanitaria en el extranjero.",
+        "captura": "03_allianz_v2.png"
+      },
+      {
+        "producto": "Direct AXA",
+        "observacion": "Estándar y Completa desde km 0; traslado por robo >15 km; hotel Completa >100 km.",
+        "captura": "04_direct_v2.png"
+      },
+      {
+        "producto": "Génesis Generali",
+        "observacion": "Vehículo y personas desde km 0, con ámbitos distintos y gastos médicos en el extranjero.",
+        "captura": "05_genesis_v2.png"
+      },
+      {
+        "producto": "Línea Directa",
+        "observacion": "Vehículo km 0; personas desde 25 km Península y 10 km Baleares/Canarias; contratación opcional expresa.",
+        "captura": "06_linea_directa_v2.png"
+      }
+    ],
+    "capturas": [
+      {
+        "archivo": "01_mutua_v2.png",
+        "sha256": "19a09f7cc1a848fa01e7c3f7af8e44ae7b028017de242382cadbe9775ee539b7"
+      },
+      {
+        "archivo": "02_mapfre_v2.png",
+        "sha256": "604a45bdf43b86d1ead5b48c528f73c10d695fa884aa9ef95643e3ae2c60f535"
+      },
+      {
+        "archivo": "03_allianz_v2.png",
+        "sha256": "c10f5d59ed5a1ea6a39e41b686a77c5ba40fa15ed410e307729507670dd481b8"
+      },
+      {
+        "archivo": "04_direct_v2.png",
+        "sha256": "82986bc5ee5f754a4c4906be60a0972765d4b7cb79beca83cf073771bbedddd0"
+      },
+      {
+        "archivo": "05_genesis_v2.png",
+        "sha256": "a35247e19a1d3b56c58845ee510c59580d3b220f20f83d8db9d1998a9abc238d"
+      },
+      {
+        "archivo": "06_linea_directa_v2.png",
+        "sha256": "da4d69c318d9ae0f2509aa53a881a210b218f14f25b6771e8ee5a34642d98c3e"
+      },
+      {
+        "archivo": "07_fuentes_linea_directa_v2.png",
+        "sha256": "68a12579f6b43b2c35140b4e122a73c8fd3550a74843536de7014f79055d7b48"
+      }
+    ]
+  },
+  "limites": "No audito las 97 páginas ni todas las afirmaciones accesorias. La revisión de Sol no es independiente. Conservo el test reservado V1."
+}

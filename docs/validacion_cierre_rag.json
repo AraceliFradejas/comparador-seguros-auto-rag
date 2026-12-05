@@ -3,32 +3,33 @@
   "fecha": "2026-12-05",
   "memoria": {
     "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.docx",
-    "sha256": "56ca314497c74537cdbbf152ddb7455b8e4dd22ff9a2f041dd77e98fbdb4b07d",
-    "paginas_renderizadas_e_inspeccionadas": 33,
-    "hipervinculos_externos": 21,
-    "imagenes_con_texto_alternativo": 28,
+    "sha256": "7cdf9544063650aa6bc17248cfc7a3f6550c1c4fa3db6dc6c79b21ce3e9bda4b",
+    "paginas_renderizadas_e_inspeccionadas": 40,
+    "hipervinculos_externos": 22,
+    "imagenes_con_texto_alternativo": 36,
     "fuente_markdown": "memoria_comparador_rag.md",
     "generador": "src/generar_memoria.py",
     "plantilla": "Adapto el estilo y generador de mi primer TFM, sin depender de su repositorio para componer este documento."
   },
-  "pruebas_codigo": 53,
+  "pruebas_codigo": 80,
   "notebook_local": {
     "celdas_codigo": 13,
     "errores": 0,
     "API": false,
-    "reconstruccion_vectorial": false
+    "reconstruccion_vectorial": false,
+    "alcance": "Registro de la ejecución anterior de trece celdas. Después añado la preparación por columnas y compruebo sintaxis de las trece celdas; no afirmo ejecución nueva de Colab o de su rama API."
   },
   "colab": "Trece celdas completadas; cargo MAPFRE público histórico verificado ante HTTP 403. La extracción remota de 812 fragmentos no es idéntica al corpus del test local de 811. Registro evidencia y método en docs/evidencias/cierre_2026_12_05/manifest.json.",
-  "identidad_codigo_casos_corpus_test": "Compruebo los ocho hashes del registro después de componer la memoria: todos coinciden. No modifico el sistema con las salidas del test.",
-  "pendiente": "Revisión personal de la autora, contraste exhaustivo de afirmaciones accesorias, correcciones de recuperación y generación diagnosticadas y una instalación completamente nueva con reconstrucción de dependencias vectoriales. No afirmo entrega al campus.",
+  "identidad_codigo_casos_corpus_test": "Conservo los ocho hashes del test reservado V1 en su registro histórico y la versión pública anterior en rag-v1-publica-2026-12-05. V2 modifica recuperación y generación de preguntas de distancia; no presento su código actual como idéntico al evaluado ni heredo 17/20. Mantengo intactos los dos JSONL base y registro aparte la lectura por columnas.",
+  "pendiente": "Revisión personal de autora, contraste exhaustivo de afirmaciones accesorias, nueva evaluación reservada de V2 y una instalación completamente nueva con reconstrucción de dependencias vectoriales. Conservo los fallos históricos T02, T08 y T11. No afirmo entrega al campus.",
   "preparacion_cloud": {
     "publicada": true,
     "restauracion_paquete_real_verificada": true,
     "interfaz_con_corpus_verificado": true,
     "mensaje_sin_secrets_comprobado": true,
-    "pendiente": "No provoco una caída real de OpenAI en Cloud para forzar Gemini; mantengo los límites funcionales detectados en el caso de asistencia.",
+    "pendiente": "No provoco una caída real de OpenAI en Cloud para forzar Gemini; mantengo los límites semánticos y de evaluación documentados en V2.",
     "url": "https://comparador-seguros-auto-araceli.streamlit.app",
-    "corpus_cifrado": "Fernet, cryptography 47.0.0, verificado por hashes",
+    "corpus_cifrado": "Fernet, cryptography 47.0.0, tres JSONL verificados por hashes (dos base V1 y lectura por columnas V2).",
     "acceso_sin_sesion": true,
     "respuesta_y_abstencion_remotas": true
   },
@@ -38,5 +39,16 @@
     "paginas_originales_renderizadas_y_revisadas": 13,
     "errores_conservados": "Dos abstenciones por recuperación, un error semántico de MAPFRE y respuestas incompletas; no atribuyo nuevas métricas finales a esta demostración.",
     "manifest": "evidencias/asistencia_km_2026_12_05/manifest.json"
+  },
+  "correccion_distancias_v2": {
+    "manifest": "evidencias/correccion_distancias_v2_2026_12_05/manifest.json",
+    "codigo_runtime": "f8fa500",
+    "paginas_reordenadas": 97,
+    "regresion_local_post_columnas": 2,
+    "comparacion_cloud_post_reinicio": 6,
+    "abstenciones_cloud": 0,
+    "incidencias_visibles_cloud": 0,
+    "capturas_nuevas": 7,
+    "limite": "Caso conocido de desarrollo y revisión asistida de umbrales centrales; no nueva métrica reservada o fidelidad universal."
   }
 }
