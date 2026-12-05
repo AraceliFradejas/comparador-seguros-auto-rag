@@ -2,13 +2,13 @@
   "autora": "Araceli Fradejas Muñoz",
   "fecha": "2026-12-05",
   "version_origen": "094f47a8d744c777030428b341b981845cb81707",
-  "paginas": 45,
+  "paginas": 46,
   "memoria_pdf": {
     "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf",
-    "sha256": "5b5d87a2226de669f203e35364786839f42712cb7d6ad4ee741a1b80b9ae6140"
+    "sha256": "86b9d017dc3979ac104bb7e8f025143e5fd85a232a73c6ab1b7e56d8a61adfe9"
   },
   "fuente_texto": "memoria_comparador_rag.md",
-  "comprobacion": "He actualizado el cierre técnico, las reservas V2 y V3 y sus límites. He renderizado45 páginas; inspecciono las modificadas y verifico identidad visual de las restantes con las páginas ya revisadas. Conservo tablas, fórmulas, capturas y numeración; la revisión personal de autora sigue pendiente.",
+  "comprobacion": "He actualizado el cierre técnico, las reservas V2 y V3 y sus límites. He renderizado46 páginas; inspecciono las modificadas y verifico identidad visual de las restantes con las páginas ya revisadas. Conservo tablas, fórmulas, capturas y numeración; la revisión personal de autora sigue pendiente.",
   "capturas_readme": [
     {
       "archivo": "docs/evidencias/correccion_distancias_v2_2026_12_05/01_mutua_v2.png",

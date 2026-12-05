@@ -873,3 +873,10 @@ En una copia aislada sin índices ni credenciales he regenerado los cuatro archi
 El cuaderno actualizado incorpora la consulta de prestación específica y la lectura de las dos reservas adicionales. He ejecutado sus quince celdas localmente con un kernel nuevo, sin consumir API ni reconstruir embeddings dentro del notebook. Esas dos ramas se han comprobado por separado en los registros de este cierre. Las capturas anteriores de Colab siguen documentando las trece celdas de la versión base; no las presento como una ejecución remota de la ampliación.
 
 Conservo los protocolos, respuestas y comentarios de revisión en los archivos de resultados de las reservas V2 y V3. El registro de reproducibilidad recoge versiones, hashes e índices, y el de ejecución del notebook identifica el cuaderno comprobado. Estos archivos respaldan la memoria; no son memorias alternativas.
+
+
+### Comprobación pública de la prestación corregida
+
+Tras publicar el código en main he repetido la pregunta de incapacidad del conductor en la URL pública. La respuesta conserva el destino más próximo y el posible conductor profesional; el desplegable identifica E1 en la página PDF20 de Mutua y su referencia documental. Es una nueva ejecución de una pregunta conocida, utilizada para comprobar el despliegue. No la añado a la reserva ni atribuyo a la captura un modelo o un consumo de tokens que la interfaz no muestra.
+
+![Respuesta pública de Mutua tras la corrección de prestación específica. La fuente visible corresponde a la página PDF20. Regresión de desarrollo, no pregunta nueva de reserva.](evidencias/cierre_v3_2026_12_05/streamlit_mutua_prestacion_especifica.png)

@@ -19,7 +19,7 @@ He construido un comparador que permite preguntar qué dicen los condicionados p
 
 ### Memoria completa y evidencias
 
-He reunido el análisis en la memoria de 45 páginas en [PDF para lectura](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) y conservo su [fuente de texto](docs/memoria_comparador_rag.md). Registro la identidad del PDF en [mi comprobación de publicación](docs/publicacion_memoria.json).
+He reunido el análisis en la memoria de 46 páginas en [PDF para lectura](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) y conservo su [fuente de texto](docs/memoria_comparador_rag.md). Registro la identidad del PDF en [mi comprobación de publicación](docs/publicacion_memoria.json).
 
 La [demostración pública en Streamlit](https://comparador-seguros-auto-araceli.streamlit.app) permite consultar los productos. Conservo capturas reales de la comparación posterior a la corrección. Documento [los seis productos, el antes y el después y los límites](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública), con los originales públicos de contraste. Esta regresión conocida no sustituye una nueva evaluación reservada ni certifica exactitud contractual universal.
 

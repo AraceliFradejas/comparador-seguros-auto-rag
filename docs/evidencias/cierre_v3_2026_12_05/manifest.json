@@ -1,0 +1,12 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-05",
+  "url": "https://comparador-seguros-auto-araceli.streamlit.app",
+  "tipo": "Regresión pública de desarrollo, no reserva nueva",
+  "pregunta": "En Mutua Todo Riesgo, si el conductor no puede continuar el viaje, ¿el traslado al destino depende de que esté más próximo que el domicilio y puede enviarse un conductor profesional?",
+  "respuesta_observada": "Domicilio declarado o destino más próximo, medios oportunos incluido conductor profesional por incapacidad del conductor.",
+  "fuente_observada": "E1, página PDF20, referencia2605TRI / MG4_007_2605",
+  "comprobacion": "Consulta nueva en Safari después del push a main; respuesta y desplegable de fuente visibles. No deduzco de la captura modelo, tokens o commit desplegado.",
+  "archivo": "streamlit_mutua_prestacion_especifica.png",
+  "sha256": "113db0a73d941fd73cc0613c3d2910c35f8999500c03eb3e93d370a2fa9a2879"
+}

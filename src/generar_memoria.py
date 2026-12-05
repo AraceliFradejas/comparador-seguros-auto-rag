@@ -200,7 +200,7 @@ def build(output):
             if line.startswith(("## Anexo B.", "## Anexo D.", "## Anexo E.", "## 13.", "## 15.", "## 16.")): heading.paragraph_format.page_break_before=True
         elif line.startswith('### '):
             heading=doc.add_heading(line[4:],level=2)
-            if line == "### Control del corpus extraído": heading.paragraph_format.page_break_before=True
+            if line in ["### Control del corpus extraído", "### Comprobación pública de la prestación corregida"]: heading.paragraph_format.page_break_before=True
         elif line.startswith('<!-- detalle-colab:'):
             colab_detail(doc,line.split(':')[1].split()[0])
         elif line=='<!-- pagebreak -->':
