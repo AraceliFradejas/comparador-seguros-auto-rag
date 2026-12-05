@@ -27,7 +27,9 @@ def run(cases_path, output):
     cases=json.loads(cases_path.read_text())
     config=settings()
     paths=[cases_path,ROOT/'data/processed/paginas.jsonl',ROOT/'data/processed/fragmentos.jsonl']
-    paths += [ROOT/'src'/name for name in ['evaluar_interfaz.py','consulta_companias.py','generacion.py','recuperacion.py','recuperacion_mejorada.py']]
+    paths += [ROOT/'src'/name for name in ['evaluar_interfaz.py','consulta_companias.py','generacion.py','recuperacion.py','recuperacion_mejorada.py','recuperacion_distancias.py','validacion_citas.py','preparar_lectura_columnas.py']]
+    overlay=ROOT/'data/processed/lectura_columnas_v2.jsonl'
+    if overlay.exists():paths.append(overlay)
     fingerprint={str(p.relative_to(ROOT)):sha(p) for p in paths}
     # Registro únicamente opciones públicas; nunca claves ni el contenido de .env.
     public_config={k:config.get(k) for k in ['OPENAI_MODEL','GEMINI_MODEL','LLM_PRIMARY','LLM_FALLBACK','OPENAI_REASONING_EFFORT','OPENAI_MAX_OUTPUT_TOKENS']}
