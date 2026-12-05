@@ -45,6 +45,20 @@ def prepare(url, sha256, root=ROOT):
         payload = response.read(LIMIT + 1)
     restore(payload, sha256, root)
 
+def prepare_encrypted(key, root=ROOT):
+    """Descifro mi paquete de transporte; mantengo la clave fuera del repositorio."""
+    from cryptography.fernet import Fernet
+    hashes = expected(root)
+    if all((root / "data/processed" / n).exists() and hashlib.sha256((root / "data/processed" / n).read_bytes()).hexdigest() == h for n,h in hashes.items()):
+        return
+    manifest = json.loads((root / "deployment/corpus_manifest.json").read_text())
+    encrypted = (root / "deployment/corpus_v1.fernet").read_bytes()
+    if len(encrypted) > LIMIT or hashlib.sha256(encrypted).hexdigest() != manifest["encrypted_sha256"]:
+        raise ValueError("El transporte cifrado no coincide con su registro.")
+    payload = Fernet(key.encode()).decrypt(encrypted)
+    restore(payload, manifest["zip_sha256"], root)
+
+
 def pack(root=ROOT):
     target = root / "results/corpus_despliegue_v1.zip"
     target.parent.mkdir(parents=True, exist_ok=True)

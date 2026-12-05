@@ -8,13 +8,15 @@ Conservo `streamlit_app.py` como interfaz evaluada. Mi envoltorio `cloud_app.py`
 
 Genero el paquete con `python src/corpus_despliegue.py`: incluyo únicamente mis dos JSONL evaluados y compruebo sus hashes contra `docs/preparacion_corpus_v1.json`. El ZIP queda en `results/`, fuera de GitHub. No contiene PDF, claves ni respuestas del test. Contiene texto contractual extraído: que su origen sea público no convierte su redistribución en libre.
 
-Antes de publicar necesito alojar ese ZIP en almacenamiento que controle, con descarga HTTPS directa accesible para el servidor. Mantengo la URL o firma en Secrets, nunca en el repositorio. Debo renovar una URL firmada si caduca; una página de vista previa de Drive no equivale a una descarga directa. Mantengo el almacenamiento privado y reviso los derechos de uso del contenido. No subo automáticamente los textos completos al repositorio público.
+Para este despliegue evito depender de un segundo almacenamiento: transporto el ZIP cifrado con Fernet en `deployment/corpus_v1.fernet`. Conservo la clave únicamente en `results/corpus_transport.key` y en Secrets, nunca en Git. Antes de extraer compruebo la integridad del cifrado, el hash del ZIP y los hashes de ambos JSONL. Este mecanismo protege el texto completo en tránsito por el repositorio; no sustituye la revisión de derechos ni la responsabilidad por los fragmentos que la aplicación muestra.
+
+Puedo reconstruir el transporte con `python src/cifrar_corpus.py` después de preparar el corpus evaluado. La herramienta guarda su clave local sin imprimirla. Si pierdo o divulgo la clave, preparo una nueva versión y actualizo Secrets. Mantengo también la alternativa de URL HTTPS y SHA-256 para un almacenamiento controlado, pero no la necesito en esta configuración.
 
 ## Cómo publico desde mi cuenta
 
 1. Accedo a Streamlit Community Cloud y conecto mi GitHub.
 2. Elijo Create app, mi repositorio, `main` y `cloud_app.py`.
-3. En Advanced settings selecciono Python 3.12 y copio como TOML los campos de `.streamlit/secrets.toml.example`, sustituyendo allí las claves, URL y SHA-256 reales. No copio mis secretos en GitHub ni en capturas.
+3. En Advanced settings selecciono Python 3.12 y copio como TOML los campos de `.streamlit/secrets.toml.example`, sustituyendo allí las claves de API y RAG_CORPUS_KEY reales. No copio mis secretos en GitHub ni en capturas.
 4. Solicito un subdominio disponible, por ejemplo `comparador-seguros-auto-araceli.streamlit.app`. Ese nombre es una propuesta, no una URL ya publicada.
 5. Pulso Deploy. Compruebo una pregunta con fuente, una abstención y el comportamiento sin configuración. Verifico que las fuentes se abren y que los registros no exponen secretos.
 6. Anoto URL, fecha, commit y captura de la ejecución remota en mi memoria. Hasta entonces mis capturas actuales prueban la ejecución local.
@@ -23,7 +25,7 @@ Las claves del servidor pagan las consultas realizadas por los visitantes. Antes
 
 ## Cómo preservo mi corpus
 
-Verifico SHA-256 del ZIP y de ambos archivos; rechazo nombres inesperados o duplicados y paquetes grandes. Valido todo antes de reemplazar archivos. Si falla la preparación, detengo la interfaz y muestro un mensaje sin URL privada ni detalle de credenciales. Este transporte evita depender de que MAPFRE permita una descarga nueva, pero no elimina los requisitos de acceso al almacenamiento.
+Verifico SHA-256 del ZIP y de ambos archivos; rechazo nombres inesperados o duplicados y paquetes grandes. Valido todo antes de reemplazar archivos. Descifro con cryptography 47.0.0 y verifico la autenticidad con Fernet antes de abrir el ZIP. Si falla la preparación, detengo la interfaz y muestro un mensaje sin URL privada ni detalle de credenciales. Este transporte evita depender de que MAPFRE permita una descarga nueva, y evita incorporar texto completo en claro al repositorio.
 
 ## En qué documentación oficial me apoyo
 
@@ -34,3 +36,5 @@ Verifico SHA-256 del ZIP y de ambos archivos; rechazo nombres inesperados o dupl
 [Streamlit: secretos en Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management)
 
 Consulto estas referencias el 5 de diciembre de 2026. Distingo mi preparación local de la publicación y prueba remota pendientes.
+
+[Cryptography: Fernet, cifrado autenticado y gestión de su clave](https://cryptography.io/en/latest/fernet/)

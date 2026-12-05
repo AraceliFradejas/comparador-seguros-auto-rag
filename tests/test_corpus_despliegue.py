@@ -54,3 +54,43 @@ class CorpusDeploymentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             restore(payload, hashlib.sha256(payload).hexdigest(), self.root)
         self.assertFalse((self.root / 'data').exists())
+
+class EncryptedCorpusTests(unittest.TestCase):
+    setUp = CorpusDeploymentTests.setUp
+    archive = CorpusDeploymentTests.archive
+
+    def encrypted_fixture(self):
+        from cryptography.fernet import Fernet
+        key = Fernet.generate_key()
+        payload = self.archive()
+        encrypted = Fernet(key).encrypt(payload)
+        folder = self.root / 'deployment'
+        folder.mkdir()
+        (folder / 'corpus_v1.fernet').write_bytes(encrypted)
+        (folder / 'corpus_manifest.json').write_text(json.dumps({
+            'zip_sha256': hashlib.sha256(payload).hexdigest(),
+            'encrypted_sha256': hashlib.sha256(encrypted).hexdigest()}))
+        return key
+
+    def test_decrypt_and_verify(self):
+        from corpus_despliegue import prepare_encrypted
+        key = self.encrypted_fixture()
+        prepare_encrypted(key.decode(), self.root)
+        self.assertEqual((self.root / 'data/processed/paginas.jsonl').read_bytes(), b'pages')
+
+    def test_wrong_key(self):
+        from cryptography.fernet import Fernet, InvalidToken
+        from corpus_despliegue import prepare_encrypted
+        self.encrypted_fixture()
+        with self.assertRaises(InvalidToken):
+            prepare_encrypted(Fernet.generate_key().decode(), self.root)
+        self.assertFalse((self.root / 'data').exists())
+
+    def test_tampered_transport(self):
+        from corpus_despliegue import prepare_encrypted
+        key = self.encrypted_fixture()
+        p = self.root / 'deployment/corpus_v1.fernet'
+        p.write_bytes(p.read_bytes() + b'x')
+        with self.assertRaises(ValueError):
+            prepare_encrypted(key.decode(), self.root)
+        self.assertFalse((self.root / 'data').exists())

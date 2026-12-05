@@ -1,1 +1,3 @@
 -r requirements-demo.txt
+# Protejo el transporte del corpus; no modifico la recuperación ni la generación.
+cryptography==47.0.0
