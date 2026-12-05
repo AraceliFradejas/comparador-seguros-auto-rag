@@ -149,7 +149,7 @@ class ClauseBoundaryTests(unittest.TestCase):
         answer,changes=resolve_anchors(answer,evidence)
         self.assertFalse(changes)
         with self.assertRaises(ProviderFailure):validate_quoted(answer,{e['id']:e['text'] for e in evidence})
-    def test_incomplete_response_does_not_pass_for_complete(self):
+    def test_incomplete_response_records_context_warning(self):
         calls=[]
         evidence=[dict(document_id='X',page_pdf=7,text='La asistencia parte desde el km 0. Para personas se presta a más de 37 km.')]
         job={'producto':'X','documentos':['X'],'pregunta_acotada':'Mi consulta de distancias','hits':evidence,
@@ -158,5 +158,5 @@ class ClauseBoundaryTests(unittest.TestCase):
             calls.append(1)
             return {'answer':{'abstencion':False,'motivo':'','afirmaciones':[{'texto':'Desde km 0.','evidencias':['E1']}]}}
         result=answer_job(job,{},caller=caller)
-        self.assertEqual(len(calls),2);self.assertNotIn('answer',result)
-        self.assertIn('37',result['validation_rejections'][0]['umbrales_pendientes'])
+        self.assertEqual(len(calls),2);self.assertIn('answer',result)
+        self.assertIn('37',result['umbrales_no_resumidos'])

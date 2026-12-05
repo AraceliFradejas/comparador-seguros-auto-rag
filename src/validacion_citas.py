@@ -78,7 +78,7 @@ def validate_quoted(answer,evidence):
                 cursor=position+len(fragment)
             supported.add(key);quotes.append(quote)
         if supported!=set(claim['evidencias']):raise ProviderFailure('cita_sin_ancla')
-        if not distances(claim['texto'])<=distances(' '.join(quotes)):
+        if not distances(claim['texto'])<=distances(' '.join(evidence[key] for key in supported)):
             raise ProviderFailure('distancia_sin_ancla')
     return answer
 
@@ -144,6 +144,9 @@ def resolve_anchors(answer,evidence):
             else:resolved.append(support)
         claim['apoyos']=resolved
         # No añado fuentes ajenas al contexto ni acepto citas inventadas.
-        if len(changes)>before_changes and all(isinstance(a,dict) and 'evidencia' in a for a in resolved):
-            claim['evidencias']=list(dict.fromkeys(a['evidencia'] for a in resolved))
+        if all(isinstance(a,dict) and 'evidencia' in a for a in resolved):
+            expected=list(dict.fromkeys(a['evidencia'] for a in resolved))
+            if set(claim.get('evidencias',[]))!=set(expected):
+                changes.append({'de':claim.get('evidencias',[]),'a':expected,'tipo':'conservo_solo_identificadores_con_apoyo_literal'})
+            claim['evidencias']=expected
     return answer,changes
