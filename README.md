@@ -28,7 +28,9 @@ Mantengo mi consulta sencilla y añado una comparación por tema. La tabla disti
 
 ![Mi mapa de calor de la misma comparación](docs/evidencias/v4_2026_12_06/03_mapa_calor_hotel.png)
 
-Las capturas proceden de Safari local y muestran una ejecución real guardada de hotel, cargada sin repetir API. El [clip de evidencias](docs/evidencias/v4_2026_12_06/recorrido_comparativa_registrada.mp4) es un montaje de capturas, no una ejecución continua. Registro la procedencia en [el manifiesto](docs/evidencias/v4_2026_12_06/manifest.json).
+Las capturas iniciales proceden de Safari local y muestran una ejecución real guardada de hotel, cargada sin repetir API. Después del push he comprobado la misma vista registrada en la URL pública, sin nuevas llamadas API.
+
+![Mi comparativa V4 comprobada en Streamlit Cloud](docs/evidencias/v4_2026_12_06/08_semaforo_publico_registrado.png) El [clip de evidencias](docs/evidencias/v4_2026_12_06/recorrido_comparativa_registrada.mp4) es un montaje de capturas, no una ejecución continua. Registro la procedencia en [el manifiesto](docs/evidencias/v4_2026_12_06/manifest.json).
 
 He preparado cuatro recorridos sin claves para leer resultados y entender el cálculo:
 

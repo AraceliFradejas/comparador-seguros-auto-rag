@@ -11,6 +11,11 @@ from generacion import ProviderFailure,generate
 from consulta_companias import answer_job
 
 class DistanceRetrievalTests(unittest.TestCase):
+    def setUp(self):
+        # Estas pruebas utilizan un corpus sintético: no dependen del overlay real del equipo.
+        overlay=patch('recuperacion_distancias.column_overrides',return_value={})
+        overlay.start()
+        self.addCleanup(overlay.stop)
     def fixture(self):
         data=[('producto_sintetico',40,'Asistencia en viaje al vehículo desde el kilómetro cero.'),
               ('producto_sintetico',41,'Asistencia a las personas desde 25 km del domicilio del'),

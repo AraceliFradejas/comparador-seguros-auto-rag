@@ -30,8 +30,25 @@
       "sha256": "0c24e9a090a97e94706694663910d8f2351be2fb48aa9704abe02aa59d94e3a2"
     },
     {
+      "file": "07_streamlit_publico_v4.png",
+      "sha256": "540e6af5195dfcebd9c51760eb2963e477581ca706b3d79f02adccafbb3fc6b5"
+    },
+    {
+      "file": "08_semaforo_publico_registrado.png",
+      "sha256": "09bccaf195e0667991c7d869dafc8c28c9e3619b932a469a2f9e66c516ad8b6c"
+    },
+    {
       "file": "recorrido_comparativa_registrada.mp4",
       "sha256": "b5dae2578279d64841d2a40dd523322d326490404b40c598f71ad5247af7c63f"
     }
-  ]
+  ],
+  "public_deployment": {
+    "url": "https://comparador-seguros-auto-araceli.streamlit.app",
+    "date": "2026-12-06",
+    "observed": "He comprobado carga de V4, logos y comparativa registrada en Safari. No hago nuevas llamadas a modelos en esta comprobación pública.",
+    "files": [
+      "07_streamlit_publico_v4.png",
+      "08_semaforo_publico_registrado.png"
+    ]
+  }
 }

@@ -45,5 +45,11 @@
     "duration_seconds": 10.61,
     "api_calls": 0
   },
-  "scope_current": "Publico consulta y comparativa visual. Retiro la recomendación de la interfaz; conservo su código probado como experimento no desplegado."
+  "scope_current": "Publico consulta y comparativa visual. Retiro la recomendación de la interfaz; conservo su código probado como experimento no desplegado.",
+  "ci_clean_checkout": {
+    "passed": 301,
+    "skipped": 8,
+    "api_calls": 0,
+    "note": "No incluyo corpus en claro ni claves en CI. Aíslo column_overrides en tres pruebas sintéticas; mantengo la comprobación real del adaptador local."
+  }
 }

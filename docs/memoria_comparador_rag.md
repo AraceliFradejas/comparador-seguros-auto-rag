@@ -974,7 +974,7 @@ Los cuadernos leen la comparación registrada y los informes versionados. Puedo 
 
 ### G.8. Despliegue, evidencias y límites de entrega
 
-He mantenido cloud_app.py como entrada de Streamlit Cloud y actualizado su destino a la interfaz V4. requirements.txt incluye las dependencias de visualización y validación. Las claves permanecen en Secrets; el corpus se prepara y verifica por hash antes de abrir la aplicación. streamlit_app.py conserva la consulta histórica como entrada independiente.
+He mantenido cloud_app.py como entrada de Streamlit Cloud y actualizado su destino a la interfaz V4. requirements.txt incluye las dependencias de visualización y validación. Las claves permanecen en Secrets; el corpus se prepara y verifica por hash antes de abrir la aplicación. streamlit_app.py conserva la consulta histórica como entrada independiente. Tras el push he comprobado en Safari que la URL pública carga V4, sus logos y la comparativa registrada, sin nuevas llamadas API. Conservo esas capturas públicas por separado de las locales.
 
 Las capturas de esta ampliación proceden de Safari local. La tabla muestra una ejecución real guardada y recargada sin API; no la presento como una consulta nueva en el momento de la captura. El clip de evidencias es un montaje de esas capturas, sin voz, no una grabación continua ni una prueba de latencia. Registro procedencia y hashes en el manifiesto de evidencias.
 
