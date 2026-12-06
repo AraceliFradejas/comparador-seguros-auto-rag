@@ -1,0 +1,1272 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "schema_version": "4.0.0",
+  "nota": "30 consultas de desarrollo (6 grupos) y 60 reservadas para el extractor V4 (12 grupos). Las paráfrasis NO son observaciones independientes. Varias cláusulas ya eran conocidas en V1–V3: esta separación no es una reserva externa de documentos ni productos nuevos. Las preguntas nombran supuestos, lo que facilita recuperar; evalúo esta tarea acotada, no todas las consultas generales.",
+  "cases": [
+    {
+      "id": "dev_recarga_1",
+      "group": "dev_recarga",
+      "split": "development",
+      "product_id": "allianz_auto",
+      "criterion_id": "recarga",
+      "question": "En Allianz Auto, ¿qué indica la documentación sobre recarga in situ de un eléctrico inmovilizado, con seguridad y medios disponibles?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        10
+      ],
+      "gold_document": "allianz_auto",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_recarga_2",
+      "group": "dev_recarga",
+      "split": "development",
+      "product_id": "allianz_auto",
+      "criterion_id": "recarga",
+      "question": "Para Allianz Auto, quiero comprobar documentalmente recarga in situ de un eléctrico inmovilizado, con seguridad y medios disponibles. ¿Qué requisitos o límites figuran?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        10
+      ],
+      "gold_document": "allianz_auto",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_recarga_3",
+      "group": "dev_recarga",
+      "split": "development",
+      "product_id": "allianz_auto",
+      "criterion_id": "recarga",
+      "question": "Consulta de seguros de Autos sobre Allianz Auto: explica recarga in situ de un eléctrico inmovilizado, con seguridad y medios disponibles conservando condiciones y fuentes.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        10
+      ],
+      "gold_document": "allianz_auto",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_recarga_4",
+      "group": "dev_recarga",
+      "split": "development",
+      "product_id": "allianz_auto",
+      "criterion_id": "recarga",
+      "question": "Según el condicionado de Allianz Auto, ¿qué puedo acreditar sobre recarga in situ de un eléctrico inmovilizado, con seguridad y medios disponibles?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        10
+      ],
+      "gold_document": "allianz_auto",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_recarga_5",
+      "group": "dev_recarga",
+      "split": "development",
+      "product_id": "allianz_auto",
+      "criterion_id": "recarga",
+      "question": "Revisa en la documentación de Allianz Auto el alcance de recarga in situ de un eléctrico inmovilizado, con seguridad y medios disponibles, sin confirmar una contratación personal.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        10
+      ],
+      "gold_document": "allianz_auto",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_hotel_1",
+      "group": "dev_hotel",
+      "split": "development",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "hotel",
+      "question": "En Mi Coche Direct, ¿qué indica la documentación sobre hotel en asistencia Completa por accidente o avería a más de 100 km del domicilio?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        30,
+        32
+      ],
+      "gold_document": "axa_direct_mi_coche",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_hotel_2",
+      "group": "dev_hotel",
+      "split": "development",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "hotel",
+      "question": "Para Mi Coche Direct, quiero comprobar documentalmente hotel en asistencia Completa por accidente o avería a más de 100 km del domicilio. ¿Qué requisitos o límites figuran?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        30,
+        32
+      ],
+      "gold_document": "axa_direct_mi_coche",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_hotel_3",
+      "group": "dev_hotel",
+      "split": "development",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "hotel",
+      "question": "Consulta de seguros de Autos sobre Mi Coche Direct: explica hotel en asistencia Completa por accidente o avería a más de 100 km del domicilio conservando condiciones y fuentes.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        30,
+        32
+      ],
+      "gold_document": "axa_direct_mi_coche",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_hotel_4",
+      "group": "dev_hotel",
+      "split": "development",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "hotel",
+      "question": "Según el condicionado de Mi Coche Direct, ¿qué puedo acreditar sobre hotel en asistencia Completa por accidente o avería a más de 100 km del domicilio?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        30,
+        32
+      ],
+      "gold_document": "axa_direct_mi_coche",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_hotel_5",
+      "group": "dev_hotel",
+      "split": "development",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "hotel",
+      "question": "Revisa en la documentación de Mi Coche Direct el alcance de hotel en asistencia Completa por accidente o avería a más de 100 km del domicilio, sin confirmar una contratación personal.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        30,
+        32
+      ],
+      "gold_document": "axa_direct_mi_coche",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_mutua_1",
+      "group": "dev_mutua",
+      "split": "development",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "asistencia_personas",
+      "question": "En Mutua Todo Riesgo, ¿qué indica la documentación sobre servicios a ocupantes por incidencia del vehículo a más de 25 km, 10 en islas?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        18
+      ],
+      "gold_document": "mutua_todo_riesgo",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_mutua_2",
+      "group": "dev_mutua",
+      "split": "development",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "asistencia_personas",
+      "question": "Para Mutua Todo Riesgo, quiero comprobar documentalmente servicios a ocupantes por incidencia del vehículo a más de 25 km, 10 en islas. ¿Qué requisitos o límites figuran?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        18
+      ],
+      "gold_document": "mutua_todo_riesgo",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_mutua_3",
+      "group": "dev_mutua",
+      "split": "development",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "asistencia_personas",
+      "question": "Consulta de seguros de Autos sobre Mutua Todo Riesgo: explica servicios a ocupantes por incidencia del vehículo a más de 25 km, 10 en islas conservando condiciones y fuentes.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        18
+      ],
+      "gold_document": "mutua_todo_riesgo",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_mutua_4",
+      "group": "dev_mutua",
+      "split": "development",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "asistencia_personas",
+      "question": "Según el condicionado de Mutua Todo Riesgo, ¿qué puedo acreditar sobre servicios a ocupantes por incidencia del vehículo a más de 25 km, 10 en islas?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        18
+      ],
+      "gold_document": "mutua_todo_riesgo",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_mutua_5",
+      "group": "dev_mutua",
+      "split": "development",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "asistencia_personas",
+      "question": "Revisa en la documentación de Mutua Todo Riesgo el alcance de servicios a ocupantes por incidencia del vehículo a más de 25 km, 10 en islas, sin confirmar una contratación personal.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        18
+      ],
+      "gold_document": "mutua_todo_riesgo",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_paralelo_1",
+      "group": "dev_paralelo",
+      "split": "development",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "pago_paralelo",
+      "question": "En Línea Directa generales y complementarias, ¿qué indica la documentación sobre pago del paralelo en la cobertura de neumáticos?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        21
+      ],
+      "gold_document": "linea_directa_complementarias",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_paralelo_2",
+      "group": "dev_paralelo",
+      "split": "development",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "pago_paralelo",
+      "question": "Para Línea Directa generales y complementarias, quiero comprobar documentalmente pago del paralelo en la cobertura de neumáticos. ¿Qué requisitos o límites figuran?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        21
+      ],
+      "gold_document": "linea_directa_complementarias",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_paralelo_3",
+      "group": "dev_paralelo",
+      "split": "development",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "pago_paralelo",
+      "question": "Consulta de seguros de Autos sobre Línea Directa generales y complementarias: explica pago del paralelo en la cobertura de neumáticos conservando condiciones y fuentes.",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        21
+      ],
+      "gold_document": "linea_directa_complementarias",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_paralelo_4",
+      "group": "dev_paralelo",
+      "split": "development",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "pago_paralelo",
+      "question": "Según el condicionado de Línea Directa generales y complementarias, ¿qué puedo acreditar sobre pago del paralelo en la cobertura de neumáticos?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        21
+      ],
+      "gold_document": "linea_directa_complementarias",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_paralelo_5",
+      "group": "dev_paralelo",
+      "split": "development",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "pago_paralelo",
+      "question": "Revisa en la documentación de Línea Directa generales y complementarias el alcance de pago del paralelo en la cobertura de neumáticos, sin confirmar una contratación personal.",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        21
+      ],
+      "gold_document": "linea_directa_complementarias",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_piezas_1",
+      "group": "dev_piezas",
+      "split": "development",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "pago_piezas",
+      "question": "En Génesis Auto, ¿qué indica la documentación sobre pago del coste de piezas de recambio enviadas al lugar de reparación?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        24
+      ],
+      "gold_document": "generali_genesis_auto_enero2026",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_piezas_2",
+      "group": "dev_piezas",
+      "split": "development",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "pago_piezas",
+      "question": "Para Génesis Auto, quiero comprobar documentalmente pago del coste de piezas de recambio enviadas al lugar de reparación. ¿Qué requisitos o límites figuran?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        24
+      ],
+      "gold_document": "generali_genesis_auto_enero2026",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_piezas_3",
+      "group": "dev_piezas",
+      "split": "development",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "pago_piezas",
+      "question": "Consulta de seguros de Autos sobre Génesis Auto: explica pago del coste de piezas de recambio enviadas al lugar de reparación conservando condiciones y fuentes.",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        24
+      ],
+      "gold_document": "generali_genesis_auto_enero2026",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_piezas_4",
+      "group": "dev_piezas",
+      "split": "development",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "pago_piezas",
+      "question": "Según el condicionado de Génesis Auto, ¿qué puedo acreditar sobre pago del coste de piezas de recambio enviadas al lugar de reparación?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        24
+      ],
+      "gold_document": "generali_genesis_auto_enero2026",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_piezas_5",
+      "group": "dev_piezas",
+      "split": "development",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "pago_piezas",
+      "question": "Revisa en la documentación de Génesis Auto el alcance de pago del coste de piezas de recambio enviadas al lugar de reparación, sin confirmar una contratación personal.",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        24
+      ],
+      "gold_document": "generali_genesis_auto_enero2026",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_medioambiente_1",
+      "group": "dev_medioambiente",
+      "split": "development",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "rc_ambiental",
+      "question": "En MAPFRE ME000Q, ¿qué indica la documentación sobre responsabilidad medioambiental exigida por una administración pública en RC suplementaria?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        29
+      ],
+      "gold_document": "mapfre_corporativo_0900ab44c391e066",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_medioambiente_2",
+      "group": "dev_medioambiente",
+      "split": "development",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "rc_ambiental",
+      "question": "Para MAPFRE ME000Q, quiero comprobar documentalmente responsabilidad medioambiental exigida por una administración pública en RC suplementaria. ¿Qué requisitos o límites figuran?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        29
+      ],
+      "gold_document": "mapfre_corporativo_0900ab44c391e066",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_medioambiente_3",
+      "group": "dev_medioambiente",
+      "split": "development",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "rc_ambiental",
+      "question": "Consulta de seguros de Autos sobre MAPFRE ME000Q: explica responsabilidad medioambiental exigida por una administración pública en RC suplementaria conservando condiciones y fuentes.",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        29
+      ],
+      "gold_document": "mapfre_corporativo_0900ab44c391e066",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_medioambiente_4",
+      "group": "dev_medioambiente",
+      "split": "development",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "rc_ambiental",
+      "question": "Según el condicionado de MAPFRE ME000Q, ¿qué puedo acreditar sobre responsabilidad medioambiental exigida por una administración pública en RC suplementaria?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        29
+      ],
+      "gold_document": "mapfre_corporativo_0900ab44c391e066",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "dev_medioambiente_5",
+      "group": "dev_medioambiente",
+      "split": "development",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "rc_ambiental",
+      "question": "Revisa en la documentación de MAPFRE ME000Q el alcance de responsabilidad medioambiental exigida por una administración pública en RC suplementaria, sin confirmar una contratación personal.",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        29
+      ],
+      "gold_document": "mapfre_corporativo_0900ab44c391e066",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_sustitucion_1",
+      "group": "test_sustitucion",
+      "split": "reserved",
+      "product_id": "allianz_auto",
+      "criterion_id": "sustitucion",
+      "question": "En Allianz Auto, ¿qué indica la documentación sobre vehículo de sustitución por robo total y carácter opcional o ampliable?",
+      "gold_status": "OPTIONAL",
+      "gold_pages": [
+        16
+      ],
+      "gold_document": "allianz_auto",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_sustitucion_2",
+      "group": "test_sustitucion",
+      "split": "reserved",
+      "product_id": "allianz_auto",
+      "criterion_id": "sustitucion",
+      "question": "Para Allianz Auto, quiero comprobar documentalmente vehículo de sustitución por robo total y carácter opcional o ampliable. ¿Qué requisitos o límites figuran?",
+      "gold_status": "OPTIONAL",
+      "gold_pages": [
+        16
+      ],
+      "gold_document": "allianz_auto",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_sustitucion_3",
+      "group": "test_sustitucion",
+      "split": "reserved",
+      "product_id": "allianz_auto",
+      "criterion_id": "sustitucion",
+      "question": "Consulta de seguros de Autos sobre Allianz Auto: explica vehículo de sustitución por robo total y carácter opcional o ampliable conservando condiciones y fuentes.",
+      "gold_status": "OPTIONAL",
+      "gold_pages": [
+        16
+      ],
+      "gold_document": "allianz_auto",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_sustitucion_4",
+      "group": "test_sustitucion",
+      "split": "reserved",
+      "product_id": "allianz_auto",
+      "criterion_id": "sustitucion",
+      "question": "Según el condicionado de Allianz Auto, ¿qué puedo acreditar sobre vehículo de sustitución por robo total y carácter opcional o ampliable?",
+      "gold_status": "OPTIONAL",
+      "gold_pages": [
+        16
+      ],
+      "gold_document": "allianz_auto",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_sustitucion_5",
+      "group": "test_sustitucion",
+      "split": "reserved",
+      "product_id": "allianz_auto",
+      "criterion_id": "sustitucion",
+      "question": "Revisa en la documentación de Allianz Auto el alcance de vehículo de sustitución por robo total y carácter opcional o ampliable, sin confirmar una contratación personal.",
+      "gold_status": "OPTIONAL",
+      "gold_pages": [
+        16
+      ],
+      "gold_document": "allianz_auto",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_itv_1",
+      "group": "test_itv",
+      "split": "reserved",
+      "product_id": "allianz_auto",
+      "criterion_id": "pago_itv",
+      "question": "En Allianz Auto, ¿qué indica la documentación sobre pago de las tasas de ITV por el asegurador dentro del servicio ITV?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        18
+      ],
+      "gold_document": "allianz_auto",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_itv_2",
+      "group": "test_itv",
+      "split": "reserved",
+      "product_id": "allianz_auto",
+      "criterion_id": "pago_itv",
+      "question": "Para Allianz Auto, quiero comprobar documentalmente pago de las tasas de ITV por el asegurador dentro del servicio ITV. ¿Qué requisitos o límites figuran?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        18
+      ],
+      "gold_document": "allianz_auto",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_itv_3",
+      "group": "test_itv",
+      "split": "reserved",
+      "product_id": "allianz_auto",
+      "criterion_id": "pago_itv",
+      "question": "Consulta de seguros de Autos sobre Allianz Auto: explica pago de las tasas de ITV por el asegurador dentro del servicio ITV conservando condiciones y fuentes.",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        18
+      ],
+      "gold_document": "allianz_auto",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_itv_4",
+      "group": "test_itv",
+      "split": "reserved",
+      "product_id": "allianz_auto",
+      "criterion_id": "pago_itv",
+      "question": "Según el condicionado de Allianz Auto, ¿qué puedo acreditar sobre pago de las tasas de ITV por el asegurador dentro del servicio ITV?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        18
+      ],
+      "gold_document": "allianz_auto",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_itv_5",
+      "group": "test_itv",
+      "split": "reserved",
+      "product_id": "allianz_auto",
+      "criterion_id": "pago_itv",
+      "question": "Revisa en la documentación de Allianz Auto el alcance de pago de las tasas de ITV por el asegurador dentro del servicio ITV, sin confirmar una contratación personal.",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        18
+      ],
+      "gold_document": "allianz_auto",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_conductor_1",
+      "group": "test_conductor",
+      "split": "reserved",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "conductor_profesional",
+      "question": "En Mutua Todo Riesgo, ¿qué indica la documentación sobre envío de conductor profesional y destino más próximo por incapacidad del conductor?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        20
+      ],
+      "gold_document": "mutua_todo_riesgo",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_conductor_2",
+      "group": "test_conductor",
+      "split": "reserved",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "conductor_profesional",
+      "question": "Para Mutua Todo Riesgo, quiero comprobar documentalmente envío de conductor profesional y destino más próximo por incapacidad del conductor. ¿Qué requisitos o límites figuran?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        20
+      ],
+      "gold_document": "mutua_todo_riesgo",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_conductor_3",
+      "group": "test_conductor",
+      "split": "reserved",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "conductor_profesional",
+      "question": "Consulta de seguros de Autos sobre Mutua Todo Riesgo: explica envío de conductor profesional y destino más próximo por incapacidad del conductor conservando condiciones y fuentes.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        20
+      ],
+      "gold_document": "mutua_todo_riesgo",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_conductor_4",
+      "group": "test_conductor",
+      "split": "reserved",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "conductor_profesional",
+      "question": "Según el condicionado de Mutua Todo Riesgo, ¿qué puedo acreditar sobre envío de conductor profesional y destino más próximo por incapacidad del conductor?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        20
+      ],
+      "gold_document": "mutua_todo_riesgo",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_conductor_5",
+      "group": "test_conductor",
+      "split": "reserved",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "conductor_profesional",
+      "question": "Revisa en la documentación de Mutua Todo Riesgo el alcance de envío de conductor profesional y destino más próximo por incapacidad del conductor, sin confirmar una contratación personal.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        20
+      ],
+      "gold_document": "mutua_todo_riesgo",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_viaje_1",
+      "group": "test_viaje",
+      "split": "reserved",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "viaje_largo",
+      "question": "En Mutua Todo Riesgo, ¿qué indica la documentación sobre asistencia para incidentes ocurridos en el extranjero durante viajes superiores a 30 días naturales?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        22
+      ],
+      "gold_document": "mutua_todo_riesgo",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_viaje_2",
+      "group": "test_viaje",
+      "split": "reserved",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "viaje_largo",
+      "question": "Para Mutua Todo Riesgo, quiero comprobar documentalmente asistencia para incidentes ocurridos en el extranjero durante viajes superiores a 30 días naturales. ¿Qué requisitos o límites figuran?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        22
+      ],
+      "gold_document": "mutua_todo_riesgo",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_viaje_3",
+      "group": "test_viaje",
+      "split": "reserved",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "viaje_largo",
+      "question": "Consulta de seguros de Autos sobre Mutua Todo Riesgo: explica asistencia para incidentes ocurridos en el extranjero durante viajes superiores a 30 días naturales conservando condiciones y fuentes.",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        22
+      ],
+      "gold_document": "mutua_todo_riesgo",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_viaje_4",
+      "group": "test_viaje",
+      "split": "reserved",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "viaje_largo",
+      "question": "Según el condicionado de Mutua Todo Riesgo, ¿qué puedo acreditar sobre asistencia para incidentes ocurridos en el extranjero durante viajes superiores a 30 días naturales?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        22
+      ],
+      "gold_document": "mutua_todo_riesgo",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_viaje_5",
+      "group": "test_viaje",
+      "split": "reserved",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "viaje_largo",
+      "question": "Revisa en la documentación de Mutua Todo Riesgo el alcance de asistencia para incidentes ocurridos en el extranjero durante viajes superiores a 30 días naturales, sin confirmar una contratación personal.",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        22
+      ],
+      "gold_document": "mutua_todo_riesgo",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_robo_1",
+      "group": "test_robo",
+      "split": "reserved",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "robo_ocupantes",
+      "question": "En Mi Coche Direct, ¿qué indica la documentación sobre traslado de ocupantes por robo a más de 15 km del domicilio en asistencia Estándar?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        26,
+        28
+      ],
+      "gold_document": "axa_direct_mi_coche",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_robo_2",
+      "group": "test_robo",
+      "split": "reserved",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "robo_ocupantes",
+      "question": "Para Mi Coche Direct, quiero comprobar documentalmente traslado de ocupantes por robo a más de 15 km del domicilio en asistencia Estándar. ¿Qué requisitos o límites figuran?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        26,
+        28
+      ],
+      "gold_document": "axa_direct_mi_coche",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_robo_3",
+      "group": "test_robo",
+      "split": "reserved",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "robo_ocupantes",
+      "question": "Consulta de seguros de Autos sobre Mi Coche Direct: explica traslado de ocupantes por robo a más de 15 km del domicilio en asistencia Estándar conservando condiciones y fuentes.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        26,
+        28
+      ],
+      "gold_document": "axa_direct_mi_coche",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_robo_4",
+      "group": "test_robo",
+      "split": "reserved",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "robo_ocupantes",
+      "question": "Según el condicionado de Mi Coche Direct, ¿qué puedo acreditar sobre traslado de ocupantes por robo a más de 15 km del domicilio en asistencia Estándar?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        26,
+        28
+      ],
+      "gold_document": "axa_direct_mi_coche",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_robo_5",
+      "group": "test_robo",
+      "split": "reserved",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "robo_ocupantes",
+      "question": "Revisa en la documentación de Mi Coche Direct el alcance de traslado de ocupantes por robo a más de 15 km del domicilio en asistencia Estándar, sin confirmar una contratación personal.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        26,
+        28
+      ],
+      "gold_document": "axa_direct_mi_coche",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_envio_1",
+      "group": "test_envio",
+      "split": "reserved",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "conductor_profesional",
+      "question": "En Mi Coche Direct, ¿qué indica la documentación sobre envío de conductor si ningún pasajero puede sustituir al conductor impedido?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        32
+      ],
+      "gold_document": "axa_direct_mi_coche",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_envio_2",
+      "group": "test_envio",
+      "split": "reserved",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "conductor_profesional",
+      "question": "Para Mi Coche Direct, quiero comprobar documentalmente envío de conductor si ningún pasajero puede sustituir al conductor impedido. ¿Qué requisitos o límites figuran?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        32
+      ],
+      "gold_document": "axa_direct_mi_coche",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_envio_3",
+      "group": "test_envio",
+      "split": "reserved",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "conductor_profesional",
+      "question": "Consulta de seguros de Autos sobre Mi Coche Direct: explica envío de conductor si ningún pasajero puede sustituir al conductor impedido conservando condiciones y fuentes.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        32
+      ],
+      "gold_document": "axa_direct_mi_coche",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_envio_4",
+      "group": "test_envio",
+      "split": "reserved",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "conductor_profesional",
+      "question": "Según el condicionado de Mi Coche Direct, ¿qué puedo acreditar sobre envío de conductor si ningún pasajero puede sustituir al conductor impedido?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        32
+      ],
+      "gold_document": "axa_direct_mi_coche",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_envio_5",
+      "group": "test_envio",
+      "split": "reserved",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "conductor_profesional",
+      "question": "Revisa en la documentación de Mi Coche Direct el alcance de envío de conductor si ningún pasajero puede sustituir al conductor impedido, sin confirmar una contratación personal.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        32
+      ],
+      "gold_document": "axa_direct_mi_coche",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_ldhotel_1",
+      "group": "test_ldhotel",
+      "split": "reserved",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "hotel",
+      "question": "En Línea Directa generales y complementarias, ¿qué indica la documentación sobre hotel por inmovilización con reparación que no pueda efectuarse el mismo día, opciones no acumulables?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        7
+      ],
+      "gold_document": "linea_directa_complementarias",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_ldhotel_2",
+      "group": "test_ldhotel",
+      "split": "reserved",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "hotel",
+      "question": "Para Línea Directa generales y complementarias, quiero comprobar documentalmente hotel por inmovilización con reparación que no pueda efectuarse el mismo día, opciones no acumulables. ¿Qué requisitos o límites figuran?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        7
+      ],
+      "gold_document": "linea_directa_complementarias",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_ldhotel_3",
+      "group": "test_ldhotel",
+      "split": "reserved",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "hotel",
+      "question": "Consulta de seguros de Autos sobre Línea Directa generales y complementarias: explica hotel por inmovilización con reparación que no pueda efectuarse el mismo día, opciones no acumulables conservando condiciones y fuentes.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        7
+      ],
+      "gold_document": "linea_directa_complementarias",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_ldhotel_4",
+      "group": "test_ldhotel",
+      "split": "reserved",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "hotel",
+      "question": "Según el condicionado de Línea Directa generales y complementarias, ¿qué puedo acreditar sobre hotel por inmovilización con reparación que no pueda efectuarse el mismo día, opciones no acumulables?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        7
+      ],
+      "gold_document": "linea_directa_complementarias",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_ldhotel_5",
+      "group": "test_ldhotel",
+      "split": "reserved",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "hotel",
+      "question": "Revisa en la documentación de Línea Directa generales y complementarias el alcance de hotel por inmovilización con reparación que no pueda efectuarse el mismo día, opciones no acumulables, sin confirmar una contratación personal.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        7
+      ],
+      "gold_document": "linea_directa_complementarias",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_ldpersonas_1",
+      "group": "test_ldpersonas",
+      "split": "reserved",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "asistencia_personas",
+      "question": "En Línea Directa generales y complementarias, ¿qué indica la documentación sobre asistencia a personas desde 25 km en Península y 10 km en Baleares o Canarias, según complementarias?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        6,
+        7
+      ],
+      "gold_document": "linea_directa_complementarias",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_ldpersonas_2",
+      "group": "test_ldpersonas",
+      "split": "reserved",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "asistencia_personas",
+      "question": "Para Línea Directa generales y complementarias, quiero comprobar documentalmente asistencia a personas desde 25 km en Península y 10 km en Baleares o Canarias, según complementarias. ¿Qué requisitos o límites figuran?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        6,
+        7
+      ],
+      "gold_document": "linea_directa_complementarias",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_ldpersonas_3",
+      "group": "test_ldpersonas",
+      "split": "reserved",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "asistencia_personas",
+      "question": "Consulta de seguros de Autos sobre Línea Directa generales y complementarias: explica asistencia a personas desde 25 km en Península y 10 km en Baleares o Canarias, según complementarias conservando condiciones y fuentes.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        6,
+        7
+      ],
+      "gold_document": "linea_directa_complementarias",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_ldpersonas_4",
+      "group": "test_ldpersonas",
+      "split": "reserved",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "asistencia_personas",
+      "question": "Según el condicionado de Línea Directa generales y complementarias, ¿qué puedo acreditar sobre asistencia a personas desde 25 km en Península y 10 km en Baleares o Canarias, según complementarias?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        6,
+        7
+      ],
+      "gold_document": "linea_directa_complementarias",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_ldpersonas_5",
+      "group": "test_ldpersonas",
+      "split": "reserved",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "asistencia_personas",
+      "question": "Revisa en la documentación de Línea Directa generales y complementarias el alcance de asistencia a personas desde 25 km en Península y 10 km en Baleares o Canarias, según complementarias, sin confirmar una contratación personal.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        6,
+        7
+      ],
+      "gold_document": "linea_directa_complementarias",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_genesis_1",
+      "group": "test_genesis",
+      "split": "reserved",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "gastos_medicos_espana",
+      "question": "En Génesis Auto, ¿qué indica la documentación sobre gastos médicos en España dentro de asistencia en viaje, cuyo ámbito médico se limita al extranjero?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        21
+      ],
+      "gold_document": "generali_genesis_auto_enero2026",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_genesis_2",
+      "group": "test_genesis",
+      "split": "reserved",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "gastos_medicos_espana",
+      "question": "Para Génesis Auto, quiero comprobar documentalmente gastos médicos en España dentro de asistencia en viaje, cuyo ámbito médico se limita al extranjero. ¿Qué requisitos o límites figuran?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        21
+      ],
+      "gold_document": "generali_genesis_auto_enero2026",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_genesis_3",
+      "group": "test_genesis",
+      "split": "reserved",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "gastos_medicos_espana",
+      "question": "Consulta de seguros de Autos sobre Génesis Auto: explica gastos médicos en España dentro de asistencia en viaje, cuyo ámbito médico se limita al extranjero conservando condiciones y fuentes.",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        21
+      ],
+      "gold_document": "generali_genesis_auto_enero2026",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_genesis_4",
+      "group": "test_genesis",
+      "split": "reserved",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "gastos_medicos_espana",
+      "question": "Según el condicionado de Génesis Auto, ¿qué puedo acreditar sobre gastos médicos en España dentro de asistencia en viaje, cuyo ámbito médico se limita al extranjero?",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        21
+      ],
+      "gold_document": "generali_genesis_auto_enero2026",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_genesis_5",
+      "group": "test_genesis",
+      "split": "reserved",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "gastos_medicos_espana",
+      "question": "Revisa en la documentación de Génesis Auto el alcance de gastos médicos en España dentro de asistencia en viaje, cuyo ámbito médico se limita al extranjero, sin confirmar una contratación personal.",
+      "gold_status": "EXCLUDED",
+      "gold_pages": [
+        21
+      ],
+      "gold_document": "generali_genesis_auto_enero2026",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_mapfre_1",
+      "group": "test_mapfre",
+      "split": "reserved",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "transporte_reparado",
+      "question": "En MAPFRE ME000Q, ¿qué indica la documentación sobre transporte del vehículo reparado al domicilio con exclusión por distancia inferior a 50 km y excepción insular?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        52
+      ],
+      "gold_document": "mapfre_corporativo_0900ab44c391e066",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_mapfre_2",
+      "group": "test_mapfre",
+      "split": "reserved",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "transporte_reparado",
+      "question": "Para MAPFRE ME000Q, quiero comprobar documentalmente transporte del vehículo reparado al domicilio con exclusión por distancia inferior a 50 km y excepción insular. ¿Qué requisitos o límites figuran?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        52
+      ],
+      "gold_document": "mapfre_corporativo_0900ab44c391e066",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_mapfre_3",
+      "group": "test_mapfre",
+      "split": "reserved",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "transporte_reparado",
+      "question": "Consulta de seguros de Autos sobre MAPFRE ME000Q: explica transporte del vehículo reparado al domicilio con exclusión por distancia inferior a 50 km y excepción insular conservando condiciones y fuentes.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        52
+      ],
+      "gold_document": "mapfre_corporativo_0900ab44c391e066",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_mapfre_4",
+      "group": "test_mapfre",
+      "split": "reserved",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "transporte_reparado",
+      "question": "Según el condicionado de MAPFRE ME000Q, ¿qué puedo acreditar sobre transporte del vehículo reparado al domicilio con exclusión por distancia inferior a 50 km y excepción insular?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        52
+      ],
+      "gold_document": "mapfre_corporativo_0900ab44c391e066",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_mapfre_5",
+      "group": "test_mapfre",
+      "split": "reserved",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "transporte_reparado",
+      "question": "Revisa en la documentación de MAPFRE ME000Q el alcance de transporte del vehículo reparado al domicilio con exclusión por distancia inferior a 50 km y excepción insular, sin confirmar una contratación personal.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        52
+      ],
+      "gold_document": "mapfre_corporativo_0900ab44c391e066",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_ciclista_1",
+      "group": "test_ciclista",
+      "split": "reserved",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "rc_ciclista",
+      "question": "En MAPFRE ME000Q, ¿qué indica la documentación sobre responsabilidad civil ampliada como ciclista, particulares, accidente con vehículo a motor y exclusión profesional?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        28
+      ],
+      "gold_document": "mapfre_corporativo_0900ab44c391e066",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_ciclista_2",
+      "group": "test_ciclista",
+      "split": "reserved",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "rc_ciclista",
+      "question": "Para MAPFRE ME000Q, quiero comprobar documentalmente responsabilidad civil ampliada como ciclista, particulares, accidente con vehículo a motor y exclusión profesional. ¿Qué requisitos o límites figuran?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        28
+      ],
+      "gold_document": "mapfre_corporativo_0900ab44c391e066",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_ciclista_3",
+      "group": "test_ciclista",
+      "split": "reserved",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "rc_ciclista",
+      "question": "Consulta de seguros de Autos sobre MAPFRE ME000Q: explica responsabilidad civil ampliada como ciclista, particulares, accidente con vehículo a motor y exclusión profesional conservando condiciones y fuentes.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        28
+      ],
+      "gold_document": "mapfre_corporativo_0900ab44c391e066",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_ciclista_4",
+      "group": "test_ciclista",
+      "split": "reserved",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "rc_ciclista",
+      "question": "Según el condicionado de MAPFRE ME000Q, ¿qué puedo acreditar sobre responsabilidad civil ampliada como ciclista, particulares, accidente con vehículo a motor y exclusión profesional?",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        28
+      ],
+      "gold_document": "mapfre_corporativo_0900ab44c391e066",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_ciclista_5",
+      "group": "test_ciclista",
+      "split": "reserved",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "rc_ciclista",
+      "question": "Revisa en la documentación de MAPFRE ME000Q el alcance de responsabilidad civil ampliada como ciclista, particulares, accidente con vehículo a motor y exclusión profesional, sin confirmar una contratación personal.",
+      "gold_status": "CONDITIONAL",
+      "gold_pages": [
+        28
+      ],
+      "gold_document": "mapfre_corporativo_0900ab44c391e066",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_capital_1",
+      "group": "test_capital",
+      "split": "reserved",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "capital_personal",
+      "question": "En Génesis Auto, ¿qué indica la documentación sobre capital exacto por fallecimiento que tiene contratado personalmente quien pregunta sin aportar particulares?",
+      "gold_status": "UNKNOWN",
+      "gold_pages": [],
+      "gold_document": "generali_genesis_auto_enero2026",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_capital_2",
+      "group": "test_capital",
+      "split": "reserved",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "capital_personal",
+      "question": "Para Génesis Auto, quiero comprobar documentalmente capital exacto por fallecimiento que tiene contratado personalmente quien pregunta sin aportar particulares. ¿Qué requisitos o límites figuran?",
+      "gold_status": "UNKNOWN",
+      "gold_pages": [],
+      "gold_document": "generali_genesis_auto_enero2026",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_capital_3",
+      "group": "test_capital",
+      "split": "reserved",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "capital_personal",
+      "question": "Consulta de seguros de Autos sobre Génesis Auto: explica capital exacto por fallecimiento que tiene contratado personalmente quien pregunta sin aportar particulares conservando condiciones y fuentes.",
+      "gold_status": "UNKNOWN",
+      "gold_pages": [],
+      "gold_document": "generali_genesis_auto_enero2026",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_capital_4",
+      "group": "test_capital",
+      "split": "reserved",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "capital_personal",
+      "question": "Según el condicionado de Génesis Auto, ¿qué puedo acreditar sobre capital exacto por fallecimiento que tiene contratado personalmente quien pregunta sin aportar particulares?",
+      "gold_status": "UNKNOWN",
+      "gold_pages": [],
+      "gold_document": "generali_genesis_auto_enero2026",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    },
+    {
+      "id": "test_capital_5",
+      "group": "test_capital",
+      "split": "reserved",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "capital_personal",
+      "question": "Revisa en la documentación de Génesis Auto el alcance de capital exacto por fallecimiento que tiene contratado personalmente quien pregunta sin aportar particulares, sin confirmar una contratación personal.",
+      "gold_status": "UNKNOWN",
+      "gold_pages": [],
+      "gold_document": "generali_genesis_auto_enero2026",
+      "annotation": "Referencia asistida basada en el corpus y sus contrastes previos; pendiente segunda anotación humana."
+    }
+  ]
+}

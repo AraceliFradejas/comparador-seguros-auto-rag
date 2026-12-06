@@ -1,0 +1,587 @@
+{
+  "schema_version": "4.0.0",
+  "autora": "Araceli Fradejas Muñoz",
+  "nota": "No afirmo que todos estos criterios estén acreditados en el corpus. Las escalas numéricas son supuestos propios editables y deben conservar equivalencia de modalidad y base.",
+  "criteria": [
+    {
+      "criterion_id": "asistencia_vehiculo",
+      "family": "Asistencia",
+      "label": "Asistencia al vehículo",
+      "definition": "Inicio de asistencia al vehículo desde el domicilio, sin confundir distancia de remolque",
+      "synonyms": [
+        "asistencia",
+        "kilometro cero",
+        "km 0"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "asistencia_personas",
+      "family": "Asistencia",
+      "label": "Asistencia a las personas",
+      "definition": "Umbral desde el domicilio y ámbito de las prestaciones a personas",
+      "synonyms": [
+        "personas",
+        "ocupantes"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "remolque",
+      "family": "Asistencia",
+      "label": "Remolque",
+      "definition": "Servicio y radio máximo de remolque del vehículo, distinto del inicio de cobertura",
+      "synonyms": [
+        "remolque",
+        "grua"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "rescate",
+      "family": "Asistencia",
+      "label": "Rescate",
+      "definition": "Extracción del vehículo y límites del servicio de rescate",
+      "synonyms": [
+        "rescate"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "repatriacion",
+      "family": "Asistencia",
+      "label": "Repatriación",
+      "definition": "Transporte o repatriación del vehículo o personas con sus propios requisitos",
+      "synonyms": [
+        "repatriacion"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "territorio",
+      "family": "Asistencia",
+      "label": "Territorio",
+      "definition": "Ámbito territorial específico de la prestación consultada",
+      "synonyms": [
+        "territorio",
+        "paises",
+        "extranjero"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "sustitucion",
+      "family": "Movilidad",
+      "label": "Vehículo de sustitución",
+      "definition": "Vehículo de sustitución y requisitos de contratación y disponibilidad",
+      "synonyms": [
+        "sustitucion",
+        "coche de alquiler"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "taxi",
+      "family": "Movilidad",
+      "label": "Taxi",
+      "definition": "Transporte en taxi y límites de la prestación",
+      "synonyms": [
+        "taxi"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "hotel",
+      "family": "Movilidad",
+      "label": "Hotel",
+      "definition": "Alojamiento por inmovilización: modalidad, umbral, duración y opciones excluyentes",
+      "synonyms": [
+        "hotel",
+        "alojamiento"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "franquicia",
+      "family": "Daños propios",
+      "label": "Franquicia",
+      "definition": "Importe y base de aplicación de la franquicia de daños propios",
+      "synonyms": [
+        "franquicia"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "vandalismo",
+      "family": "Daños propios",
+      "label": "Vandalismo",
+      "definition": "Daños por vandalismo y condiciones de modalidad",
+      "synonyms": [
+        "vandalismo"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "robo_total",
+      "family": "Robo",
+      "label": "Robo total",
+      "definition": "Indemnización por robo total y condiciones de la prestación",
+      "synonyms": [
+        "robo"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "robo_parcial",
+      "family": "Robo",
+      "label": "Robo parcial",
+      "definition": "Sustracción parcial y requisitos de cobertura",
+      "synonyms": [
+        "robo parcial"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "accesorios",
+      "family": "Robo",
+      "label": "Accesorios",
+      "definition": "Robo de accesorios declarados y límites específicos",
+      "synonyms": [
+        "accesorios"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "incendio",
+      "family": "Incendio",
+      "label": "Incendio",
+      "definition": "Daños por incendio y exclusiones explícitas",
+      "synonyms": [
+        "incendio"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "lunas",
+      "family": "Lunas",
+      "label": "Lunas y techo",
+      "definition": "Cristales cubiertos y tratamiento explícito de techo panorámico",
+      "synonyms": [
+        "lunas",
+        "techo"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "conductor",
+      "family": "Conductor",
+      "label": "Accidentes del conductor",
+      "definition": "Fallecimiento, invalidez y gastos sanitarios sin inferir capital contratado",
+      "synonyms": [
+        "conductor",
+        "invalidez",
+        "fallecimiento"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "defensa",
+      "family": "Defensa jurídica",
+      "label": "Defensa jurídica",
+      "definition": "Libre elección de abogado y límites por siniestro o año",
+      "synonyms": [
+        "defensa juridica",
+        "abogado"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "bateria",
+      "family": "Eléctrico",
+      "label": "Batería",
+      "definition": "Cobertura de batería de tracción y límites, distinta de asistencia por descarga",
+      "synonyms": [
+        "bateria"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "cable",
+      "family": "Eléctrico",
+      "label": "Cable de recarga",
+      "definition": "Cobertura específica del cable de recarga y sus requisitos",
+      "synonyms": [
+        "cable"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "recarga",
+      "family": "Eléctrico",
+      "label": "Recarga in situ",
+      "definition": "Servicio de recarga en el lugar y condiciones de seguridad y disponibilidad",
+      "synonyms": [
+        "recarga",
+        "electrico"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "valor_nuevo",
+      "family": "Indemnización",
+      "label": "Valor de nuevo",
+      "definition": "Regla de indemnización a valor de nuevo y antigüedad aplicable",
+      "synonyms": [
+        "valor nuevo",
+        "indemnizacion"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "valor_venal",
+      "family": "Indemnización",
+      "label": "Valor venal",
+      "definition": "Regla de valor venal y depreciación con referencia al supuesto",
+      "synonyms": [
+        "valor venal",
+        "depreciacion"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "exclusiones",
+      "family": "Exclusiones",
+      "label": "Exclusiones",
+      "definition": "Exclusiones expresas de la prestación solicitada; silencio no significa exclusión",
+      "synonyms": [
+        "exclusion",
+        "exclusiones"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "hotel_dias",
+      "family": "Movilidad",
+      "label": "Duración máxima del hotel",
+      "definition": "Días máximos de alojamiento por el mismo supuesto y modalidad",
+      "synonyms": [
+        "noches",
+        "duracion hotel"
+      ],
+      "kind": "duration",
+      "unit": "dias",
+      "direction": "higher",
+      "utility_min": 0,
+      "utility_max": 7,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "hotel_eur",
+      "family": "Movilidad",
+      "label": "Límite del hotel por siniestro",
+      "definition": "Importe total de hotel por siniestro, no importe por persona o noche",
+      "synonyms": [
+        "importe hotel"
+      ],
+      "kind": "money",
+      "unit": "EUR/siniestro",
+      "direction": "higher",
+      "utility_min": 0,
+      "utility_max": 600,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "remolque_km",
+      "family": "Asistencia",
+      "label": "Radio de remolque",
+      "definition": "Distancia máxima de remolque desde el punto de inmovilización, no desde domicilio",
+      "synonyms": [
+        "radio remolque"
+      ],
+      "kind": "distance",
+      "unit": "km/remolque",
+      "direction": "higher",
+      "utility_min": 0,
+      "utility_max": 200,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "franquicia_eur",
+      "family": "Daños propios",
+      "label": "Franquicia por siniestro",
+      "definition": "Franquicia monetaria por siniestro en la misma modalidad",
+      "synonyms": [
+        "importe franquicia"
+      ],
+      "kind": "money",
+      "unit": "EUR/siniestro",
+      "direction": "lower",
+      "utility_min": 0,
+      "utility_max": 1000,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "pago_paralelo",
+      "family": "Prestaciones específicas",
+      "label": "Pago paralelo",
+      "definition": "pago del paralelo en la cobertura de neumáticos",
+      "synonyms": [],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "pago_piezas",
+      "family": "Prestaciones específicas",
+      "label": "Pago piezas",
+      "definition": "pago del coste de piezas de recambio enviadas al lugar de reparación",
+      "synonyms": [],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "rc_ambiental",
+      "family": "Prestaciones específicas",
+      "label": "Rc ambiental",
+      "definition": "responsabilidad medioambiental exigida por una administración pública en RC suplementaria",
+      "synonyms": [],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "pago_itv",
+      "family": "Prestaciones específicas",
+      "label": "Pago itv",
+      "definition": "pago de las tasas de ITV por el asegurador dentro del servicio ITV",
+      "synonyms": [],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "conductor_profesional",
+      "family": "Prestaciones específicas",
+      "label": "Conductor profesional",
+      "definition": "envío de conductor profesional y destino más próximo por incapacidad del conductor",
+      "synonyms": [],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "viaje_largo",
+      "family": "Prestaciones específicas",
+      "label": "Viaje largo",
+      "definition": "asistencia para incidentes ocurridos en el extranjero durante viajes superiores a 30 días naturales",
+      "synonyms": [],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "robo_ocupantes",
+      "family": "Prestaciones específicas",
+      "label": "Robo ocupantes",
+      "definition": "traslado de ocupantes por robo a más de 15 km del domicilio en asistencia Estándar",
+      "synonyms": [],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "gastos_medicos_espana",
+      "family": "Prestaciones específicas",
+      "label": "Gastos medicos espana",
+      "definition": "gastos médicos en España dentro de asistencia en viaje, cuyo ámbito médico se limita al extranjero",
+      "synonyms": [],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "transporte_reparado",
+      "family": "Prestaciones específicas",
+      "label": "Transporte reparado",
+      "definition": "transporte del vehículo reparado al domicilio con exclusión por distancia inferior a 50 km y excepción insular",
+      "synonyms": [],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "rc_ciclista",
+      "family": "Prestaciones específicas",
+      "label": "Rc ciclista",
+      "definition": "responsabilidad civil ampliada como ciclista, particulares, accidente con vehículo a motor y exclusión profesional",
+      "synonyms": [],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    },
+    {
+      "criterion_id": "capital_personal",
+      "family": "Prestaciones específicas",
+      "label": "Capital personal",
+      "definition": "capital exacto por fallecimiento que tiene contratado personalmente quien pregunta sin aportar particulares",
+      "synonyms": [],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    }
+  ]
+}

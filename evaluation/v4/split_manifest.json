@@ -1,0 +1,11 @@
+{
+  "gold_sha256": "f0d1d5491d19d996e92c637c517a0963d10d6012069c0dadbfa210c651f468f1",
+  "frozen_before_execution": true,
+  "development_questions": 30,
+  "development_groups": 6,
+  "reserved_questions": 60,
+  "reserved_groups": 12,
+  "split_unit": "grupo de paráfrasis y prestación; no documentos externos",
+  "author_review": "pendiente",
+  "second_annotator": null
+}

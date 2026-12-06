@@ -1,0 +1,4 @@
+-r requirements-v4.txt
+pytest==9.2.0
+pytest-cov==7.1.0
+hypothesis==6.170.29
