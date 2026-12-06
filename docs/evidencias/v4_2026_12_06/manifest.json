@@ -1,0 +1,37 @@
+{
+  "author": "Araceli Fradejas Muñoz",
+  "date": "2026-12-06",
+  "scope": "Capturo en Safari mi Streamlit local http://127.0.0.1:8504. La tabla y los gráficos muestran una consulta real registrada, cargada desde JSON sin repetir API. No son capturas del despliegue público.",
+  "notebook": "La captura 06 muestra una exportación HTML de las salidas reales de Jupyter local, no una nueva ejecución en Colab.",
+  "video": "Compongo un vídeo a partir de capturas reales: montaje sin voz, no grabación continua ni prueba de tiempos de respuesta.",
+  "files": [
+    {
+      "file": "01_consulta_logos.png",
+      "sha256": "2bbe5444095dbb002b005b7bed289a62b86aa44c6053df73297497d6cb4b9647"
+    },
+    {
+      "file": "02_tabla_semaforo_hotel.png",
+      "sha256": "c839998d2398f11e852bc4edcd97a5eb553c04acd8235b2958bcadca0a0d43b7"
+    },
+    {
+      "file": "03_mapa_calor_hotel.png",
+      "sha256": "24012786288ecbd84d9ba368a7a4b6bdd13ea3a88f6ad02e9a88339c7a962478"
+    },
+    {
+      "file": "04_barras_hotel.png",
+      "sha256": "bb8ccd4f993fc932c32172159141210f94309e9c97ec25f40360aed5dd5e4e39"
+    },
+    {
+      "file": "05_fuentes_hotel.png",
+      "sha256": "90920148d0adb43b2c7e2ff1936cefd4a5cc3859ad414967f33e9bfefe44a175"
+    },
+    {
+      "file": "06_notebook_ejecucion_local.png",
+      "sha256": "0c24e9a090a97e94706694663910d8f2351be2fb48aa9704abe02aa59d94e3a2"
+    },
+    {
+      "file": "recorrido_comparativa_registrada.mp4",
+      "sha256": "b5dae2578279d64841d2a40dd523322d326490404b40c598f71ad5247af7c63f"
+    }
+  ]
+}

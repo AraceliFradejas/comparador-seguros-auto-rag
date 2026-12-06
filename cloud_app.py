@@ -24,4 +24,8 @@ except Exception:
     st.error("La demostración necesita que configure y verifique su corpus en el servidor.")
     st.caption("Consulto docs/publicacion_streamlit.md. No muestro credenciales ni claves de transporte en los errores.")
     st.stop()
-runpy.run_path(str(ROOT / "streamlit_app.py"), run_name="__main__")
+# Mantengo el entrypoint de Streamlit Cloud y actualizo la interfaz a V4.
+import os
+for name in ['OPENAI_API_KEY','GEMINI_API_KEY','OPENAI_MODEL','GEMINI_MODEL','LLM_PRIMARY','LLM_FALLBACK','OPENAI_REASONING_EFFORT','OPENAI_MAX_OUTPUT_TOKENS']:
+    if name in st.secrets:os.environ[name]=str(st.secrets[name])
+runpy.run_path(str(ROOT / "streamlit_app_v4.py"), run_name="__main__")

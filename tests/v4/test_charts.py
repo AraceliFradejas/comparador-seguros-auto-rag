@@ -40,3 +40,27 @@ def test_state_bars_common_denominator(comparison):
 def test_contribution_upper_equals_ranking(comparison,prefs):
     fig=charts.build_contributions_figure(comparison,prefs);r=recommend(comparison,prefs)
     for i,row in enumerate(r.ranking):assert sum(t.y[i] for t in fig.data)==pytest.approx(row.upper_score)
+
+
+def test_status_radar_counts_unknown_separately():
+    from v4.fixtures import example
+    from v4.charts import build_status_radar_figure
+    from v4.schemas import Status
+    result=example()
+    fig=build_status_radar_figure(result,['B'])
+    values=list(fig.data[0].r)[:-1]
+    assert sum(values)==len(result.criteria)
+    assert values[list(Status).index(Status.UNKNOWN)]==1
+    assert values[list(Status).index(Status.EXCLUDED)]==0
+    assert fig.data[0].fill=='none'
+    assert build_status_radar_figure(result,[]) is None
+
+
+def test_product_colors_stay_identical_across_charts_and_selection():
+    from v4.fixtures import example
+    from v4.charts import build_status_radar_figure,build_evidence_figure,product_color
+    result=example()
+    radar=build_status_radar_figure(result,['B','C'])
+    bars=build_evidence_figure(result)
+    assert radar.data[0].line.color==bars.data[1].marker.color==product_color('B')
+    assert radar.data[1].line.color==bars.data[2].marker.color==product_color('C')

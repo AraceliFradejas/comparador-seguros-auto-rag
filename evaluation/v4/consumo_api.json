@@ -1,0 +1,21 @@
+{
+  "limit_usd": 10,
+  "reserved_usd": 2.4462694999999997,
+  "calls": 243,
+  "estimated_known_usd": 0.2744895000000001,
+  "unknown_usage_calls": 33,
+  "tariffs": {
+    "gpt-6-luna": {
+      "input": 0.1,
+      "output": 0.5,
+      "date": "2026-12-06",
+      "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+    },
+    "gemini-3.5-flash-lite": {
+      "input": 0.3,
+      "output": 2.5,
+      "date": "2026-12-06",
+      "source": "https://ai.google.dev/gemini-api/docs/pricing"
+    }
+  }
+}

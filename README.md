@@ -6,7 +6,7 @@ He construido un comparador que permite preguntar qué dicen los condicionados p
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Cierre técnico — 5 de diciembre de 2026.** He comprobado 82 pruebas de código, una instalación nueva y la reconstrucción idéntica del corpus y de los índices vectoriales. Conservo las evaluaciones por versión: V1 17/20; reserva adicional V2 12/13; reserva V3 7/8, con seis respuestas documentales correctas, una abstención correcta y un fallo de ambos proveedores. Son muestras distintas, revisadas de forma asistida, sin evaluador externo. Documento el error, su corrección y los límites en el [cierre técnico de la memoria](docs/memoria_comparador_rag.md#anexo-f-cierre-técnico-y-evaluación-de-la-prestación-concreta). Mi revisión personal y los materiales audiovisuales siguen pendientes.
+**Actualización V4 - 6 de diciembre de 2026.** He simplificado la aplicación a dos pestañas: consulta por compañía y comparativa visual con tabla semáforo, logos oficiales, mapa de calor y barras. He retirado recomendación y radar de la interfaz. Conservo 309 pruebas offline correctas (97,33 % de cobertura de líneas en src/v4), cuatro notebooks ejecutados localmente y los resultados de extracción de proveedores con sus fallos. Estos recuentos no certifican fidelidad contractual; mi revisión personal y el contraste semántico completo siguen pendientes.
 
 [Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/memoria_comparador_rag.md#6-embeddings-y-recuperación-híbrida) · [Mi piloto de modelos](docs/memoria_comparador_rag.md#luna-sol-y-gemini) · [Mi generación y fallback](docs/memoria_comparador_rag.md#8-modelos-generativos-y-diseño-de-la-aplicación)
 
@@ -17,9 +17,35 @@ He construido un comparador que permite preguntar qué dicen los condicionados p
 ## Versión en castellano
 
 
+
+### Mi nueva comparativa visual V4
+
+Mantengo mi consulta sencilla y añado una comparación por tema. La tabla distingue incluido, condicionado u opcional, exclusión expresa y pendiente de confirmar. Un dato desconocido no se convierte en «no cubierto» y no calculo un ganador.
+
+![Mi consulta sencilla y los logos de las compañías](docs/evidencias/v4_2026_12_06/01_consulta_logos.png)
+
+![Mi tabla semáforo sobre hotel, con fuentes registradas](docs/evidencias/v4_2026_12_06/02_tabla_semaforo_hotel.png)
+
+![Mi mapa de calor de la misma comparación](docs/evidencias/v4_2026_12_06/03_mapa_calor_hotel.png)
+
+Las capturas proceden de Safari local y muestran una ejecución real guardada de hotel, cargada sin repetir API. El [clip de evidencias](docs/evidencias/v4_2026_12_06/recorrido_comparativa_registrada.mp4) es un montaje de capturas, no una ejecución continua. Registro la procedencia en [el manifiesto](docs/evidencias/v4_2026_12_06/manifest.json).
+
+He preparado cuatro recorridos sin claves para leer resultados y entender el cálculo:
+
+- [Comparación y semáforo](https://colab.research.google.com/github/AraceliFradejas/comparador-seguros-auto-rag/blob/main/notebooks/V4_01_Comparacion.ipynb).
+- [Visualización](https://colab.research.google.com/github/AraceliFradejas/comparador-seguros-auto-rag/blob/main/notebooks/V4_02_Visualizacion.ipynb).
+- [Benchmark de proveedores](https://colab.research.google.com/github/AraceliFradejas/comparador-seguros-auto-rag/blob/main/notebooks/V4_03_Benchmark_LLM.ipynb).
+- [Evaluación y límites](https://colab.research.google.com/github/AraceliFradejas/comparador-seguros-auto-rag/blob/main/notebooks/V4_04_Evaluacion.ipynb).
+
+He ejecutado las 16 celdas de código localmente, sin errores y sin API. Incluyo preparación para Colab; no afirmo una nueva ejecución remota. La [documentación V4](docs/v4/README.md) y el [benchmark registrado](evaluation/v4/provider_benchmark.json) separan pruebas de código, coincidencia de estados y fidelidad semántica pendiente.
+
+En reserva registro 49/60 coincidencias de estado con OpenAI y 23/60 con Gemini, con 4 y 37 incidencias técnicas respectivamente. Son doce grupos de cláusulas con cinco reformulaciones, no sesenta casos independientes. No alcanzo el objetivo previo del 95 %; no corrijo las etiquetas después de mirar los resultados.
+
+Para ejecutar la interfaz actual: `python -m pip install -r requirements.txt` y `python -m streamlit run streamlit_app_v4.py`. En Streamlit Cloud mantengo `main` y `cloud_app.py`; actualizo dependencias y conservo Secrets fuera de Git.
+
 ### Memoria completa y evidencias
 
-He reunido el análisis en la memoria de 46 páginas en [PDF para lectura](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) y conservo su [fuente de texto](docs/memoria_comparador_rag.md). Registro la identidad del PDF en [mi comprobación de publicación](docs/publicacion_memoria.json).
+He reunido el análisis en la memoria completa, con sus resultados históricos y la ampliación V4 en [PDF para lectura](docs/Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf) y conservo su [fuente de texto](docs/memoria_comparador_rag.md). Registro la identidad del PDF en [mi comprobación de publicación](docs/publicacion_memoria.json).
 
 La [demostración pública en Streamlit](https://comparador-seguros-auto-araceli.streamlit.app) permite consultar los productos. Conservo capturas reales de la comparación posterior a la corrección. Documento [los seis productos, el antes y el después y los límites](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública), con los originales públicos de contraste. Esta regresión conocida no sustituye una nueva evaluación reservada ni certifica exactitud contractual universal.
 
@@ -47,7 +73,7 @@ He preparado [mi notebook guiado](notebooks/01_rag_guiado_y_demostracion.ipynb),
 
 He comprobado quince celdas de código del cuaderno actualizado localmente; las capturas de Colab corresponden a las trece celdas de la versión base. En remoto he necesitado cargar la copia pública verificada de MAPFRE ante HTTP 403. Poppler 24.02.0 genera 812 fragmentos frente a los 811 de mi evaluación local con Poppler 26.10.0; mi notebook muestra si coinciden sus hashes. No atribuyo las métricas históricas a un corpus diferente. Registro [mis evidencias y límites](docs/evidencias/cierre_2026_12_05/manifest.json).
 
-He añadido una **demo Streamlit local sencilla**: escribo una pregunta y consulto los productos por separado, con respuestas y fuentes por compañía. Al pulsar el botón genero consultas nuevas y consumo API; conservo ejemplos y evaluación en `demo_detallada.py`. La arranco con `python -m pip install -r requirements-demo.txt` y `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. Documento [el funcionamiento y los límites de mi demo](docs/demo_streamlit.md). La he publicado y comprobado en [mi demo pública de Streamlit](https://comparador-seguros-auto-araceli.streamlit.app).
+He añadido una **consulta Streamlit original**: escribo una pregunta y consulto los productos por separado, con respuestas y fuentes por compañía. Al pulsar el botón genero consultas nuevas y consumo API; conservo ejemplos y evaluación en `demo_detallada.py`. La arranco con `python -m pip install -r requirements-demo.txt` y `python -m streamlit run streamlit_app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. Documento [el funcionamiento y los límites de mi demo](docs/demo_streamlit.md). La he publicado y comprobado en [mi demo pública de Streamlit](https://comparador-seguros-auto-araceli.streamlit.app).
 
 ### Motivación y trayectoria profesional
 
@@ -188,6 +214,9 @@ Conecto este trabajo con [mi previsión del mercado de autos para 2027](https://
 *Araceli Fradejas Muñoz · Proyecto académico personal · BIG school · 2026*
 
 ## English version
+
+**V4 update - 6 December 2026.** I now provide two views: company-by-company questions and a visual comparison with a traffic-light table, official logos, heatmap and bars. I removed the recommendation and radar from the interface. I ran 309 offline tests and four notebooks locally. My reserved state agreement is 49/60 for OpenAI and 23/60 for Gemini, including technical failures; this is not semantic fidelity or an independently certified insurance comparison. The new notebooks include Colab setup, but this phase was executed locally.
+
 
 
 ### Complete report

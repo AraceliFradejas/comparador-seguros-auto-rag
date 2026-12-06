@@ -40,3 +40,8 @@ Consulto estas referencias el 5 de diciembre de 2026. Distingo mi preparación l
 [Cryptography: Fernet, cifrado autenticado y gestión de su clave](https://cryptography.io/en/latest/fernet/)
 
 Para reconstruir V2 preparo antes la lectura con `python src/preparar_lectura_columnas.py --directorio-originales RUTA_PDF`. Conservo mi clave de transporte existente al regenerar el paquete. Tras actualizar código compruebo la versión efectiva y reinicio la aplicación si el proceso conserva módulos importados de la versión anterior; recargar la pestaña puede no bastar. No muestro Secrets en las capturas.
+
+
+## Mi actualización V4
+
+Mantengo la rama main y cloud_app.py como entrada de la app existente. Esa entrada prepara el mismo corpus verificado y abre streamlit_app_v4.py; requirements.txt incluye las dependencias de la nueva vista. No necesito copiar claves al repositorio ni crear otra app. La consulta histórica sigue disponible en streamlit_app.py. Si la reconstrucción automática de Cloud falla, consulto el registro del despliegue y verifico requisitos, versión de Python y Secrets; no afirmo que el push por sí solo pruebe el funcionamiento público.

@@ -1,43 +1,9 @@
 {
-  "autora": "Araceli Fradejas Muñoz",
-  "fecha": "2026-12-05",
-  "version_origen": "094f47a8d744c777030428b341b981845cb81707",
-  "paginas": 46,
-  "memoria_pdf": {
-    "archivo": "Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf",
-    "sha256": "86b9d017dc3979ac104bb7e8f025143e5fd85a232a73c6ab1b7e56d8a61adfe9"
-  },
-  "fuente_texto": "memoria_comparador_rag.md",
-  "comprobacion": "He actualizado el cierre técnico, las reservas V2 y V3 y sus límites. He renderizado46 páginas; inspecciono las modificadas y verifico identidad visual de las restantes con las páginas ya revisadas. Conservo tablas, fórmulas, capturas y numeración; la revisión personal de autora sigue pendiente.",
-  "capturas_readme": [
-    {
-      "archivo": "docs/evidencias/correccion_distancias_v2_2026_12_05/01_mutua_v2.png",
-      "sha256": "19a09f7cc1a848fa01e7c3f7af8e44ae7b028017de242382cadbe9775ee539b7"
-    },
-    {
-      "archivo": "docs/evidencias/correccion_distancias_v2_2026_12_05/04_direct_v2.png",
-      "sha256": "82986bc5ee5f754a4c4906be60a0972765d4b7cb79beca83cf073771bbedddd0"
-    },
-    {
-      "archivo": "docs/evidencias/correccion_distancias_v2_2026_12_05/06_linea_directa_v2.png",
-      "sha256": "da4d69c318d9ae0f2509aa53a881a210b218f14f25b6771e8ee5a34642d98c3e"
-    }
-  ],
-  "evidencias_colab": {
-    "paginas_pdf": [
-      16,
-      17
-    ],
-    "capturas_originales": 2,
-    "detalles_ampliados": 2,
-    "metodo": "Amplío áreas mediante recorte nativo de Word y conservo los PNG completos sin alterar.",
-    "alcance": "Ejecución del notebook base sin repetir las llamadas API del test; no atribuyo estas capturas a una ejecución posterior de la ampliación V2."
-  },
-  "cierre_tecnico": {
-    "pruebas": 82,
-    "notebook_local_celdas": 15,
-    "reinstalacion_vectorial": true,
-    "reserva_v2": "12/13",
-    "reserva_v3": "7/8: seis documentales, una abstención, un error de proveedores"
-  }
+  "author": "Araceli Fradejas Muñoz",
+  "date": "2026-12-06",
+  "pages": 55,
+  "historical_pages_preserved": 46,
+  "sha256": "23f50297d49b6d11644ab2545b29f5ef5600ebf3f61123b6470a8bf266c1c037",
+  "source": "docs/memoria_comparador_rag.md",
+  "note": "Mantengo una sola memoria PDF con Anexo G. Los guiones audiovisuales y Word quedan fuera del repositorio."
 }

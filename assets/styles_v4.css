@@ -6,3 +6,17 @@
 .v4-footer a {color:#9DEAE1;text-decoration:underline;display:inline-block;padding:6px}
 .v4-footer a:focus-visible {outline:3px solid #FFFFFF;outline-offset:3px}
 @media(max-width:600px){.v4-hero,.v4-footer{padding:18px}.v4-footer nav a{padding:10px}}
+.company-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:12px 0 24px}
+.company-card{background:white;border:1px solid #DCE4ED;border-radius:12px;padding:16px;text-align:center;color:#142C46}
+.company-card span,.traffic-table th span{display:block;font-size:12px;line-height:1.5;margin-top:8px}
+.company-logo{display:block;width:130px;height:48px;object-fit:contain;margin:0 auto}
+.comparison-scroll{overflow-x:auto;margin:20px 0;border:1px solid #DCE4ED;border-radius:12px;background:white}
+.traffic-table{border-collapse:collapse;width:100%;color:#142C46;font-family:Arial,sans-serif;font-size:14px}
+.traffic-table caption{text-align:left;padding:14px 18px;font-weight:700;color:#142C46}
+.traffic-table th,.traffic-table td{padding:18px 12px;border-top:1px solid #E3EAF1;text-align:center;min-width:145px}
+.traffic-table thead th{background:#F3F6FA;vertical-align:bottom}
+.traffic-table tbody th{text-align:left;background:#F8FAFC}
+.traffic-table td small{display:block;margin-top:8px;color:#42556C}
+.traffic{display:inline-block;padding:7px 10px;border-radius:18px;font-size:12px;font-weight:700;white-space:nowrap}
+.traffic.yes{background:#DCF3E5;color:#165A35}.traffic.conditional{background:#FFF0CB;color:#795000}
+.traffic.no{background:#FBE0E3;color:#8C2337}.traffic.neutral{background:#E8EDF2;color:#435368}

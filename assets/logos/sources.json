@@ -1,0 +1,61 @@
+{
+  "purpose": "Utilizo las marcas solo para identificar los productos comparados; pertenecen a sus titulares. No implican colaboración ni patrocinio.",
+  "logos": [
+    {
+      "product_id": "mutua_todo_riesgo",
+      "label": "Mutua Madrileña",
+      "file": "mutua.svg",
+      "page": "https://www.mutua.es",
+      "url": "https://www.mutua.es/digital/recursos/img/logoMutua.svg",
+      "accessed": "2026-12-06",
+      "sha256": "c3af278ebccbb9dbcc954573a5be13169a73a4238d8023dafd9a59db8b4b91a9"
+    },
+    {
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "label": "MAPFRE",
+      "file": "mapfre.svg",
+      "page": "https://www.mapfre.es",
+      "url": "https://www.mapfre.es/media/mapfre-logo.svg",
+      "accessed": "2026-12-06",
+      "sha256": "11dfe582bb6532a84b6ce2ec2c469e513520a2fba36b682920a10a7644a6d1b8"
+    },
+    {
+      "product_id": "generali_genesis_auto_enero2026",
+      "label": "Génesis",
+      "file": "genesis.svg",
+      "page": "https://www.genesis.es",
+      "url": "https://www.genesis.es/sites/genesises/files/media/icons/Genesis_Blue.svg",
+      "accessed": "2026-12-06",
+      "sha256": "d10fd448318c04edc27523de6497098f828671d95dae854310b218a7c24ef729"
+    },
+    {
+      "product_id": "linea_directa_generales",
+      "label": "Línea Directa",
+      "file": "linea_directa.png",
+      "page": "https://www.lineadirecta.com",
+      "url": "https://www.lineadirecta.com/o/lda-webcomercial-theme/images/logonuevo/logo_header_lda.png",
+      "accessed": "2026-12-06",
+      "sha256": "b9a2f3ba520d54fc15e2ac13e999a36aa1f9e917e61d2d04fdde724ab6c32ec8"
+    },
+    {
+      "product_id": "axa_direct_mi_coche",
+      "label": "Direct",
+      "file": "direct.svg",
+      "page": "https://www.directseguros.es",
+      "url": "https://www.directseguros.es",
+      "accessed": "2026-12-06",
+      "extraction": "SVG de la cabecera oficial, sin redibujar",
+      "sha256": "fc4cde84e0ac898c437ffd3a30c2d600fec60330523556fcb0e467f57b8b9874"
+    },
+    {
+      "product_id": "allianz_auto",
+      "label": "Allianz",
+      "file": "allianz.png",
+      "page": "https://prensa.allianz.es/",
+      "url": "https://storage.googleapis.com/endurance-apps-liip/media/cache/theming_channel_logo_grid_fs/6a3ce89838531f8be7059425",
+      "accessed": "2026-12-06",
+      "conversion": "Conservo la imagen oficial y la guardo como PNG sin redibujar",
+      "sha256": "79dcb4cb54e87aa9d0b2fceef0ae1db235299f71944bf9f95efb40f0cf5df6d7"
+    }
+  ]
+}

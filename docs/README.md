@@ -13,3 +13,5 @@ Soy Araceli Fradejas Muñoz. Reúno el desarrollo, los resultados y las evidenci
 | Identidad de la publicación | [Archivos y hashes](publicacion_memoria.json) |
 
 Conservo los protocolos y resultados históricos para reproducir los experimentos. No son versiones alternativas de la memoria. Los borradores, notas antiguas y guiones audiovisuales quedan fuera del repositorio.
+
+He incorporado mi comparación visual V4 al Anexo G de la memoria única. Conservo [pruebas y límites](v4/README.md), [notebooks ejecutados](v4/ejecucion_notebooks.json) y [capturas con su procedencia](evidencias/v4_2026_12_06/manifest.json). Mi aplicación activa tiene dos pestañas; recomendación y radar no forman parte del recorrido publicado.

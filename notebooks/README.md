@@ -16,3 +16,8 @@ Después incorporo la preparación de lectura por columnas de V2. He comprobado 
 
 
 En el cierre posterior he ejecutado localmente las quince celdas del cuaderno actualizado en un entorno nuevo. Incorporo una búsqueda real de prestación específica y la lectura de las reservas V2 y V3, sin repetir llamadas API dentro del cuaderno. Conservo el cuaderno con salidas en local y publico la versión sin salidas. La instalación vectorial y la reconstrucción de ambos índices ya se han completado por separado, con resultados idénticos. Registro el alcance en [la ejecución final](../docs/ejecucion_notebook_final.json) y [la reproducción final](../docs/comprobacion_reproducibilidad_final.json). Las capturas remotas anteriores siguen correspondiendo a V1.
+
+
+## Mi fase V4
+
+Ejecuto V4_01_Comparacion, V4_02_Visualizacion, V4_03_Benchmark_LLM y V4_04_Evaluacion para leer resultados registrados, construir el semáforo y revisar los gráficos. Completo cuatro celdas de código por notebook, sin API. Incluyo preparación de repositorio y dependencias para Colab; mi comprobación registrada es local. No necesito claves para estos recorridos. La recomendación deja de formar parte de la interfaz y del recorrido de entrega actual.

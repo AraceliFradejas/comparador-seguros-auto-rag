@@ -118,3 +118,22 @@ flowchart TD
 ```
 
 La prioridad específica permite localizar expresiones como destino más próximo, aunque no incluyan kilómetros numéricos. Conservo el fallo V208 de V2 y su regresión corregida por separado. Tras fijar otra reserva antes de ejecutarla, obtuve 7/8 casos en V3: seis documentales, una abstención y un fallo de ambos proveedores. No sumo versiones ni elimino el fallo operativo. Documento protocolos y límites en el Anexo F de la memoria.
+
+
+## Mi comparativa visual V4
+
+```mermaid
+flowchart TD
+    A[Mi consulta] --> B[Respuesta por producto: ruta histórica]
+    C[Mi tema y productos] --> D[Recupero páginas por producto y criterio]
+    D --> E[OpenAI: hecho estructurado]
+    E -->|Fallo técnico elegible| F[Gemini: alternativa acotada]
+    E --> G[Valido identidad, estructura y cita literal]
+    F --> G
+    G --> H[Conservo estado, condiciones, fuentes e incidencias]
+    H --> I[Tabla semáforo]
+    H --> J[Mapa de calor y barras]
+    H --> K[Exporto el mismo resultado]
+```
+
+No interpreto una cita literal como prueba suficiente de significado. No utilizo el color para confirmar una contratación ni para recomendar una compañía. La visualización reutiliza datos sin nuevas llamadas API.

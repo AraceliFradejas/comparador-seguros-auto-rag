@@ -880,3 +880,104 @@ Conservo los protocolos, respuestas y comentarios de revisión en los archivos d
 Tras publicar el código en main he repetido la pregunta de incapacidad del conductor en la URL pública. La respuesta conserva el destino más próximo y el posible conductor profesional; el desplegable identifica E1 en la página PDF20 de Mutua y su referencia documental. Es una nueva ejecución de una pregunta conocida, utilizada para comprobar el despliegue. No la añado a la reserva ni atribuyo a la captura un modelo o un consumo de tokens que la interfaz no muestra.
 
 ![Respuesta pública de Mutua tras la corrección de prestación específica. La fuente visible corresponde a la página PDF20. Regresión de desarrollo, no pregunta nueva de reserva.](evidencias/cierre_v3_2026_12_05/streamlit_mutua_prestacion_especifica.png)
+
+<!-- pagebreak -->
+
+## Anexo G. V4: de la respuesta por compañía a la comparación visual
+
+### G.1. Qué he cambiado y por qué
+
+He simplificado el producto después de probar su recorrido. La primera propuesta reunía consulta, matriz, preferencias, recomendación y laboratorio; resultaba difícil distinguir para qué servía cada pantalla. Mi entrega actual tiene solo dos pestañas.
+
+- En «Mi consulta» mantengo una pregunta y una respuesta independiente por producto, con sus fuentes. Reutilizo la ruta de generación de la versión anterior.
+- En «Comparativa visual» elijo un tema y los productos. Genero una tabla de coberturas y dos representaciones de esos mismos resultados: mapa de calor y barras.
+- He retirado la recomendación y la tela de araña de la interfaz. No necesitaba un ganador para responder al objetivo documental, y el radar no facilitaba la interpretación.
+
+Conservo el módulo de suma ponderada y sus pruebas como experimento técnico, pero no lo presento como una función activa de la aplicación publicada. No he entrenado un modelo nuevo ni he cambiado el corpus para favorecer a una compañía.
+
+### G.2. Cómo convierto una pregunta en una tabla
+
+La consulta narrativa y la comparativa comparten documentos, pero no tienen el mismo contrato de salida. En la primera, genero afirmaciones por producto con la ruta histórica. En la segunda, recupero evidencias por producto y criterio; pido un hecho estructurado y valido su identidad, formato y citas antes de incorporarlo a la matriz.
+
+- Identifico producto, edición y modalidad; no presupongo que todas las pólizas sean equivalentes.
+- Valido con Pydantic los estados y las referencias documentales. Mantengo separados incluido, condicionado, opcional, excluido, desconocido, conflicto, error técnico y no comparable.
+- Compruebo que los extractos sean literales y procedan de las páginas recuperadas para ese producto. Esa comprobación no demuestra por sí sola que la interpretación sea semánticamente correcta.
+- Reutilizo la comparación guardada al dibujar gráficos y descargar datos. Cambiar una visualización no llama de nuevo al modelo.
+
+La comparativa utiliza OpenAI como proveedor principal y Gemini como alternativa técnica cuando corresponde. Aplico intentos acotados, dos productos simultáneos, un máximo de 24 intentos por consulta y 96 por sesión en esta ruta. Una abstención documental válida no activa otra consulta para forzar una respuesta. La consulta narrativa conserva su política histórica; no confundo sus límites con los de V4.
+
+### G.3. Qué significa mi semáforo
+
+He elegido una representación que permite ver rápidamente qué necesita una segunda lectura. El color siempre aparece acompañado de texto.
+
+| Indicador | Qué muestro | Cómo lo interpreto |
+| --- | --- | --- |
+| Verde | Sí, incluido | Dispongo de un hecho validado sin condiciones adicionales registradas. |
+| Ámbar | Con condiciones / opcional | Necesito revisar requisitos, límites o contratación adicional. |
+| Rojo | No incluido | Dispongo de una exclusión expresa; no la deduzco de un silencio. |
+| Gris | Por confirmar | Falta evidencia, hay conflicto, incidencia técnica, falta de equivalencia o el hecho no está validado. |
+
+El gris no significa que la compañía no ofrezca la cobertura. Conservo el estado original y la explicación en el detalle para distinguir por qué no puedo confirmarla. Tampoco una casilla verde acredita que una persona tenga contratada la garantía.
+
+He tomado los seis logotipos de las webs oficiales consultadas el 6 de diciembre de 2026. Registro URL, fecha y hash en assets/logos/sources.json. Los utilizo para identificar marcas, sin presentarlos como colaboración o respaldo de las aseguradoras. No afirmo que el logo actual confirme la vigencia de las ediciones contractuales de mi corpus.
+
+![Mi consulta sencilla y los seis logos oficiales, capturados en Safari local.](evidencias/v4_2026_12_06/01_consulta_logos.png)
+
+![Mi tabla semáforo sobre una consulta real registrada de hotel.](evidencias/v4_2026_12_06/02_tabla_semaforo_hotel.png)
+
+### G.4. Cómo leo el mapa de calor y las barras
+
+El mapa sitúa productos en columnas y coberturas en filas. Utilizo categorías, no una escala de calidad: el número interno que identifica un estado no es una puntuación. Las barras cuentan las respuestas de cada estado sobre el mismo conjunto de criterios para todas las compañías. Si comparo solo hotel, cada barra representa una única respuesta; no interpreto ese caso como una evaluación general del producto.
+
+Mantengo colores de estado coherentes entre tabla, mapa y barras, además de tipografía, fondo y leyendas comunes. En gráficos cuantitativos, cada compañía tiene un color estable. Solo comparo cantidades explícitas con la unidad del criterio; no equiparo noches, días, euros por persona y euros por siniestro sin revisar su base.
+
+![Mi mapa de calor conserva las diferencias de estado sin calcular un ganador.](evidencias/v4_2026_12_06/03_mapa_calor_hotel.png)
+
+![Mis barras cuentan las respuestas de la misma comparación guardada.](evidencias/v4_2026_12_06/04_barras_hotel.png)
+
+### G.5. Demostración registrada: alojamiento por inmovilización
+
+He ejecutado una consulta real con OpenAI sobre el hotel cuando el vehículo queda inmovilizado en España y no puede repararse el mismo día. Guardo la matriz, condiciones, fuentes, modelos y tiempos en evaluation/v4/demostracion_hotel_cobertura.json. En esa ejecución obtengo tres celdas condicionadas y tres no comparables, sin incidencias técnicas. La modalidad queda sin concretar: no convierto las diferencias entre productos en equivalencia contractual.
+
+El ejemplo también muestra un límite de consistencia del extractor: conserva reservas sobre modalidad dentro de algunas respuestas condicionadas y utiliza no comparable en otras. Por eso necesito revisar el detalle y no interpretar el semáforo como una certificación automática. Mantengo las respuestas tal como se produjeron; no las sustituyo por otra ejecución más favorable.
+
+Al contrastar las cláusulas puedo explicar una diferencia concreta entre Línea Directa y Direct. Línea Directa describe hasta cuatro noches en hotel de hasta cuatro estrellas, como opción no acumulable, en PDF 7 de sus complementarias. Direct describe hasta tres noches, con 300 euros por siniestro y distancia superior a 100 km, en PDF 32. Génesis también contempla cuatro noches en PDF 23-24; no afirmo que Línea Directa supere a todas ni que comparar un plazo permita declarar mejor un seguro.
+
+Mantengo además una ejecución separada del criterio numérico hotel_dias. La conservo como diagnóstico: no presento como una comparación homogénea los documentos que expresan noches y los que remiten a condiciones particulares. La lectura de las unidades es parte del problema, no un detalle de presentación.
+
+![Mi panel de fuentes permite volver al documento y a la página.](evidencias/v4_2026_12_06/05_fuentes_hotel.png)
+
+### G.6. Evaluación de extracción V4: lo que he medido
+
+He fijado 90 consultas: 30 de desarrollo y 60 de reserva. Son cinco reformulaciones por grupo: seis grupos en desarrollo y doce en reserva. No son 90 cláusulas independientes ni un corpus desconocido. Conservo la huella del conjunto antes de ejecutarlo y la del código del extractor evaluado.
+
+| Reserva, 60 consultas por proveedor | Coincidencia de estado | Incidencia técnica |
+| --- | --- | --- |
+| OpenAI | 49/60 (81,7 %) | 4/60 |
+| Gemini | 23/60 (38,3 %) | 37/60 |
+
+He mantenido errores técnicos dentro del denominador. Las respuestas HTTP 429 afectan especialmente a Gemini; no interpreto estos resultados como una medida pura de capacidad de razonamiento. Una coincidencia de estado no acredita fidelidad semántica. Necesito contrastar sujeto, modalidad, condiciones y límites con el PDF.
+
+He detectado una anotación discutible en asistencia a personas de Línea Directa: la referencia fija condicionado, pero algunas salidas señalan opcional. Conservo la anotación original, marco la necesidad de adjudicación y no vuelvo a etiquetar la reserva para mejorar el porcentaje. El objetivo previo del 95 % no se alcanza. No anuncio una exactitud del 95 % ni un prototipo certificado.
+
+En desarrollo, OpenAI coincide en 30/30 y Gemini en 25/30, con cinco errores técnicos. No traslado esos resultados a la reserva ni agrego las muestras. El primer piloto fue sobrescrito durante el desarrollo; no lo utilizo como evidencia completa. Los pilotos posteriores y los informes completos identificados por fecha se conservan con sus límites.
+
+### G.7. Pruebas, notebooks y consumo
+
+He ejecutado 309 pruebas offline: 82 históricas y 227 de V4, con un 97,33 % de cobertura de líneas en src/v4. Compruebo estados, identidad documental, citas, errores parciales, caché, exportación, semáforo, gráficos y navegación sin consumo API. El porcentaje de cobertura describe líneas ejecutadas; no es exactitud contractual.
+
+He actualizado cuatro notebooks: comparación, visualización, benchmark y evaluación. Cada uno completa cuatro celdas de código localmente, sin errores ni nuevas llamadas API. Incluyo preparación para Colab, pero no afirmo haber repetido allí esta nueva fase. Las evidencias anteriores de Colab siguen vinculadas a la versión que realmente muestran.
+
+Los cuadernos leen la comparación registrada y los informes versionados. Puedo comprobar cómo se construye el semáforo y el gráfico sin preparar otra vez el corpus ni compartir claves. Para consultas nuevas necesito el corpus verificado y credenciales configuradas en el servidor.
+
+![Exportación HTML de las salidas reales del notebook V4 ejecutado en Jupyter local. No es una captura de Colab.](evidencias/v4_2026_12_06/06_notebook_ejecucion_local.png)
+
+### G.8. Despliegue, evidencias y límites de entrega
+
+He mantenido cloud_app.py como entrada de Streamlit Cloud y actualizado su destino a la interfaz V4. requirements.txt incluye las dependencias de visualización y validación. Las claves permanecen en Secrets; el corpus se prepara y verifica por hash antes de abrir la aplicación. streamlit_app.py conserva la consulta histórica como entrada independiente.
+
+Las capturas de esta ampliación proceden de Safari local. La tabla muestra una ejecución real guardada y recargada sin API; no la presento como una consulta nueva en el momento de la captura. El clip de evidencias es un montaje de esas capturas, sin voz, no una grabación continua ni una prueba de latencia. Registro procedencia y hashes en el manifiesto de evidencias.
+
+Publico un prototipo académico de comparación documental. Mantengo pendientes mi revisión personal, la revisión semántica completa y una evaluación externa. La interfaz no ofrece una recomendación ni confirma una póliza individual. La disponibilidad de las API, la interpretación de modalidades y la variación de ediciones siguen siendo límites relevantes.
+
+Mis referencias de esta ampliación son las ediciones contractuales del catálogo, el manifiesto de logos oficiales, los informes V4 y las bibliotecas Streamlit, Plotly, pandas, Pydantic y ReportLab, con versiones fijadas en los requisitos. Mantengo los flujos de arquitectura en Mermaid y el apoyo de IA declarado en esta memoria.

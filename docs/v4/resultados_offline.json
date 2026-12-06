@@ -12,18 +12,16 @@
     "errores": 0
   },
   "v4_offline": {
-    "tests": 182,
-    "passed": 182,
-    "coverage_percent": 87,
+    "tests": 227,
+    "passed": 227,
+    "coverage_percent": 97.33,
     "alcance": "Pruebas de implementación con fixtures sintéticas y adaptadores; no es exactitud documental ni benchmark live."
   },
   "release_aprobada": false,
   "pendiente": [
-    "Cobertura crítica >=90 %",
-    "Evaluación documental reservada",
-    "Revisión visual en tres tamaños",
-    "Benchmark real acotado",
-    "Memoria V4 y actualización audiovisual"
+    "Revisión personal de autora y fidelidad semántica V4",
+    "Adjudicación de anotación de asistencia a personas de Línea Directa",
+    "Evaluación externa e independencia de nuevos casos"
   ],
   "dependencias": {
     "streamlit": "1.67.0",
@@ -41,5 +39,11 @@
     "lectura_columnas_v2.jsonl": "e62bd8e7b847bd82e9d3f3f7ab3285ab35df018c04d35032c0e60654227758f0",
     "fragmentos.jsonl": "24d7112521eba9ee94edaeb05802b9d2ec996c97a73100eb65e0417890808065",
     "paginas.jsonl": "bfcc91f00f6054d15f3b93fa40e9d6391624f8710af2110d80892958e9c7b761"
-  }
+  },
+  "all_tests": {
+    "passed": 309,
+    "duration_seconds": 10.61,
+    "api_calls": 0
+  },
+  "scope_current": "Publico consulta y comparativa visual. Retiro la recomendación de la interfaz; conservo su código probado como experimento no desplegado."
 }

@@ -1,0 +1,479 @@
+{
+  "query_id": "f1386537a367267056d3442d7b0d47ad825e946cf2cf2c7ed89216c55e8cd4b4",
+  "question": "Si el vehículo queda inmovilizado en España y no puede repararse el mismo día, ¿qué alojamiento en hotel se describe para sus ocupantes? Conservo requisitos, opciones no acumulables, límites y modalidad.",
+  "criteria": [
+    {
+      "criterion_id": "hotel",
+      "family": "Movilidad",
+      "label": "Hotel",
+      "definition": "Alojamiento por inmovilización: modalidad, umbral, duración y opciones excluyentes",
+      "synonyms": [
+        "hotel",
+        "alojamiento"
+      ],
+      "kind": "boolean",
+      "unit": null,
+      "direction": "presence",
+      "utility_min": null,
+      "utility_max": null,
+      "exploratory": false
+    }
+  ],
+  "products": [
+    {
+      "product_id": "mutua_todo_riesgo",
+      "label": "Mutua Madrileña · Todo Riesgo",
+      "modality_id": "sin_concretar",
+      "version": "2605TRI / MG4_007_2605",
+      "document_ids": [
+        "mutua_todo_riesgo"
+      ]
+    },
+    {
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "label": "MAPFRE · ME000Q",
+      "modality_id": "sin_concretar",
+      "version": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+      "document_ids": [
+        "mapfre_corporativo_0900ab44c391e066"
+      ]
+    },
+    {
+      "product_id": "allianz_auto",
+      "label": "Allianz · Auto",
+      "modality_id": "sin_concretar",
+      "version": "No localizada",
+      "document_ids": [
+        "allianz_auto"
+      ]
+    },
+    {
+      "product_id": "axa_direct_mi_coche",
+      "label": "Direct (AXA) · Mi Coche",
+      "modality_id": "sin_concretar",
+      "version": "V02/Marzo/2021",
+      "document_ids": [
+        "axa_direct_mi_coche"
+      ]
+    },
+    {
+      "product_id": "generali_genesis_auto_enero2026",
+      "label": "Génesis (Generali) · Auto",
+      "modality_id": "sin_concretar",
+      "version": "GEYX0126/GEN / GEN52061 01/2026",
+      "document_ids": [
+        "generali_genesis_auto_enero2026"
+      ]
+    },
+    {
+      "product_id": "linea_directa_generales",
+      "label": "Línea Directa · Generales y complementarias",
+      "modality_id": "sin_concretar",
+      "version": "0045 / Enero2026; 012 / Marzo2025",
+      "document_ids": [
+        "linea_directa_generales",
+        "linea_directa_complementarias"
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "product_id": "mutua_todo_riesgo",
+      "modality_id": "sin_concretar",
+      "criterion_id": "hotel",
+      "status": "CONDITIONAL",
+      "value": null,
+      "unit": null,
+      "conditions": [
+        "Si el vehículo no puede repararse el mismo día, los ocupantes pueden optar entre los gastos de hotel y el transporte al domicilio; son alternativas, no acumulables.",
+        "El hotel debe estar en la misma localidad del taller de reparación.",
+        "El límite de los gastos de alojamiento es el establecido en las Condiciones Particulares.",
+        "La modalidad del producto no está especificada; el resumen de coberturas indica que deben consultarse las coberturas contratadas en las Condiciones Particulares.",
+        "El resumen indica para España 60 € por persona y día, con un máximo de 3 días, pero no aclara si ese límite rige para la modalidad sin concretar."
+      ],
+      "exclusions": [],
+      "evidence_ids": [
+        "P0C0E1",
+        "P0C0E1:2",
+        "P0C0E2",
+        "P0C0E2:2"
+      ],
+      "explanation": "Se describe alojamiento hotelero condicionado a que el vehículo no pueda repararse el mismo día y a elegirlo en lugar del transporte al domicilio. La evidencia detallada remite el límite a las Condiciones Particulares; aunque el resumen informa 60 € por persona y día durante un máximo de 3 días en España, la modalidad concreta no está especificada.",
+      "validation_status": "literal_checked"
+    },
+    {
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "modality_id": "sin_concretar",
+      "criterion_id": "hotel",
+      "status": "NOT_COMPARABLE",
+      "value": null,
+      "unit": null,
+      "conditions": [],
+      "exclusions": [],
+      "evidence_ids": [
+        "P1C0E1",
+        "P1C0E5"
+      ],
+      "explanation": "La evidencia del hotel corresponde a Asistencia en Viaje, pero la modalidad solicitada figura como «sin_concretar» y no se especifica cómo se relaciona con esa cobertura. La regla de hotel describe una prestación sustitutiva de otras opciones, sujeta a un mínimo de 50 km del domicilio habitual, hasta 3 noches y 50 euros por asegurado y noche. La condición sobre reparación el mismo día aparece en la evidencia del vehículo de sustitución, no en la regla de alojamiento; por ello no se equiparan ambas prestaciones ni modalidades.",
+      "validation_status": "literal_checked"
+    },
+    {
+      "product_id": "allianz_auto",
+      "modality_id": "sin_concretar",
+      "criterion_id": "hotel",
+      "status": "NOT_COMPARABLE",
+      "value": null,
+      "unit": null,
+      "conditions": [
+        "La asistencia en carretera figura como cobertura ampliable/opcional; no se especifica la modalidad contratada para este producto.",
+        "Si se aplica esta prestación, contempla hotel de cuatro estrellas o similar, cerca del taller y en régimen de alojamiento, cuando el vehículo se avería durante la noche o la reparación conlleva más de un día.",
+        "Límite: máximo de tres días en España y cinco en el extranjero. El hotel por accidente producido durante la noche es compatible con el retorno al domicilio al día siguiente."
+      ],
+      "exclusions": [],
+      "evidence_ids": [
+        "P2C0E5",
+        "P2C0E1"
+      ],
+      "explanation": "La condición planteada coincide con una de las circunstancias descritas para el alojamiento, pero el documento identifica la asistencia en carretera como ampliable/opcional y la modalidad contratada no está especificada. Por ello no se puede determinar si esta prestación está incluida en la póliza concreta.",
+      "validation_status": "literal_checked"
+    },
+    {
+      "product_id": "axa_direct_mi_coche",
+      "modality_id": "sin_concretar",
+      "criterion_id": "hotel",
+      "status": "CONDITIONAL",
+      "value": null,
+      "unit": null,
+      "conditions": [
+        "La opción de hotel se ofrece a los ocupantes asegurados presentes cuando ocurrió la inmovilización, si el incidente sucede a más de 100 km del domicilio del asegurado.",
+        "Pueden esperar en un hotel hasta el fin de la reparación: máximo 3 noches y 300 euros por siniestro, impuestos incluidos, para alojamiento y desayuno.",
+        "El hotel es una de dos opciones excluyentes: la otra es trasladar a los ocupantes al lugar que designe el asegurado, con un coste máximo de 300 euros por siniestro, impuestos incluidos.",
+        "La modalidad indicada es Mi Coche; el documento no permite determinar si corresponde a la modalidad sin concretar de la consulta.",
+        "El texto aportado no establece como condición que la reparación no pueda terminar el mismo día."
+      ],
+      "exclusions": [],
+      "evidence_ids": [
+        "P3C0E1"
+      ],
+      "explanation": "Se describe alojamiento hotelero condicionado a que el incidente ocurra a más de 100 km del domicilio, con límites de 3 noches y 300 euros por siniestro, e incompatible con la opción de traslado. La evidencia identifica la prestación bajo “Mi Coche”, pero no especifica que esa modalidad sea la modalidad sin concretar consultada; por ello, no puede afirmarse su equivalencia.",
+      "validation_status": "literal_checked"
+    },
+    {
+      "product_id": "generali_genesis_auto_enero2026",
+      "modality_id": "sin_concretar",
+      "criterion_id": "hotel",
+      "status": "NOT_COMPARABLE",
+      "value": null,
+      "unit": null,
+      "conditions": [
+        "Si el vehículo queda inmovilizado por avería o accidente y no puede repararse en el día o la reparación supera 2 horas, y los ocupantes deciden no proseguir el viaje, se cubren alojamiento y desayuno hasta 4 noches, con un máximo de 61 euros por persona y noche, en hotel de 3 estrellas en España.",
+        "No se puede utilizar esta garantía si se utiliza la de traslado, repatriación o prosecución de viaje de los ocupantes.",
+        "La modalidad del producto no está concretada y la evidencia no indica si esta regla se aplica a todas las modalidades."
+      ],
+      "exclusions": [],
+      "evidence_ids": [
+        "P4C0E1",
+        "P4C0E4"
+      ],
+      "explanation": "La evidencia describe el alojamiento y sus requisitos y excluye su uso junto con la garantía de traslado, repatriación o prosecución de viaje. Como la modalidad indicada es «sin_concretar» y no consta que esta regla sea común a todas las modalidades, no se puede atribuirla a una modalidad determinada.",
+      "validation_status": "literal_checked"
+    },
+    {
+      "product_id": "linea_directa_generales",
+      "modality_id": "sin_concretar",
+      "criterion_id": "hotel",
+      "status": "CONDITIONAL",
+      "value": null,
+      "unit": null,
+      "conditions": [
+        "Aplica si el vehículo queda inmovilizado en España por avería, accidente, hurto o robo y la reparación no puede efectuarse el mismo día del percance.",
+        "El asegurado puede optar por alojamiento en hotel de hasta 4 estrellas durante un máximo de 4 noches; es una prestación no acumulable con las otras opciones descritas."
+      ],
+      "exclusions": [],
+      "evidence_ids": [
+        "P5C0E2"
+      ],
+      "explanation": "La evidencia describe la opción de alojamiento para los ocupantes asegurados bajo las condiciones indicadas. La modalidad del producto no está concretada; por tanto, el dato no permite afirmar qué modalidad específica se aplica.",
+      "validation_status": "literal_checked"
+    }
+  ],
+  "evidence_registry": [
+    {
+      "source_id": "P0C0E1",
+      "document_id": "mutua_todo_riesgo",
+      "product_id": "mutua_todo_riesgo",
+      "modality_id": "sin_concretar",
+      "version": "2605TRI / MG4_007_2605",
+      "page_pdf": 18,
+      "excerpt": "Cuando el vehículo no pueda repararse en el mismo día En este caso podrá optar entre: a) Gastos de hotel. Los gastos de alojamiento en un hotel en la misma localidad del taller de reparación hasta el límite establecido en las Condiciones Particulares.",
+      "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+      "chunk_id": "mutua_todo_riesgo:p18:c2",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe"
+    },
+    {
+      "source_id": "P0C0E1:2",
+      "document_id": "mutua_todo_riesgo",
+      "product_id": "mutua_todo_riesgo",
+      "modality_id": "sin_concretar",
+      "version": "2605TRI / MG4_007_2605",
+      "page_pdf": 18,
+      "excerpt": "b) Transporte al domicilio. Se realizará hasta el domicilio declarado en póliza o hasta el lugar de destino del viaje, siempre que en este último caso los gastos de traslado sean inferiores a los del regreso a dicho domicilio.",
+      "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+      "chunk_id": "mutua_todo_riesgo:p18:c2",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe"
+    },
+    {
+      "source_id": "P0C0E2",
+      "document_id": "mutua_todo_riesgo",
+      "product_id": "mutua_todo_riesgo",
+      "modality_id": "sin_concretar",
+      "version": "2605TRI / MG4_007_2605",
+      "page_pdf": 5,
+      "excerpt": "Consulte las coberturas contratadas en las Condiciones Particulares.",
+      "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+      "chunk_id": "mutua_todo_riesgo:p5:c3",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe"
+    },
+    {
+      "source_id": "P0C0E2:2",
+      "document_id": "mutua_todo_riesgo",
+      "product_id": "mutua_todo_riesgo",
+      "modality_id": "sin_concretar",
+      "version": "2605TRI / MG4_007_2605",
+      "page_pdf": 5,
+      "excerpt": "Gastos de hotel en España: 60€ por persona y día, máximo de 3 días.",
+      "source_url": "https://www.mutua.es/digital/webcontent/14591605094582605TRI%2BCCGG%2BCoche%2BTODO%2BRIESGO.pdf",
+      "chunk_id": "mutua_todo_riesgo:p5:c3",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe"
+    },
+    {
+      "source_id": "P1C0E1",
+      "document_id": "mapfre_corporativo_0900ab44c391e066",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "modality_id": "sin_concretar",
+      "version": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+      "page_pdf": 51,
+      "excerpt": "Si el asegurado optara, en lugar de las prestaciones de los apartados 5, 6 y 7, por esperar en la localidad del taller al que ha sido remolcado el vehículo, a que éste sea reparado, la Aseguradora se encargará de su alojamiento hasta la conclusión de la reparación, durante un máximo de 3 noches con límite de 50 euros por asegurado y noche. El asegurado no podrá optar por esta prestación cuando la contingencia se produzca a una distancia inferior a 50 km. del domicilio habitual.",
+      "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+      "chunk_id": "mapfre_corporativo_0900ab44c391e066:p51:c1",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe"
+    },
+    {
+      "source_id": "P1C0E5",
+      "document_id": "mapfre_corporativo_0900ab44c391e066",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "modality_id": "sin_concretar",
+      "version": "ME000Q / Febrero2026 / CG AUTOS1500-05-AUT-NSE ED.02-26 / S200100",
+      "page_pdf": 62,
+      "excerpt": "La Aseguradora facilitará al asegurado en España, un vehículo turismo de sustitución en régimen de alquiler durante la inmovilización del vehículo asegurado, por la reparación de los daños ocasionados, siempre que no puedan ser reparados en la misma jornada, a consecuencia de los siniestros cubiertos por las coberturas siguientes:",
+      "source_url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+      "chunk_id": "mapfre_corporativo_0900ab44c391e066:p62:c1",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe"
+    },
+    {
+      "source_id": "P2C0E5",
+      "document_id": "allianz_auto",
+      "product_id": "allianz_auto",
+      "modality_id": "sin_concretar",
+      "version": "No localizada",
+      "page_pdf": 2,
+      "excerpt": "Asistencia en carretera (cobertura ampliable/opcional)",
+      "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+      "chunk_id": "allianz_auto:p2:c12",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe"
+    },
+    {
+      "source_id": "P2C0E1",
+      "document_id": "allianz_auto",
+      "product_id": "allianz_auto",
+      "modality_id": "sin_concretar",
+      "version": "No localizada",
+      "page_pdf": 10,
+      "excerpt": "A un hotel de cuatro estrellas o similar, localizado cerca del taller, en régimen de alojamiento si el vehículo se avería durante la noche o si la reparación conlleva más de un día (con un máximo de tres días en España y cinco en el extranjero). El hotel en caso de accidente producido durante la noche es compatible con el retorno al domicilio al día siguiente.",
+      "source_url": "https://www.allianz.es/content/dam/onemarketing/iberolatam/allianz-es/legal/pdf/productos/seguros-auto/az_auto_condicionado.pdf",
+      "chunk_id": "allianz_auto:p10:c2",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe"
+    },
+    {
+      "source_id": "P3C0E1",
+      "document_id": "axa_direct_mi_coche",
+      "product_id": "axa_direct_mi_coche",
+      "modality_id": "sin_concretar",
+      "version": "V02/Marzo/2021",
+      "page_pdf": 32,
+      "excerpt": "En caso de accidente y/o avería la Aseguradora ofrecerá a los asegurados ocupantes del vehículo en el momento del hecho inmovilizante las siguientes opciones: a. Trasladar a los ocupantes al lugar donde designe el asegurado con un coste máximo de 300 euros por siniestro, impuestos incluidos. Mi Coche b. O si el incidente ocurre a más de 100 kilómetros del domicilio del asegurado, este podrá optar por esperar al fin de la reparación del vehículo asegurado en un hotel durante un máximo de 3 noches y con un coste máximo de 300 euros por siniestro, impuestos incluidos, en concepto de alojamiento y desayuno. Ambas opciones son excluyentes.",
+      "source_url": "https://www.directseguros.es/documents/38536/10956248/condiciones_generales_seguro_mi-coche-direct.pdf/5c399ffc-7cd8-9dac-3398-08592270c65f?t=1656314481878",
+      "chunk_id": "axa_direct_mi_coche:p32:c1",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe"
+    },
+    {
+      "source_id": "P4C0E1",
+      "document_id": "generali_genesis_auto_enero2026",
+      "product_id": "generali_genesis_auto_enero2026",
+      "modality_id": "sin_concretar",
+      "version": "GEYX0126/GEN / GEN52061 01/2026",
+      "page_pdf": 23,
+      "excerpt": "1.6. Gastos de hotel Cuando a causa de avería o accidente el vehículo no pueda repararse en el día o sea superior a 2 horas, y si los ocupantes del vehículo han decidido no proseguir su viaje, el asegurador se",
+      "source_url": "https://www.genesis.es/media/9601/download",
+      "chunk_id": "generali_genesis_auto_enero2026:p23:c3",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe"
+    },
+    {
+      "source_id": "P4C0E4",
+      "document_id": "generali_genesis_auto_enero2026",
+      "product_id": "generali_genesis_auto_enero2026",
+      "modality_id": "sin_concretar",
+      "version": "GEYX0126/GEN / GEN52061 01/2026",
+      "page_pdf": 24,
+      "excerpt": "hará cargo de sus gastos de alojamiento y desayuno en un hotel, por el máximo de 4 noches y un importe por noche de 61 euros por persona en hotel de 3 estrellas en España y 4 en el extranjero. En el supuesto de robo, deberá acreditarse la inmediata presentación de una denuncia ante las autoridades competentes, para tener derecho a esta garantía. No se podrá hacer uso de esta garantía en caso de que se utilice la garantía gastos de traslado, repatriación o prosecución de viaje de los ocupantes del vehículo accidentado, averiado o robado.",
+      "source_url": "https://www.genesis.es/media/9601/download",
+      "chunk_id": "generali_genesis_auto_enero2026:p24:c1",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe"
+    },
+    {
+      "source_id": "P5C0E2",
+      "document_id": "linea_directa_complementarias",
+      "product_id": "linea_directa_generales",
+      "modality_id": "sin_concretar",
+      "version": "012 / Marzo2025",
+      "page_pdf": 7,
+      "excerpt": "En caso de inmovilización del vehículo a consecuencia de una avería, accidente, hurto o robo y si la reparación no pudiera efectuarse el mismo día del percance, el asegurado podrá optar entre las siguientes prestaciones no acumulables: a Alojamiento en un hotel de hasta 4 estrellas durante un máximo de 4 noches.",
+      "source_url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+      "chunk_id": "linea_directa_complementarias:p7:c1",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe"
+    }
+  ],
+  "errors": [],
+  "corpus_version": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe",
+  "schema_version": "4.0.0",
+  "created_at": "2026-12-06T15:38:46.404238+00:00",
+  "provider_metadata": [
+    {
+      "provider_requested": "openai",
+      "provider_used": "openai",
+      "attempt": 1,
+      "latency_ms": 2750.605999999607,
+      "status": "ok",
+      "fallback_reason": null,
+      "cost_estimated_usd": 0.0006573,
+      "model": "gpt-6-luna",
+      "tokens_in": 4468,
+      "tokens_out": 421,
+      "tariff_date": "2026-12-06",
+      "product_id": "mutua_todo_riesgo",
+      "criterion_id": "hotel",
+      "query_id": "f1386537a367267056d3442d7b0d47ad825e946cf2cf2c7ed89216c55e8cd4b4",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe",
+      "schema_version": "4.0.0"
+    },
+    {
+      "provider_requested": "openai",
+      "provider_used": "openai",
+      "attempt": 1,
+      "latency_ms": 2727.8515420002805,
+      "status": "ok",
+      "fallback_reason": null,
+      "cost_estimated_usd": 0.0005276,
+      "model": "gpt-6-luna",
+      "tokens_in": 3451,
+      "tokens_out": 365,
+      "tariff_date": "2026-12-06",
+      "product_id": "mapfre_corporativo_0900ab44c391e066",
+      "criterion_id": "hotel",
+      "query_id": "f1386537a367267056d3442d7b0d47ad825e946cf2cf2c7ed89216c55e8cd4b4",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe",
+      "schema_version": "4.0.0"
+    },
+    {
+      "provider_requested": "openai",
+      "provider_used": "openai",
+      "attempt": 1,
+      "latency_ms": 2093.837458998678,
+      "status": "ok",
+      "fallback_reason": null,
+      "cost_estimated_usd": 0.0006284000000000001,
+      "model": "gpt-6-luna",
+      "tokens_in": 4729,
+      "tokens_out": 311,
+      "tariff_date": "2026-12-06",
+      "product_id": "allianz_auto",
+      "criterion_id": "hotel",
+      "query_id": "f1386537a367267056d3442d7b0d47ad825e946cf2cf2c7ed89216c55e8cd4b4",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe",
+      "schema_version": "4.0.0"
+    },
+    {
+      "provider_requested": "openai",
+      "provider_used": "openai",
+      "attempt": 1,
+      "latency_ms": 3011.684499999319,
+      "status": "ok",
+      "fallback_reason": null,
+      "cost_estimated_usd": 0.000811,
+      "model": "gpt-6-luna",
+      "tokens_in": 5900,
+      "tokens_out": 442,
+      "tariff_date": "2026-12-06",
+      "product_id": "axa_direct_mi_coche",
+      "criterion_id": "hotel",
+      "query_id": "f1386537a367267056d3442d7b0d47ad825e946cf2cf2c7ed89216c55e8cd4b4",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe",
+      "schema_version": "4.0.0"
+    },
+    {
+      "provider_requested": "openai",
+      "provider_used": "openai",
+      "attempt": 1,
+      "latency_ms": 2617.7613340005337,
+      "status": "ok",
+      "fallback_reason": null,
+      "cost_estimated_usd": 0.0007135,
+      "model": "gpt-6-luna",
+      "tokens_in": 5070,
+      "tokens_out": 413,
+      "tariff_date": "2026-12-06",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "hotel",
+      "query_id": "f1386537a367267056d3442d7b0d47ad825e946cf2cf2c7ed89216c55e8cd4b4",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe",
+      "schema_version": "4.0.0"
+    },
+    {
+      "provider_requested": "openai",
+      "provider_used": "openai",
+      "attempt": 1,
+      "latency_ms": 2452.3968749999767,
+      "status": "ok",
+      "fallback_reason": null,
+      "cost_estimated_usd": 0.0007651,
+      "model": "gpt-6-luna",
+      "tokens_in": 5541,
+      "tokens_out": 422,
+      "tariff_date": "2026-12-06",
+      "product_id": "generali_genesis_auto_enero2026",
+      "criterion_id": "hotel",
+      "query_id": "f1386537a367267056d3442d7b0d47ad825e946cf2cf2c7ed89216c55e8cd4b4",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe",
+      "schema_version": "4.0.0"
+    },
+    {
+      "provider_requested": "openai",
+      "provider_used": "openai",
+      "attempt": 1,
+      "latency_ms": 1690.6086670005607,
+      "status": "ok",
+      "fallback_reason": null,
+      "cost_estimated_usd": 0.0005204000000000001,
+      "model": "gpt-6-luna",
+      "tokens_in": 4019,
+      "tokens_out": 237,
+      "tariff_date": "2026-12-06",
+      "product_id": "linea_directa_generales",
+      "criterion_id": "hotel",
+      "query_id": "f1386537a367267056d3442d7b0d47ad825e946cf2cf2c7ed89216c55e8cd4b4",
+      "corpus_hash": "d5234e904057be87c4d5fa4004f6348b122ac1527c2391cc18231c6da1c107fe",
+      "schema_version": "4.0.0"
+    }
+  ],
+  "mode": "documental"
+}

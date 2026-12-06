@@ -6,24 +6,30 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def app():return AppTest.from_file(str(ROOT/'streamlit_app_v4.py'),default_timeout=30).run()
 
-@pytest.mark.parametrize('view',['Inicio','Consulta inteligente','Comparador','Mi recomendación','Laboratorio Data Science','Sobre el proyecto'])
-def test_empty_views_no_api_and_footer(view):
+def test_two_tabs_no_api_and_footer():
     with patch('v4.llm_adapter.transport',side_effect=AssertionError('No consumo API al navegar')):
-        a=app();a.radio(key='v4_view').set_value(view).run()
+        a=app()
         assert not a.exception
+        assert [t.label for t in a.tabs]==['1 · Mi consulta','2 · Comparativa visual']
         assert any('v4-footer' in m.value for m in a.markdown)
+        assert len(a.text_area)==1
+        assert not a.slider
 
-def test_fixture_preferences_no_api():
-    with patch('v4.llm_adapter.transport',side_effect=AssertionError('No consumo API al cambiar pesos')):
-        a=app();a.button(key='v4_fixture').click().run();a.radio(key='v4_view').set_value('Mi recomendación').run()
-        assert not a.exception
-        a.slider(key='weight_movilidad').set_value(5).run()
-        assert not a.exception and a.session_state['v4_snapshot'].mode.startswith('SINT')
 
-def test_query_requires_confirmation():
-    a=app();a.radio(key='v4_view').set_value('Consulta inteligente').run()
+def test_fixture_visuals_no_api_or_recommendation():
+    with patch('v4.llm_adapter.transport',side_effect=AssertionError('No consumo API al dibujar')):
+        a=app();a.button(key='v4_fixture').click().run()
+        assert not a.exception and not a.slider
+        assert len(a.get('plotly_chart'))==2
+        assert 'product_id' not in a.dataframe[0].value.columns
+
+
+def test_empty_selection_prevents_comparison():
+    a=app();a.multiselect(key='v4_products').set_value([]).run()
     assert a.button(key='v4_submit').disabled
 
-def test_fixture_comparison_exports():
-    a=app();a.button(key='v4_fixture').click().run();a.radio(key='v4_view').set_value('Comparador').run()
-    assert not a.exception and len(a.dataframe)>=1
+
+def test_topic_updates_default_criteria_without_api():
+    a=app();a.selectbox(key='v4_topic').set_value('Robo').run()
+    assert not a.exception
+    assert a.multiselect(key='criteria_Robo').value==['robo_total','robo_parcial','accesorios']

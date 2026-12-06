@@ -1,3 +1,20 @@
+# Mi comparativa visual V4
+
+Soy Araceli Fradejas Muñoz. Mi entrega activa tiene dos pestañas: consulta narrativa por compañía y comparación documental con tabla semáforo, logos, mapa de calor y barras. He retirado de la interfaz la recomendación y el radar tras revisar su utilidad. Conservo el cálculo multicriterio probado como experimento técnico, sin presentarlo como función activa.
+
+La memoria canónica recoge esta fase en el Anexo G. Registro 309 pruebas offline y 97,33 % de cobertura de líneas de src/v4; no son fidelidad contractual. Los cuatro notebooks completan 16 celdas locales sin API. La evaluación reservada conserva 49/60 coincidencias de estado en OpenAI y 23/60 en Gemini, incluyendo 4 y 37 incidencias técnicas. La anotación de asistencia a personas de Línea Directa necesita adjudicación. No alcanzo el objetivo previo del 95 %.
+
+- [Memoria única](../Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf).
+- [Resultados y límites de proveedores](../../evaluation/v4/provider_benchmark.json).
+- [Pruebas offline](resultados_offline.json).
+- [Ejecución de notebooks](ejecucion_notebooks.json).
+- [Evidencias visuales](../evidencias/v4_2026_12_06/manifest.json).
+- [Procedencia de logos](../../assets/logos/sources.json).
+
+## Mi diseño técnico y el experimento inicial
+
+Las secciones siguientes documentan módulos implementados durante el desarrollo, incluido el experimento de recomendación retirado de la interfaz. No las presento como pantallas actuales.
+
 # Mi evolución V4: comparación documental y decisión explicable
 
 Soy Araceli Fradejas Muñoz. Con V4 amplío mi comparador para organizar hechos documentales y estudiar prioridades explícitas. Conservo el código y los resultados de V1–V3; esta ampliación utiliza entrypoints propios y no modifica el despliegue histórico.

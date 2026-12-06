@@ -1,5 +1,1 @@
 -r requirements.txt
-pydantic==2.14.4
-plotly==7.2.0
-pandas==3.1.1
-reportlab==5.1.3
