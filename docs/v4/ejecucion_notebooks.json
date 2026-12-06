@@ -1,34 +1,38 @@
 [
   {
+    "repositorio": "proyecto2-rag-condicionados",
     "notebook": "V4_01_Comparacion.ipynb",
     "executed_cells": 4,
     "errors": 0,
-    "seconds": 1.64,
-    "environment": "Python 3.12 local; no ejecución nueva en Colab",
-    "api_calls": 0
+    "seconds": 4.63,
+    "api_calls": 0,
+    "environment": "Kernel nuevo de Python 3.12 local; no es una nueva ejecución en Colab"
   },
   {
+    "repositorio": "proyecto2-rag-condicionados",
     "notebook": "V4_02_Visualizacion.ipynb",
     "executed_cells": 4,
     "errors": 0,
-    "seconds": 0.78,
-    "environment": "Python 3.12 local; no ejecución nueva en Colab",
-    "api_calls": 0
+    "seconds": 1.34,
+    "api_calls": 0,
+    "environment": "Kernel nuevo de Python 3.12 local; no es una nueva ejecución en Colab"
   },
   {
+    "repositorio": "proyecto2-rag-condicionados",
     "notebook": "V4_03_Benchmark_LLM.ipynb",
     "executed_cells": 4,
     "errors": 0,
     "seconds": 0.97,
-    "environment": "Python 3.12 local; no ejecución nueva en Colab",
-    "api_calls": 0
+    "api_calls": 0,
+    "environment": "Kernel nuevo de Python 3.12 local; no es una nueva ejecución en Colab"
   },
   {
+    "repositorio": "proyecto2-rag-condicionados",
     "notebook": "V4_04_Evaluacion.ipynb",
     "executed_cells": 4,
     "errors": 0,
-    "seconds": 0.76,
-    "environment": "Python 3.12 local; no ejecución nueva en Colab",
-    "api_calls": 0
+    "seconds": 0.83,
+    "api_calls": 0,
+    "environment": "Kernel nuevo de Python 3.12 local; no es una nueva ejecución en Colab"
   }
 ]

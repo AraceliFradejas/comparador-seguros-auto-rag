@@ -10,4 +10,4 @@ El fallback técnico se distingue de una abstención documental. Los errores tra
 
 No descargo enlaces propuestos por el LLM. Los enlaces de evidencias proceden de las páginas del corpus verificado y deben ser HTTPS. Escapo el texto externo en el PDF y neutralizo fórmulas de hoja de cálculo en el CSV. Mi HTML de cabecera y pie es estático y no interpola preguntas ni respuestas.
 
-La ejecución local no sustituye la comprobación de un despliegue V4 independiente. Antes de exposición pública revisaría autenticación o cuotas globales, presupuesto del proveedor y rendimiento bajo concurrencia. No he migrado ni sobrescrito el servicio V3.
+He comprobado V4 en la URL pública mediante cloud_app.py sobre main. Mi publicación es una demostración académica: los límites de sesión no son cuotas globales. Conservo como límites operativos la ausencia de autenticación de usuarios y de ensayo de carga comercial; configuro límites monetarios del proveedor fuera del repositorio. No presento este servicio como plataforma comercial validada.

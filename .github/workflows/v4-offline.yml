@@ -9,4 +9,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements-test-v4.txt
-      - run: python -m pytest tests -m 'not live' --cov=src/v4 --cov-report=term-missing
+      - run: python -m pytest tests -m 'not live' --cov=src/v4 --cov-report=term-missing --cov-fail-under=90
+      - run: python src/verificar_entrega.py

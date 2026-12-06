@@ -6,7 +6,7 @@ He construido un comparador que permite preguntar qué dicen los condicionados p
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Actualización V4 - 6 de diciembre de 2026.** He simplificado la aplicación a dos pestañas: consulta por compañía y comparativa visual con tabla semáforo, logos oficiales, mapa de calor y barras. He retirado recomendación y radar de la interfaz. Conservo 309 pruebas offline correctas (97,33 % de cobertura de líneas en src/v4), cuatro notebooks ejecutados localmente y los resultados de extracción de proveedores con sus fallos. Estos recuentos no certifican fidelidad contractual; mi revisión personal y el contraste semántico completo siguen pendientes.
+**Actualización V4 - 6 de diciembre de 2026.** He simplificado la aplicación a dos pestañas: consulta por compañía y comparativa visual con tabla semáforo, logos oficiales, mapa de calor y barras. He retirado recomendación y radar de la interfaz. Conservo 315 pruebas offline correctas (97,53 % de cobertura de líneas en src/v4), cuatro notebooks ejecutados localmente y los resultados de extracción de proveedores con sus fallos. Estos recuentos no certifican fidelidad contractual; documento el contraste posterior asistido y los límites de la revisión humana independiente.
 
 [Mi catálogo público](docs/catalogo_documental.md) · [Mi evaluación de recuperación](docs/memoria_comparador_rag.md#6-embeddings-y-recuperación-híbrida) · [Mi piloto de modelos](docs/memoria_comparador_rag.md#luna-sol-y-gemini) · [Mi generación y fallback](docs/memoria_comparador_rag.md#8-modelos-generativos-y-diseño-de-la-aplicación)
 
@@ -355,3 +355,9 @@ Conservo [mi diagnóstico V1](docs/memoria_comparador_rag.md#anexo-d-diagnóstic
 I preserve my V1 results and document [my V2 correction](docs/memoria_comparador_rag.md#anexo-e-corrección-v2-y-comprobación-pública). For distance questions, I retrieve up to twelve related pages, preserve column reading order, validate literal anchors and review the Luna draft with Sol. I have passed 82 code tests. I keep historical metrics tied to their original version; this known regression is not a new held-out evaluation.
 
 Registro [mi reproducción final](docs/comprobacion_reproducibilidad_final.json), [la reserva V2](docs/resultados_reserva_adicional_v2.json), [la reserva V3](docs/resultados_reserva_adicional_v3.json) y [la ejecución del notebook](docs/ejecucion_notebook_final.json).
+
+### Mi cierre técnico de entrega
+
+He cerrado la reproducción y las comprobaciones en [mi registro final](docs/entrega_final.json). Ejecuto `python src/verificar_entrega.py` para comprobar enlaces relativos, integridad de la memoria y limpieza de archivos. Mantengo los resultados históricos y documento por separado la [adjudicación posterior](evaluation/v4/adjudicacion_documental.json) y la [auditoría de citas](evaluation/v4/auditoria_citas_registradas.json). No interpreto estos controles como garantía de exactitud contractual universal.
+
+Conservo dos vídeos de evidencia técnica de Safari: [consulta de hotel con respuestas y fuentes](docs/evidencias/v4_2026_12_06/Consulta_real_hotel_Linea_Directa_vs_Direct.mp4) y [recorrido por tabla y gráficos](docs/evidencias/v4_2026_12_06/Recorrido_tabla_graficos_condiciones.mp4). Los capturo con cadencia variable; el segundo reutiliza la comparación registrada. Los guiones y el montaje de mi defensa permanecen en local.

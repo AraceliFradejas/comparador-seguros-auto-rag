@@ -958,13 +958,13 @@ He fijado 90 consultas: 30 de desarrollo y 60 de reserva. Son cinco reformulacio
 
 He mantenido errores técnicos dentro del denominador. Las respuestas HTTP 429 afectan especialmente a Gemini; no interpreto estos resultados como una medida pura de capacidad de razonamiento. Una coincidencia de estado no acredita fidelidad semántica. Necesito contrastar sujeto, modalidad, condiciones y límites con el PDF.
 
-He detectado una anotación discutible en asistencia a personas de Línea Directa: la referencia fija condicionado, pero algunas salidas señalan opcional. Conservo la anotación original, marco la necesidad de adjudicación y no vuelvo a etiquetar la reserva para mejorar el porcentaje. El objetivo previo del 95 % no se alcanza. No anuncio una exactitud del 95 % ni un prototipo certificado.
+He detectado una anotación discutible en asistencia a personas de Línea Directa: la referencia fija condicionado, pero algunas salidas señalan opcional. Conservo la anotación original y documento su adjudicación asistida en el cierre de este anexo; no vuelvo a etiquetar la reserva para mejorar el porcentaje. El objetivo previo del 95 % no se alcanza. No anuncio una exactitud del 95 % ni un prototipo certificado.
 
 En desarrollo, OpenAI coincide en 30/30 y Gemini en 25/30, con cinco errores técnicos. No traslado esos resultados a la reserva ni agrego las muestras. El primer piloto fue sobrescrito durante el desarrollo; no lo utilizo como evidencia completa. Los pilotos posteriores y los informes completos identificados por fecha se conservan con sus límites.
 
 ### G.7. Pruebas, notebooks y consumo
 
-He ejecutado 309 pruebas offline: 82 históricas y 227 de V4, con un 97,33 % de cobertura de líneas en src/v4. Compruebo estados, identidad documental, citas, errores parciales, caché, exportación, semáforo, gráficos y navegación sin consumo API. El porcentaje de cobertura describe líneas ejecutadas; no es exactitud contractual.
+En la primera integración ejecuté 309 pruebas offline: 82 históricas y 227 de V4, con un 97,33 % de cobertura de líneas en src/v4. En el cierre posterior alcanzo 315 pruebas y 97,53 %, como detallo al final del anexo. Compruebo estados, identidad documental, citas, errores parciales, caché, exportación, semáforo, gráficos y navegación sin consumo API. El porcentaje de cobertura describe líneas ejecutadas; no es exactitud contractual.
 
 He actualizado cuatro notebooks: comparación, visualización, benchmark y evaluación. Cada uno completa cuatro celdas de código localmente, sin errores ni nuevas llamadas API. Incluyo preparación para Colab, pero no afirmo haber repetido allí esta nueva fase. Las evidencias anteriores de Colab siguen vinculadas a la versión que realmente muestran.
 
@@ -976,8 +976,20 @@ Los cuadernos leen la comparación registrada y los informes versionados. Puedo 
 
 He mantenido cloud_app.py como entrada de Streamlit Cloud y actualizado su destino a la interfaz V4. requirements.txt incluye las dependencias de visualización y validación. Las claves permanecen en Secrets; el corpus se prepara y verifica por hash antes de abrir la aplicación. streamlit_app.py conserva la consulta histórica como entrada independiente. Tras el push he comprobado en Safari que la URL pública carga V4, sus logos y la comparativa registrada, sin nuevas llamadas API. Conservo esas capturas públicas por separado de las locales.
 
-Identifico las capturas locales y públicas en su manifiesto. La tabla muestra una ejecución real guardada y recargada sin API. El clip es un montaje de capturas, sin voz, no una grabación continua ni una prueba de latencia.
+Identifico las capturas locales y públicas en su manifiesto. La tabla muestra una ejecución real guardada y recargada sin API. El primer clip es un montaje de capturas, sin voz. Añado dos recorridos posteriores de navegación real en Safari: una consulta narrativa y la tabla con sus gráficos y fuentes. Los capturo con cadencia variable y reduzco pausas largas en el recorrido visual; no los utilizo para medir latencia.
 
 Publico un prototipo académico de comparación documental. Mantengo pendientes mi revisión personal, la revisión semántica completa y una evaluación externa. La interfaz no ofrece una recomendación ni confirma una póliza individual. La disponibilidad de las API, la interpretación de modalidades y la variación de ediciones siguen siendo límites relevantes.
 
 He documentado ediciones contractuales, procedencia de logos, bibliotecas e informes V4. Conservo los flujos Mermaid y mi declaración de asistencia de IA.
+
+### Cierre técnico y lectura de las discrepancias
+
+He revisado de forma asistida la discrepancia de Línea Directa frente al condicionado. La página PDF 4 de sus complementarias exige contratación expresa; las páginas 6 y 7 delimitan distancias y prestaciones. Por eso, bajo la prioridad de estados definida en V4, la asistencia a personas y el hotel se interpretan como opcionales, conservando además sus condiciones de ejecución. En MAPFRE, la página 28 también describe una ampliación contratada para responsabilidad civil como ciclista. Documento esta adjudicación posterior por separado: no cambio el gold congelado ni mejoro retrospectivamente las métricas de la reserva.
+
+El contraste también muestra una limitación concreta: una respuesta puede mencionar los 10 km de las islas y citar solo el comienzo de la cláusula, situado en la página anterior. La cita literal valida el fragmento, pero no todos los detalles de la explicación. Mantengo este ejemplo para explicar por qué no equiparo una coincidencia de estado con fidelidad contractual.
+
+Para cerrar la implementación he compartido el plazo y el presupuesto de llamadas entre extracción y reparación. Además, rechazo valores cuantitativos si no puedo acreditar cantidad, unidad y base en un mismo extracto. Este control es conservador: puede dejar sin comparar una cifra válida redactada de otra forma, pero evita tomar euros de una prestación o distancias de otro concepto como si fueran equivalentes.
+
+Conservo los errores HTTP 429 del benchmark de Gemini como incidencias técnicas históricas. Mi fallback acotado permite cambiar de proveedor ante un fallo transitorio; no cambia de proveedor para buscar una conclusión favorable. El cierre técnico y las comprobaciones reproducibles están registrados en docs/entrega_final.json. No afirmo haber alcanzado el objetivo documental previo del 95 %, ni sustituyo una revisión humana independiente por pruebas automáticas.
+
+En el cierre actual he ejecutado 315 pruebas sin API, con 97,53 % de cobertura de líneas en src/v4. He contrastado automáticamente 191 citas de los 180 registros de desarrollo y reserva contra las páginas del corpus, sin discrepancias literales; 46 registros son incidencias técnicas y no contienen una respuesta válida. Esta comprobación de citas no mide completitud ni interpretación semántica. Conservo el informe por caso en evaluation/v4/auditoria_citas_registradas.json.

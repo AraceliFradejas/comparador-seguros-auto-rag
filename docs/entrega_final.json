@@ -1,0 +1,149 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-06",
+  "estado": "Cierre técnico académico comprobado",
+  "alcance": "No presento una certificación comercial ni una garantía de predicción o fidelidad universal. Mi revisión personal, vídeo, presentación y envío académico son tareas distintas del cierre de código.",
+  "notebooks": [
+    {
+      "repositorio": "proyecto2-rag-condicionados",
+      "notebook": "01_rag_guiado_y_demostracion.ipynb",
+      "executed_cells": 15,
+      "errors": 0,
+      "seconds": 1.7,
+      "api_calls": 0,
+      "environment": "Kernel nuevo de Python 3.12 local; no es una nueva ejecución en Colab"
+    },
+    {
+      "repositorio": "proyecto2-rag-condicionados",
+      "notebook": "V4_01_Comparacion.ipynb",
+      "executed_cells": 4,
+      "errors": 0,
+      "seconds": 4.63,
+      "api_calls": 0,
+      "environment": "Kernel nuevo de Python 3.12 local; no es una nueva ejecución en Colab"
+    },
+    {
+      "repositorio": "proyecto2-rag-condicionados",
+      "notebook": "V4_02_Visualizacion.ipynb",
+      "executed_cells": 4,
+      "errors": 0,
+      "seconds": 1.34,
+      "api_calls": 0,
+      "environment": "Kernel nuevo de Python 3.12 local; no es una nueva ejecución en Colab"
+    },
+    {
+      "repositorio": "proyecto2-rag-condicionados",
+      "notebook": "V4_03_Benchmark_LLM.ipynb",
+      "executed_cells": 4,
+      "errors": 0,
+      "seconds": 0.97,
+      "api_calls": 0,
+      "environment": "Kernel nuevo de Python 3.12 local; no es una nueva ejecución en Colab"
+    },
+    {
+      "repositorio": "proyecto2-rag-condicionados",
+      "notebook": "V4_04_Evaluacion.ipynb",
+      "executed_cells": 4,
+      "errors": 0,
+      "seconds": 0.83,
+      "api_calls": 0,
+      "environment": "Kernel nuevo de Python 3.12 local; no es una nueva ejecución en Colab"
+    }
+  ],
+  "api_calls_this_closure": 0,
+  "memoria": {
+    "author": "Araceli Fradejas Muñoz",
+    "date": "2026-12-06",
+    "pages": 56,
+    "historical_pages_preserved": 46,
+    "sha256": "be7cddebd223ce48a9bf0e0d3337bdb882b7da690836f34c5a1de6db0d3b3180",
+    "source": "docs/memoria_comparador_rag.md",
+    "note": "Mantengo una sola memoria PDF con Anexo G. Los guiones audiovisuales y Word quedan fuera del repositorio."
+  },
+  "comandos": [
+    "python -m pytest tests -m 'not live' --cov=src/v4 --cov-fail-under=90",
+    "python src/verificar_entrega.py"
+  ],
+  "tests": {
+    "passed": 315,
+    "coverage_percent": 97.52747252747253,
+    "api_calls": 0
+  },
+  "benchmark_original": {
+    "openai_reserved": "49/60 coincidencias de estado, 4 incidencias técnicas",
+    "gemini_reserved": "23/60 coincidencias de estado, 37 incidencias técnicas",
+    "gold_frozen_sha256": "f0d1d5491d19d996e92c637c517a0963d10d6012069c0dadbfa210c651f468f1",
+    "documental_acceptance_95_percent": false
+  },
+  "adjudicacion": "evaluation/v4/adjudicacion_documental.json",
+  "auditoria_citas": {
+    "answers": 180,
+    "technical_errors": 46,
+    "citations": 191,
+    "literal_failures": 0
+  },
+  "limites": [
+    "La adjudicación posterior es asistida, no segunda revisión humana independiente.",
+    "Mantengo incidencias históricas y no altero la reserva para mejorar cifras.",
+    "Mi demo pública tiene límites por sesión, no garantías de capacidad comercial."
+  ],
+  "codigo_sha256": {
+    "src/auditar_catalogo.py": "9138daf47d38932c0b5c43925875c2f1d4fb76d91e42499f2cf9aa4490498dcb",
+    "src/auditar_citas_v4.py": "fc06c9e098d5e85f70e2e8e768861d4509c9a4a06e5d13f49a821e4fefe95748",
+    "src/cifrar_corpus.py": "559c14d73cbf75715ca284211ae32e5ab2c1dcd3d8a5302ae2233be4da29ec60",
+    "src/comparar_modelos_llm.py": "973eb96c61151af512c8aa3c6327deccd9aefcd4a92a8ae91b0ca8343162c481",
+    "src/comparar_rag_completo.py": "b75195d1565b4fa0b07e27585f82d38a6c1abd487dabcb758009853066fe790e",
+    "src/consulta_companias.py": "e3f5c3d88ec446ac73dbfb4c5e86218e42e50d2b45ec3a978b9e1e17ffeac15d",
+    "src/corpus_despliegue.py": "f469ee479282fed3a4b1de831b4a342c3b8196973ef90ab59e210c0bf1292419",
+    "src/descargar_embeddings.py": "c02c38fffd777e5c6e63205c347c76ac43b1f812f189beb2d22333ef2dcbc013",
+    "src/diagnosticar_distancias.py": "9c41d7f66826ff68fa47bcf62e5f45a400ce29568e0d7cb33c93636a95ad1cb7",
+    "src/evaluar_e2e.py": "f4a7226aac4c5d09a63a39ad74c5d7acc57dda1b0f2808cefae8ed13d3cef3ea",
+    "src/evaluar_interfaz.py": "29fc7027735e3f72340c0aa3e1bbf408c16d1c60ccf7fd1c0e6a2c1ea5333061",
+    "src/evaluar_mejora_recuperacion.py": "c9ea8b2b71aa27a9a39dd09314e6c8b2bc2f31123609dd282c035f3482756455",
+    "src/evaluar_recuperacion.py": "1d331ece65babf6f9cce25b480f391349c763578004c46531dd899168291538e",
+    "src/evaluar_vectorial.py": "3e5c3d5e1bce8439eaad3b1b24fecab8dfdcd42688804ad52fb4cf0109cd203a",
+    "src/generacion.py": "35f84841665376dbeda834a33cbf76542ca521db96ab1fd7e3ca92bc8f99c564",
+    "src/generar_ampliacion_v4.py": "b255904353db43b5996cb1ca073822b0d7e48188e0a28296a4fea230b28663b7",
+    "src/generar_informe_readme.py": "7c76ad6a7801c67dc2a3d87729b9d82bf2ec4eb46612af10ac7f23f2449f70d8",
+    "src/generar_memoria.py": "9183a6585954e229853ae4c019840cbf557177de6007ddbff2486d98f17451c3",
+    "src/graficos_readme.py": "94c1b152172c60fafed0849d0bd4595959127c8f1d730ec837d9962d3c689b7d",
+    "src/ingesta_multiformato.py": "3ea51f895a5cf5d6a45ec2410798f35369b4fef7f6480b398b324394574994e3",
+    "src/preparar_lectura_columnas.py": "5b30daef699f99d3f7403b45ecc166b69dfb70f73a5069dec25884b314a7b4fe",
+    "src/probar_generacion.py": "c58828f4a28416ac76a83ae12c5ee1270fe6ddce0cd79572849d58db138a4f53",
+    "src/recuperacion.py": "cbac687c25bbbcb78103559951f3e1bc685a7d1917f2d0972ae3c6fa9ededc17",
+    "src/recuperacion_distancias.py": "0262bfac1319763291a99b9f6606c38698a40d6fd56b442115b069119eaf303c",
+    "src/recuperacion_mejorada.py": "f87640039c508a5b156c2a9e7e763125009f27e26191c35bf59d3e855f588507",
+    "src/v4/__init__.py": "5e097a339d481c9c916e6b4470a39a73211828b17e7616cc968cebb540bd2b93",
+    "src/v4/charts.py": "455fa65d286c97fdebbff21f94a8e2e44aef5cbcff9fcb7606f6239317b2a6a2",
+    "src/v4/comparison.py": "02f6e915c1fe6e1b9676b50b89a4affbc5fbf526cd92badaa51e840756c0de63",
+    "src/v4/criteria.py": "9a9d1b223835a4a8791df320a5c183b238deb7331e07425af945cd3f74c390aa",
+    "src/v4/evidence_validator.py": "ec85ae003e5d3e8168933f87313e1fb001a7f319da5831f7f4f3c7973884412a",
+    "src/v4/export.py": "0dfdfd4ab1586d0dfc4f27ef598781f9e2e3dc44e331e3a606b79976e6ee6fdb",
+    "src/v4/fixtures.py": "df1993451fafb8faee3b935963d328430b0bde6d04cc32335da20ec5befa0713",
+    "src/v4/llm_adapter.py": "5a93159234f5156e756082c94b4266719da8a32f63afdf18987433247f9e43b5",
+    "src/v4/normalization.py": "1f20977506d2a8fb94140d17156f2158b33d5fd4b73a493f58e6afc55f02647d",
+    "src/v4/orchestrator.py": "b0ac8db22aaaa53b2b13b55e76d12daeb495897e98f164e79e7a5d67302e49a6",
+    "src/v4/rag_adapter.py": "02e41dba52f980460ba1f9d937c6df5db97a9464570e6d745dd90666ce34deb2",
+    "src/v4/schemas.py": "88003bcdad0fba20446f2d56c31a80e91fc4aca59566a90f4499113e5161679c",
+    "src/v4/scoring.py": "03f46dcc43df2e35e32806e96575be08f513effdfab45dc364f7dd9b7ca55c81",
+    "src/v4/telemetry.py": "82d76e3e7330adc0727293ee61057b499c07a2d7d95e3b70c544d83973f34e1d",
+    "src/validacion_citas.py": "aaf5f2513cac115e82d11538b73b963776d15e89cec6ed8f65a7996ae215272e",
+    "src/vectorial.py": "1937fd3e9dd17d300afd8544ed59adafa4c23826de53c0b8b2d163440f51bfd0",
+    "src/verificar_entrega.py": "cce0cfd6913ce990caa134912e8cf6798b846560badeeb17ba0c6c6300d0b05c"
+  },
+  "integridad": {
+    "autora": "Araceli Fradejas Muñoz",
+    "resultado": "correcto",
+    "enlaces_locales": 169,
+    "memoria_sha256": "be7cddebd223ce48a9bf0e0d3337bdb882b7da690836f34c5a1de6db0d3b3180",
+    "api_calls": 0,
+    "alcance": "Integridad de archivos, enlaces relativos y limpieza; no verifico disponibilidad de webs externas ni fidelidad semántica."
+  },
+  "clean_checkout": {
+    "passed": 307,
+    "skipped": 8,
+    "coverage_percent": 95.74,
+    "api_calls": 0,
+    "scope": "Compruebo una copia sin corpus en claro ni claves; las ocho pruebas omitidas requieren el corpus local."
+  }
+}

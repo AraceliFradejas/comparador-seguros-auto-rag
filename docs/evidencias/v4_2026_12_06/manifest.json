@@ -50,5 +50,21 @@
       "07_streamlit_publico_v4.png",
       "08_semaforo_publico_registrado.png"
     ]
-  }
+  },
+  "motion_captures": [
+    {
+      "file": "Consulta_real_hotel_Linea_Directa_vs_Direct.mp4",
+      "sha256": "e541f374cc5da1f97e35088d28e1e955b79ecf7c8b26136fb8686338baea57f7",
+      "origin": "Safari, aplicación pública",
+      "capture": "Capturo fotogramas reales durante la navegación, con cadencia variable. No es una medida de latencia.",
+      "scope": "Consulta narrativa nueva: hotel Línea Directa frente a Direct, con requisitos; no afirmo superioridad general."
+    },
+    {
+      "file": "Recorrido_tabla_graficos_condiciones.mp4",
+      "sha256": "29eb769337f1692f885dcdf3a213103d8d5a92642e2d801d1a0925698b2924e1",
+      "origin": "Safari, aplicación pública",
+      "capture": "Capturo fotogramas reales durante la navegación, con cadencia variable. No es una medida de latencia.",
+      "scope": "Comparación de hotel previamente registrada: tabla, mapa de calor, barras, condiciones y fuentes. Sin nuevas llamadas API; reduzco pausas largas."
+    }
+  ]
 }

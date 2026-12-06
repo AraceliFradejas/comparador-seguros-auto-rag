@@ -57,3 +57,26 @@ def test_quantitative_fact_literal_and_units(comparison):
     assert validate_fact(fact,product,c,[hit],'h','P')[0].value==300
     for update in [{'unit':'EUR/persona'},{'value':301},{'value':'300'}]:
         with pytest.raises(ValueError):validate_fact(dict(fact,**update),product,c,[hit],'h','P')
+
+@pytest.mark.parametrize('quote',[
+    'El radio máximo es 300 kilómetros por siniestro, en mi ejemplo.',
+    'El máximo es 300 euros por persona; no indico un límite por siniestro.',
+    'El límite es 1300 euros por siniestro y la distancia es 300 km.',
+    'El límite es 300.50 euros por siniestro, no trescientos exactos.',
+])
+def test_quantity_does_not_borrow_number_or_basis(comparison,quote):
+    c=Criterion(criterion_id='n',family='E',label='Límite',definition='Euros por siniestro',kind='money',unit='EUR/siniestro',direction='higher',utility_min=0,utility_max=600)
+    hit={'document_id':'A','page_pdf':1,'text':quote,'source_url':'https://example.org/fixture'}
+    fact={'criterion_id':'n','status':'INCLUDED','value':300,'unit':c.unit,'conditions':[],'exclusions':[],
+          'supports':[{'source_id':'E1','excerpt':quote}],'explanation':'Ejemplo'}
+    with pytest.raises(ValueError):validate_fact(fact,comparison.products[0],c,[hit],'h','P')
+
+def test_nights_are_not_days(comparison):
+    c=Criterion(criterion_id='n',family='E',label='Duración',definition='Días de hotel',kind='duration',unit='dias',direction='higher',utility_min=0,utility_max=10)
+    quote='Mi ejemplo prevé un máximo de 4 noches de hotel.'
+    hit={'document_id':'A','page_pdf':1,'text':quote,'source_url':'https://example.org/fixture'}
+    fact={'criterion_id':'n','status':'INCLUDED','value':4,'unit':'dias','conditions':[],'exclusions':[],
+          'supports':[{'source_id':'E1','excerpt':quote}],'explanation':'Ejemplo'}
+    with pytest.raises(ValueError):validate_fact(fact,comparison.products[0],c,[hit],'h','P')
+    c=c.model_copy(update={'unit':'noches'})
+    assert validate_fact(dict(fact,unit='noches'),comparison.products[0],c,[hit],'h','P')[0].value==4

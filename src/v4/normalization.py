@@ -1,8 +1,14 @@
 """Conservo intentos rechazados y permito una sola reparación con las mismas evidencias."""
 from .llm_adapter import extract
+from .llm_adapter import Budget, Policy
+import time
 from .evidence_validator import validate_fact
 
 def extract_validated(task,evidence,config,product,criterion,hits,version,prefix,**kwargs):
+    # Comparto plazo y llamadas entre extracción y reparación también fuera de la UI.
+    policy=kwargs.setdefault('policy',Policy())
+    kwargs.setdefault('budget',Budget(policy.max_calls))
+    kwargs.setdefault('start',kwargs.get('clock',time.monotonic)())
     logs=[];rejections=[]
     for attempt in range(2):
         request=dict(task)

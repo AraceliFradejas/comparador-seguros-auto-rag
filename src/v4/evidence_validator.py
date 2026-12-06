@@ -4,6 +4,24 @@ from urllib.parse import urlparse
 from validacion_citas import normalize
 from .schemas import Evidence, CoverageCell, Status
 
+def quantity_supported(value,criterion,registry):
+    """Exijo cantidad y unidad juntas, y base explícita; no certifico el significado."""
+    number=re.escape(format(float(value),'g')).replace(r'\.',r'[.,]')
+    unit=(criterion.unit or '').partition('/')[0]
+    units={('money','EUR'):r'(?:euros?|eur|€)',
+           ('distance','km'):r'(?:km|kil[oó]metros?)',
+           ('duration','dias'):r'd[ií]as?',('duration','noches'):r'noches?'}
+    suffix=units.get((criterion.kind,unit))
+    if not suffix:return False
+    pattern=r'(?<![\d.,])'+number+r'\s*'+suffix+r'(?!\w)'
+    base=(criterion.unit or '').partition('/')[2]
+    if base:pattern+=r'\s*(?:por|cada|/)\s*'+re.escape(normalize(base))+r'(?!\w)'
+    for ev in registry:
+        text=normalize(ev.excerpt)
+        if not re.search(pattern,text,re.I):continue
+        return True
+    return False
+
 def safe_url(url,allowed):
     parsed=urlparse(url)
     if parsed.scheme!='https' or parsed.username or parsed.password or url not in allowed:
@@ -36,10 +54,8 @@ def validate_fact(fact,product,criterion,hits,version,prefix):
     if criterion.kind in {'money','distance','duration'} and value is not None:
         if type(value) not in (int,float) or unit!=criterion.unit:raise ValueError('Unidad o valor no comparable')
         # La unidad y el número deben aparecer, sin confundir los límites de prestaciones diferentes.
-        text=normalize(' '.join(e.excerpt for e in registry))
-        number=format(float(value),'g')
-        if not re.search(r'(?<!\d)'+re.escape(number)+r'(?!\d)',text.replace(',','.')):
-            raise ValueError('La cantidad no aparece en el extracto')
+        if not quantity_supported(value,criterion,registry):
+            raise ValueError('No acredito cantidad, unidad y base en un mismo extracto')
     status=Status(fact['status'])
     if status==Status.INCLUDED and fact.get('conditions'):
         status=Status.CONDITIONAL

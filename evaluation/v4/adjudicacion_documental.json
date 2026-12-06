@@ -1,0 +1,42 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-06",
+  "tipo": "Adjudicación documental asistida posterior al benchmark, no revisión personal ni segunda anotación independiente",
+  "gold_original_sha256": "f0d1d5491d19d996e92c637c517a0963d10d6012069c0dadbfa210c651f468f1",
+  "modifico_gold_original": false,
+  "recalculo_metricas_reservadas": false,
+  "criterio": "Distingo contratación opcional de condiciones de ejecución. Conservo el benchmark congelado y documento sus ambigüedades sin convertir el diagnóstico en evaluación reservada.",
+  "casos": [
+    {
+      "grupos": [
+        "test_ldpersonas",
+        "test_ldhotel"
+      ],
+      "documento": "linea_directa_complementarias",
+      "paginas_pdf": [
+        4,
+        6,
+        7
+      ],
+      "url": "https://www.lineadirecta.com/documents/d/guest/coberturas-complementarias-coche-es",
+      "estado_original": "CONDITIONAL",
+      "estado_adjudicado_asistido": "OPTIONAL",
+      "justificacion": "La página 4 exige contratación expresa de las coberturas complementarias. Las páginas 6 y 7 añaden umbrales de 25 km en Península y 10 km en islas; el hotel requiere inmovilización sin reparación el mismo día y alternativas no acumulables. Conservo los requisitos aunque OPTIONAL tenga prioridad. No puedo confirmar contratación individual.",
+      "observacion": "En test_ldpersonas_1 de OpenAI la condición menciona 10 km pero la cita de la página 6 termina antes de esa regla: necesito también el pasaje de la página 7. La igualdad de estado no acredita una respuesta completa."
+    },
+    {
+      "grupos": [
+        "test_ciclista"
+      ],
+      "documento": "mapfre_corporativo_0900ab44c391e066",
+      "paginas_pdf": [
+        28
+      ],
+      "url": "https://o66inw9e2k.execute-api.eu-west-1.amazonaws.com/stage-mapfrees-docprecon/docpreconcomercialesdocument?documentId=0900ab44c391e066",
+      "estado_original": "CONDITIONAL",
+      "estado_adjudicado_asistido": "OPTIONAL",
+      "justificacion": "La misma página permite ampliar prestaciones contratando Responsabilidad Civil Ampliada y exige su inclusión expresa en particulares. Conservo la intervención de otro vehículo a motor, la exclusión del ciclismo profesional y el límite de 60.200 euros por siniestro."
+    }
+  ],
+  "conclusion": "Cierro el diagnóstico técnico de la discrepancia. No certifico fidelidad semántica universal ni el objetivo previo del 95 %. Mantengo como limitación la falta de una segunda revisión humana independiente."
+}

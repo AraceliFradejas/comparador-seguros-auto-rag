@@ -26,3 +26,15 @@ def test_repeated_source_with_distinct_passages_is_valid(comparison):
     assert len(set(cell.evidence_ids))==2
     fact['supports'][1]['excerpt']=a
     with pytest.raises(ValueError):validate_fact(fact,p,c,[hit],'h','P')
+
+def test_repair_shares_deadline_and_call_budget(comparison):
+    p,c=comparison.products[0],comparison.criteria[0]
+    quote='Esta cláusula sintética describe mi ejemplo de asistencia.'
+    hit={'document_id':'A','page_pdf':1,'text':quote,'source_url':'https://example.org/fixture'}
+    fact={'criterion_id':c.criterion_id,'status':'INCLUDED','value':None,'unit':None,'conditions':[],'exclusions':[],
+          'supports':[{'source_id':'E1','excerpt':'Este extracto inventado no aparece en mi fuente.'}],'explanation':'Ejemplo'}
+    with patch('v4.normalization.extract',return_value=(fact,[])) as call:
+        extract_validated({},[hit],{},p,c,[hit],'h','P')
+    first,second=[x.kwargs for x in call.call_args_list]
+    assert first['budget'] is second['budget']
+    assert first['start']==second['start']

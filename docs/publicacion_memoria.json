@@ -1,9 +1,9 @@
 {
   "author": "Araceli Fradejas Muñoz",
   "date": "2026-12-06",
-  "pages": 55,
+  "pages": 56,
   "historical_pages_preserved": 46,
-  "sha256": "9dbc93c0adff23eea7d88f30ae6f2c78aacbd4b84f91c0433c52509320c816ce",
+  "sha256": "be7cddebd223ce48a9bf0e0d3337bdb882b7da690836f34c5a1de6db0d3b3180",
   "source": "docs/memoria_comparador_rag.md",
   "note": "Mantengo una sola memoria PDF con Anexo G. Los guiones audiovisuales y Word quedan fuera del repositorio."
 }

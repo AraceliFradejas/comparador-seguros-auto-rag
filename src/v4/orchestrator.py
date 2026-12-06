@@ -6,14 +6,16 @@ from .criteria import validate_question
 from .schemas import ComparisonResult,CoverageCell,Status
 from .rag_adapter import retrieve
 from .evidence_validator import validate_fact
-from .llm_adapter import extract,Policy,Budget
+from .llm_adapter import extract,Policy,Budget,SYSTEM
 from .normalization import extract_validated
 
 def cache_key(question,products,criteria,version,config,mode):
     public={k:config.get(k) for k in ['OPENAI_MODEL','GEMINI_MODEL','LLM_PRIMARY','LLM_FALLBACK','OPENAI_REASONING_EFFORT']}
     return hashlib.sha256(json.dumps({'question':' '.join(question.split()),'products':[p.model_dump(mode='json') for p in products],
         'criteria':[c.model_dump(mode='json') for c in criteria],'corpus':version,'models':public,'mode':mode,
-        'schema':'4.0.0','retrieval':'v3_distancias_clausulas_relacionadas'},sort_keys=True).encode()).hexdigest()
+        'schema':'4.0.0','validation_revision':'2026-12-06-quantity-basis-v2',
+        'extractor_prompt_sha256':hashlib.sha256(SYSTEM.encode()).hexdigest(),
+        'retrieval':'v3_distancias_clausulas_relacionadas'},sort_keys=True).encode()).hexdigest()
 
 def compare(question,products,criteria,index,pages,version,config,mode='auto',policy=None,extractor=extract):
     question=validate_question(question);policy=policy or Policy()

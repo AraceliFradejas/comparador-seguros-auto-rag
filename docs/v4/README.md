@@ -2,7 +2,7 @@
 
 Soy Araceli Fradejas Muñoz. Mi entrega activa tiene dos pestañas: consulta narrativa por compañía y comparación documental con tabla semáforo, logos, mapa de calor y barras. He retirado de la interfaz la recomendación y el radar tras revisar su utilidad. Conservo el cálculo multicriterio probado como experimento técnico, sin presentarlo como función activa.
 
-La memoria canónica recoge esta fase en el Anexo G. Registro 309 pruebas offline y 97,33 % de cobertura de líneas de src/v4; no son fidelidad contractual. Los cuatro notebooks completan 16 celdas locales sin API. La evaluación reservada conserva 49/60 coincidencias de estado en OpenAI y 23/60 en Gemini, incluyendo 4 y 37 incidencias técnicas. La anotación de asistencia a personas de Línea Directa necesita adjudicación. No alcanzo el objetivo previo del 95 %.
+La memoria canónica recoge esta fase en el Anexo G. Registro 315 pruebas offline y 97,53 % de cobertura de líneas de src/v4; no son fidelidad contractual. Los cuatro notebooks completan 16 celdas locales sin API. La evaluación reservada conserva 49/60 coincidencias de estado en OpenAI y 23/60 en Gemini, incluyendo 4 y 37 incidencias técnicas. He cerrado su diagnóstico mediante adjudicación documental asistida posterior, sin modificar el gold ni recalcular las métricas históricas. No alcanzo el objetivo previo del 95 %.
 
 - [Memoria única](../Memoria_Comparador_documental_seguros_auto_RAG_Araceli_Fradejas.pdf).
 - [Resultados y límites de proveedores](../../evaluation/v4/provider_benchmark.json).
@@ -17,7 +17,7 @@ Las secciones siguientes documentan módulos implementados durante el desarrollo
 
 # Mi evolución V4: comparación documental y decisión explicable
 
-Soy Araceli Fradejas Muñoz. Con V4 amplío mi comparador para organizar hechos documentales y estudiar prioridades explícitas. Conservo el código y los resultados de V1–V3; esta ampliación utiliza entrypoints propios y no modifica el despliegue histórico.
+Soy Araceli Fradejas Muñoz. Con V4 amplío mi comparador para organizar hechos documentales y estudiar prioridades explícitas. Conservo el código y los resultados de V1–V3; esta ampliación conserva entrypoints propios y es la interfaz activa en Streamlit Cloud mediante cloud_app.py.
 
 Primero confirmo productos, modalidades y criterios. Después recupero las páginas pertinentes de cada producto y extraigo hechos estructurados. La matriz conserva incluidos, condicionados, opcionales, exclusiones explícitas, desconocidos, conflictos, incidencias técnicas y elementos no comparables. No convierto el silencio de una fuente en ausencia de cobertura.
 
@@ -60,7 +60,7 @@ streamlit run streamlit_app_v4.py --server.address 127.0.0.1 --server.port 8504
 
 Preparo previamente el corpus con los procedimientos existentes y compruebo sus hashes. El ejemplo A/B/C funciona sin API y aparece rotulado como sintético. No representa aseguradoras ni sirve para medir calidad documental.
 
-Para un despliegue independiente utilizo `cloud_app_v4.py`, el manifiesto y transporte cifrado existentes, con secretos configurados en el servidor. No publico ni sustituyo el despliegue V3 automáticamente. El retorno a V3 consiste en conservar su entrypoint y versión, sin migraciones destructivas.
+Mi despliegue activo utiliza `main` y `cloud_app.py`, que prepara el corpus verificado y carga `streamlit_app_v4.py`. Conservo `cloud_app_v4.py` como entrada alternativa equivalente, y `streamlit_app.py` para reproducir la consulta histórica. Mantengo los secretos en el servidor y no necesito migraciones de datos.
 
 ## Mis pruebas y evaluación
 
@@ -89,3 +89,7 @@ He tomado los patrones de autoría, redes y aviso académico de mis componentes 
 He consultado las tarifas públicas de [OpenAI](https://developers.openai.com/api/docs/models/gpt-6-luna) y [Gemini](https://ai.google.dev/gemini-api/docs/pricing) el 6 de diciembre de 2026. El benchmark reserva un máximo conservador antes de llamar y conserva el consumo conocido; si falta usage, no lo contabilizo como gratuito. Las estimaciones no sustituyen una factura del proveedor.
 
 He desarrollado esta ampliación con asistencia de IA. Mantengo mi responsabilidad de comprensión y revisión personal. Los guiones, locuciones y materiales de preparación de Canva y Synthesia permanecen solo en local.
+
+## Mi cierre técnico de entrega
+
+He reforzado la validación cuantitativa: exijo cantidad, unidad y base explícitas en el mismo extracto; ante una formulación que no puedo acreditar, rechazo el valor. Comparto plazo y presupuesto entre extracción y reparación. Documento la [adjudicación posterior](../../evaluation/v4/adjudicacion_documental.json), sin alterar la reserva congelada. Mi [registro de entrega](../entrega_final.json) reúne las comprobaciones actuales.

@@ -1,6 +1,6 @@
 # Alcance y límites de mi comparador V4
 
-Soy Araceli Fradejas Muñoz y desarrollo un prototipo académico de comparación documental. Mi sistema recupera evidencias, estructura hechos y aplica prioridades declaradas. No tarifico, no comercializo seguros, no accedo a pólizas personales y no confirmo contratación.
+Soy Araceli Fradejas Muñoz y desarrollo un prototipo académico de comparación documental. Mi interfaz recupera evidencias y estructura hechos para una consulta narrativa y una comparativa visual. Conservo el cálculo de prioridades como experimento fuera de la interfaz. No tarifico, no comercializo seguros, no accedo a pólizas personales y no confirmo contratación.
 
 ## Qué puedo sostener
 

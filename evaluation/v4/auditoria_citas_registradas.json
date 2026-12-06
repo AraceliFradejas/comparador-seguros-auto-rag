@@ -1,0 +1,2552 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-06",
+  "tipo": "Auditoría automática posterior de citas registradas",
+  "records": [
+    {
+      "case_id": "dev_hotel_1",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "dev_hotel_1_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_hotel_1",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "dev_hotel_1_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_hotel_2",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "dev_hotel_2_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_hotel_2",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "dev_hotel_2_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_hotel_3",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "dev_hotel_3_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_hotel_3",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 30,
+          "source_id": "dev_hotel_3_openai_E5",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "dev_hotel_3_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 27,
+          "source_id": "dev_hotel_3_openai_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_hotel_4",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "dev_hotel_4_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_hotel_4",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "dev_hotel_4_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_hotel_5",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "dev_hotel_5_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_hotel_5",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "dev_hotel_5_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 30,
+          "source_id": "dev_hotel_5_openai_E3",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_medioambiente_1",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 29,
+          "source_id": "dev_medioambiente_1_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_medioambiente_1",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 29,
+          "source_id": "dev_medioambiente_1_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_medioambiente_2",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_medioambiente_2",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 29,
+          "source_id": "dev_medioambiente_2_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_medioambiente_3",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 29,
+          "source_id": "dev_medioambiente_3_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_medioambiente_3",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 29,
+          "source_id": "dev_medioambiente_3_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_medioambiente_4",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_medioambiente_4",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 29,
+          "source_id": "dev_medioambiente_4_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_medioambiente_5",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 29,
+          "source_id": "dev_medioambiente_5_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_medioambiente_5",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 29,
+          "source_id": "dev_medioambiente_5_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_mutua_1",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "source_id": "dev_mutua_1_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_mutua_1",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "source_id": "dev_mutua_1_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "source_id": "dev_mutua_1_openai_E1:2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_mutua_2",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_mutua_2",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "source_id": "dev_mutua_2_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_mutua_3",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_mutua_3",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "source_id": "dev_mutua_3_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_mutua_4",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "source_id": "dev_mutua_4_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_mutua_4",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "source_id": "dev_mutua_4_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "source_id": "dev_mutua_4_openai_E1:2",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "source_id": "dev_mutua_4_openai_E1:3",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "source_id": "dev_mutua_4_openai_E1:4",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "source_id": "dev_mutua_4_openai_E1:5",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_mutua_5",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "source_id": "dev_mutua_5_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_mutua_5",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 18,
+          "source_id": "dev_mutua_5_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 5,
+          "source_id": "dev_mutua_5_openai_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_paralelo_1",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 21,
+          "source_id": "dev_paralelo_1_gemini_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_paralelo_1",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 21,
+          "source_id": "dev_paralelo_1_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_paralelo_2",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 21,
+          "source_id": "dev_paralelo_2_gemini_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_paralelo_2",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 21,
+          "source_id": "dev_paralelo_2_openai_E2",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 21,
+          "source_id": "dev_paralelo_2_openai_E2:2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_paralelo_3",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 21,
+          "source_id": "dev_paralelo_3_gemini_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_paralelo_3",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 21,
+          "source_id": "dev_paralelo_3_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_paralelo_4",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 21,
+          "source_id": "dev_paralelo_4_gemini_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_paralelo_4",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 21,
+          "source_id": "dev_paralelo_4_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_paralelo_5",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 21,
+          "source_id": "dev_paralelo_5_gemini_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_paralelo_5",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 21,
+          "source_id": "dev_paralelo_5_openai_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_piezas_1",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_piezas_1",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 24,
+          "source_id": "dev_piezas_1_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_piezas_2",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 24,
+          "source_id": "dev_piezas_2_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_piezas_2",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 24,
+          "source_id": "dev_piezas_2_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_piezas_3",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 24,
+          "source_id": "dev_piezas_3_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_piezas_3",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 24,
+          "source_id": "dev_piezas_3_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_piezas_4",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 24,
+          "source_id": "dev_piezas_4_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_piezas_4",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 24,
+          "source_id": "dev_piezas_4_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_piezas_5",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 24,
+          "source_id": "dev_piezas_5_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_piezas_5",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 24,
+          "source_id": "dev_piezas_5_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_recarga_1",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "source_id": "dev_recarga_1_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_recarga_1",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "source_id": "dev_recarga_1_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "source_id": "dev_recarga_1_openai_E1:2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_recarga_2",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "source_id": "dev_recarga_2_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_recarga_2",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "source_id": "dev_recarga_2_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "source_id": "dev_recarga_2_openai_E1:2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_recarga_3",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "source_id": "dev_recarga_3_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_recarga_3",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "source_id": "dev_recarga_3_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 9,
+          "source_id": "dev_recarga_3_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_recarga_4",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "source_id": "dev_recarga_4_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_recarga_4",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "source_id": "dev_recarga_4_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 9,
+          "source_id": "dev_recarga_4_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_recarga_5",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "source_id": "dev_recarga_5_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "dev_recarga_5",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 10,
+          "source_id": "dev_recarga_5_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 9,
+          "source_id": "dev_recarga_5_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_capital_1",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_capital_1",
+      "provider": "openai",
+      "predicted": "UNKNOWN",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_capital_2",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_capital_2",
+      "provider": "openai",
+      "predicted": "UNKNOWN",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 13,
+          "source_id": "test_capital_2_openai_E4",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 3,
+          "source_id": "test_capital_2_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_capital_3",
+      "provider": "gemini",
+      "predicted": "UNKNOWN",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_capital_3",
+      "provider": "openai",
+      "predicted": "UNKNOWN",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 13,
+          "source_id": "test_capital_3_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_capital_4",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_capital_4",
+      "provider": "openai",
+      "predicted": "UNKNOWN",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 13,
+          "source_id": "test_capital_4_openai_E3",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 13,
+          "source_id": "test_capital_4_openai_E3:2",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 14,
+          "source_id": "test_capital_4_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_capital_5",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_capital_5",
+      "provider": "openai",
+      "predicted": "UNKNOWN",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 13,
+          "source_id": "test_capital_5_openai_E5",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 38,
+          "source_id": "test_capital_5_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ciclista_1",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 28,
+          "source_id": "test_ciclista_1_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ciclista_1",
+      "provider": "openai",
+      "predicted": "OPTIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 28,
+          "source_id": "test_ciclista_1_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ciclista_2",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 28,
+          "source_id": "test_ciclista_2_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ciclista_2",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 28,
+          "source_id": "test_ciclista_2_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ciclista_3",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ciclista_3",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 28,
+          "source_id": "test_ciclista_3_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ciclista_4",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ciclista_4",
+      "provider": "openai",
+      "predicted": "OPTIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 28,
+          "source_id": "test_ciclista_4_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 28,
+          "source_id": "test_ciclista_4_openai_E1:2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ciclista_5",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ciclista_5",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 28,
+          "source_id": "test_ciclista_5_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 28,
+          "source_id": "test_ciclista_5_openai_E1:2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_conductor_1",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 20,
+          "source_id": "test_conductor_1_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_conductor_1",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 20,
+          "source_id": "test_conductor_1_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_conductor_2",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_conductor_2",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 20,
+          "source_id": "test_conductor_2_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_conductor_3",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 20,
+          "source_id": "test_conductor_3_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_conductor_3",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 20,
+          "source_id": "test_conductor_3_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_conductor_4",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_conductor_4",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 20,
+          "source_id": "test_conductor_4_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_conductor_5",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 20,
+          "source_id": "test_conductor_5_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_conductor_5",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 20,
+          "source_id": "test_conductor_5_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 4,
+          "source_id": "test_conductor_5_openai_E3",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_envio_1",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_envio_1",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "test_envio_1_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_envio_2",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_envio_2",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "test_envio_2_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_envio_3",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_envio_3",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "test_envio_3_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_envio_4",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_envio_4",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "test_envio_4_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_envio_5",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_envio_5",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "test_envio_5_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_genesis_1",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 21,
+          "source_id": "test_genesis_1_gemini_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_genesis_1",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 21,
+          "source_id": "test_genesis_1_openai_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_genesis_2",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 21,
+          "source_id": "test_genesis_2_gemini_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_genesis_2",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 21,
+          "source_id": "test_genesis_2_openai_E4",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 25,
+          "source_id": "test_genesis_2_openai_E3",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_genesis_3",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 21,
+          "source_id": "test_genesis_3_gemini_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_genesis_3",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 21,
+          "source_id": "test_genesis_3_openai_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_genesis_4",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 21,
+          "source_id": "test_genesis_4_gemini_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_genesis_4",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 21,
+          "source_id": "test_genesis_4_openai_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_genesis_5",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 21,
+          "source_id": "test_genesis_5_gemini_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_genesis_5",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "generali_genesis_auto_enero2026",
+          "page_pdf": 21,
+          "source_id": "test_genesis_5_openai_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_itv_1",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 18,
+          "source_id": "test_itv_1_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_itv_1",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 18,
+          "source_id": "test_itv_1_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_itv_2",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 18,
+          "source_id": "test_itv_2_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_itv_2",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 18,
+          "source_id": "test_itv_2_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_itv_3",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 18,
+          "source_id": "test_itv_3_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_itv_3",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 18,
+          "source_id": "test_itv_3_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_itv_4",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 18,
+          "source_id": "test_itv_4_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_itv_4",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 18,
+          "source_id": "test_itv_4_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_itv_5",
+      "provider": "gemini",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 18,
+          "source_id": "test_itv_5_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_itv_5",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 18,
+          "source_id": "test_itv_5_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldhotel_1",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldhotel_1",
+      "provider": "openai",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldhotel_2",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldhotel_2",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 7,
+          "source_id": "test_ldhotel_2_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldhotel_3",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldhotel_3",
+      "provider": "openai",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldhotel_4",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldhotel_4",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 7,
+          "source_id": "test_ldhotel_4_openai_E2",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 7,
+          "source_id": "test_ldhotel_4_openai_E2:2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldhotel_5",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldhotel_5",
+      "provider": "openai",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldpersonas_1",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldpersonas_1",
+      "provider": "openai",
+      "predicted": "OPTIONAL",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "source_id": "test_ldpersonas_1_openai_E4",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 6,
+          "source_id": "test_ldpersonas_1_openai_E3",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldpersonas_2",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldpersonas_2",
+      "provider": "openai",
+      "predicted": "OPTIONAL",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 6,
+          "source_id": "test_ldpersonas_2_openai_E3",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 11,
+          "source_id": "test_ldpersonas_2_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 11,
+          "source_id": "test_ldpersonas_2_openai_E1:2",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "source_id": "test_ldpersonas_2_openai_E4",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "source_id": "test_ldpersonas_2_openai_E4:2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldpersonas_3",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 11,
+          "source_id": "test_ldpersonas_3_gemini_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "source_id": "test_ldpersonas_3_gemini_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldpersonas_3",
+      "provider": "openai",
+      "predicted": "OPTIONAL",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "source_id": "test_ldpersonas_3_openai_E4",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 6,
+          "source_id": "test_ldpersonas_3_openai_E3",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 11,
+          "source_id": "test_ldpersonas_3_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "source_id": "test_ldpersonas_3_openai_E4:2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldpersonas_4",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldpersonas_4",
+      "provider": "openai",
+      "predicted": "OPTIONAL",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 6,
+          "source_id": "test_ldpersonas_4_openai_E3",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 11,
+          "source_id": "test_ldpersonas_4_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "source_id": "test_ldpersonas_4_openai_E4",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 11,
+          "source_id": "test_ldpersonas_4_openai_E1:2",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 7,
+          "source_id": "test_ldpersonas_4_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldpersonas_5",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 11,
+          "source_id": "test_ldpersonas_5_gemini_E2",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 6,
+          "source_id": "test_ldpersonas_5_gemini_E3",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "source_id": "test_ldpersonas_5_gemini_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_ldpersonas_5",
+      "provider": "openai",
+      "predicted": "OPTIONAL",
+      "citations": [
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 6,
+          "source_id": "test_ldpersonas_5_openai_E3",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 7,
+          "source_id": "test_ldpersonas_5_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 6,
+          "source_id": "test_ldpersonas_5_openai_E3:2",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "linea_directa_complementarias",
+          "page_pdf": 4,
+          "source_id": "test_ldpersonas_5_openai_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_mapfre_1",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 52,
+          "source_id": "test_mapfre_1_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_mapfre_1",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 52,
+          "source_id": "test_mapfre_1_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_mapfre_2",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 52,
+          "source_id": "test_mapfre_2_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_mapfre_2",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 52,
+          "source_id": "test_mapfre_2_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_mapfre_3",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 52,
+          "source_id": "test_mapfre_3_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_mapfre_3",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 52,
+          "source_id": "test_mapfre_3_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_mapfre_4",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 52,
+          "source_id": "test_mapfre_4_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_mapfre_4",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 52,
+          "source_id": "test_mapfre_4_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_mapfre_5",
+      "provider": "gemini",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 52,
+          "source_id": "test_mapfre_5_gemini_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_mapfre_5",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "mapfre_corporativo_0900ab44c391e066",
+          "page_pdf": 52,
+          "source_id": "test_mapfre_5_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_robo_1",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_robo_1",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 26,
+          "source_id": "test_robo_1_openai_E7",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 28,
+          "source_id": "test_robo_1_openai_E2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_robo_2",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_robo_2",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 26,
+          "source_id": "test_robo_2_openai_E7",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 28,
+          "source_id": "test_robo_2_openai_E8",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 27,
+          "source_id": "test_robo_2_openai_E4",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_robo_3",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_robo_3",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 28,
+          "source_id": "test_robo_3_openai_E2",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 29,
+          "source_id": "test_robo_3_openai_E3",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_robo_4",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_robo_4",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "test_robo_4_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 26,
+          "source_id": "test_robo_4_openai_E7",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 33,
+          "source_id": "test_robo_4_openai_E8",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_robo_5",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_robo_5",
+      "provider": "openai",
+      "predicted": "CONDITIONAL",
+      "citations": [
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 32,
+          "source_id": "test_robo_5_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 26,
+          "source_id": "test_robo_5_openai_E7",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "axa_direct_mi_coche",
+          "page_pdf": 33,
+          "source_id": "test_robo_5_openai_E8",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_sustitucion_1",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_sustitucion_1",
+      "provider": "openai",
+      "predicted": "OPTIONAL",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 2,
+          "source_id": "test_sustitucion_1_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 16,
+          "source_id": "test_sustitucion_1_openai_E2",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 16,
+          "source_id": "test_sustitucion_1_openai_E2:2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_sustitucion_2",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_sustitucion_2",
+      "provider": "openai",
+      "predicted": "OPTIONAL",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 2,
+          "source_id": "test_sustitucion_2_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 16,
+          "source_id": "test_sustitucion_2_openai_E2",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 16,
+          "source_id": "test_sustitucion_2_openai_E2:2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_sustitucion_3",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_sustitucion_3",
+      "provider": "openai",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_sustitucion_4",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_sustitucion_4",
+      "provider": "openai",
+      "predicted": "OPTIONAL",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 2,
+          "source_id": "test_sustitucion_4_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 16,
+          "source_id": "test_sustitucion_4_openai_E2",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 16,
+          "source_id": "test_sustitucion_4_openai_E2:2",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_sustitucion_5",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_sustitucion_5",
+      "provider": "openai",
+      "predicted": "OPTIONAL",
+      "citations": [
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 2,
+          "source_id": "test_sustitucion_5_openai_E1",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 16,
+          "source_id": "test_sustitucion_5_openai_E2",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 16,
+          "source_id": "test_sustitucion_5_openai_E2:2",
+          "literal_in_recorded_page": true
+        },
+        {
+          "document_id": "allianz_auto",
+          "page_pdf": 16,
+          "source_id": "test_sustitucion_5_openai_E2:3",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_viaje_1",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_viaje_1",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 22,
+          "source_id": "test_viaje_1_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_viaje_2",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_viaje_2",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 22,
+          "source_id": "test_viaje_2_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_viaje_3",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_viaje_3",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 22,
+          "source_id": "test_viaje_3_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_viaje_4",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_viaje_4",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 22,
+          "source_id": "test_viaje_4_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_viaje_5",
+      "provider": "gemini",
+      "predicted": "TECHNICAL_ERROR",
+      "citations": [],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    },
+    {
+      "case_id": "test_viaje_5",
+      "provider": "openai",
+      "predicted": "EXCLUDED",
+      "citations": [
+        {
+          "document_id": "mutua_todo_riesgo",
+          "page_pdf": 22,
+          "source_id": "test_viaje_5_openai_E1",
+          "literal_in_recorded_page": true
+        }
+      ],
+      "semantic_fidelity": "No la deduzco de esta comprobación literal."
+    }
+  ],
+  "summary": {
+    "answers": 180,
+    "technical_errors": 46,
+    "citations": 191,
+    "literal_failures": 0
+  },
+  "scope": "Contrasto extractos con páginas del corpus público local; no es una revisión semántica ni una nueva ejecución de proveedores. Un error técnico carece de respuesta y no demuestra exclusión."
+}
